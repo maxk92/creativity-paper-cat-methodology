@@ -177,3 +177,29 @@ Results-interpreter output (Part B). Line numbers refer to manuscript.qmd as com
 - Line 255, "each further rating added less than the one before". This is not printed. It is consistent with the printed projection values when read off.
 - Line 209, "the second-highest after R06" (now fourth), and the comparison claims in lines 273 and 275. These are not printed and were read off tables.
 - Line 105, pool membership of raters (R01–R19 first pool, R23–R27 and R30 second pool). It is not in any notebook, and no notebook assigns R22 or R31–R38 to a pool.
+
+
+## Addendum: values from `tbl-model-fit` after the reformat to one decimal (these replace the three-decimal "now printed" values above for lines 141, 227 and 271)
+
+| Line | Quote | Value now printed (one-decimal form) | Source |
+|---|---|---|---|
+| 141 | "a Bayesian information criterion (BIC) within 0.416 of the lowest" | GRM ΔBIC 149.4 | cell mfdelta01 |
+| 227 | "AIC was lower for M2 (29,764.582 vs. 30,423.163)" | M2 32,750.4 vs. M1 33,508.4 | tbl-model-fit |
+| 227 | "BIC was lower for M1 (30,617.021 vs. 30,646.324" | M1 33,758.5 vs. M2 33,919.9 | tbl-model-fit |
+| 227 | "a difference of 29.303" (M2 − M1 on BIC) | 161.3, printed as M2's ΔBIC because M1 is best on BIC | cell mfdelta01 |
+| 227 | "AIC was lower for M3 (29,635.141 vs. 29,764.582)" | M3 32,584.8 vs. M2 32,750.4 (the M2 − M3 AIC difference is not printed and the manuscript does not cite one) | tbl-model-fit |
+| 227 | "BIC was lower for M2 (30,646.324 vs. 30,666.967)" | M2 33,919.9 vs. M3 33,960.7 (the M3 − M2 BIC difference is not printed and the manuscript does not cite one) | tbl-model-fit |
+| 227 | "The GRM had the lowest AIC (29,585.612) and SABIC (30,093.144)" | AIC 32,532.0; SABIC 33,208.8 | tbl-model-fit (also printed as 32,532.025 / 33,208.849 in tbl-grm-convergence, N3) |
+| 227 | "same number of parameters as M3 (165)" | 220 | tbl-model-fit |
+| 227 | "a log-likelihood of −14,627.806 against −14,652.571" | GRM -16,046.0 vs. M3 -16,072.4 | tbl-model-fit (the GRM value is also printed as -16,046.012 in tbl-grm-convergence) |
+| 227 | "lower than M3 by 49.530 on AIC and on SABIC" | 52.8 on AIC and 52.8 on SABIC, printed as M3's ΔAIC and ΔSABIC because the GRM is best on both | cell mfdelta01 |
+| 227 | "On BIC, M1 (30,617.021) and the GRM (30,617.437)" | M1 33,758.5; GRM 33,907.9 | tbl-model-fit |
+| 227 | "differed by 0.416" (GRM − M1 on BIC) | 149.4, printed as the GRM's ΔBIC because M1 is best on BIC | cell mfdelta01 |
+| 227 | "31 (M1), 141 (M2), 165 (M3) and 165 (GRM) parameters" | 40 / 187 / 220 / 220 | tbl-model-fit |
+| 271 | "practically tied (a difference of 0.416)" | GRM ΔBIC 149.4 | cell mfdelta01 |
+
+No other line in manuscript.qmd cites a `tbl-model-fit` or delta number. Line 145 says only "with the difference to the best model on each criterion", which has no value. Line 302 says only that BIC disagreed with the LR tests and AIC, also with no value.
+
+None of the model-pair differences the manuscript cites requires an unprinted value. Every one of them (M2 − M1 on BIC, GRM − M1 on BIC, M3 − GRM on AIC and SABIC) is a difference to the best model on that criterion, so `mfdelta01` prints it. I searched all notebooks under data-analysis/ for Δ/delta AIC/BIC/SABIC: no other output prints any information-criterion difference.
+
+The `tbl-lr-tests` rows (line 227: χ²(147) = 1,051.996 and χ²(33) = 231.511, both p < .001; line 145: df 147 and 165) are unchanged, because N3 still prints them in exactly that form.

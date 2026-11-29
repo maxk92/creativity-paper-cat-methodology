@@ -161,18 +161,26 @@ def r3(x):
     return t.replace("0.", ".", 1) if abs(x) < 1 else t
 
 
-def md_table(df):
-    return Markdown(df.to_markdown(index=False, disable_numparse=True))
+def md_table(df, widths=None):
+    # widths: relative column widths (one number per column) for wide tables. Pandoc takes
+    # the widths of a pipe table from the number of dashes in the separator row.
+    md = df.to_markdown(index=False, disable_numparse=True)
+    if widths is not None:
+        assert len(widths) == df.shape[1], "one width per column"
+        lines = md.split("\n")
+        lines[1] = "|" + "|".join(":" + "-" * int(w) for w in widths) + "|"
+        md = "\n".join(lines)
+    return Markdown(md)
 
 
-def show_table(name, fn=None, digits=3):
+def show_table(name, fn=None, digits=3, widths=None):
     # Markdown table without the index column, for embedding in the manuscript.
     df = read_res(name)
     if df is None:
         return _missing(name)
     if fn is not None:
         df = fn(df)
-    return md_table(pretty_headers(pretty_values(tidy(df, digits))))
+    return md_table(pretty_headers(pretty_values(tidy(df, digits))), widths)
 
 
 def show_png(name, width=8):

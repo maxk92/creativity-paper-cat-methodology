@@ -36,9 +36,9 @@ Formatting as printed (same conventions as before, plus one change):
 | Krippendorff's alpha (ordinal) | 0.386, 95% bootstrap CI [0.361, 0.407], 1,000 replications; 34 raters, 3,041 products | `tbl-naive-indices`, `tbl-reliability-overview` (N3) |
 | Cronbach's alpha, pairwise covariances | 0.963, 95% CI [0.937, 0.972] (bootstrap, 508 of 1,000 replications computable, approximate); 19 raters, 1,950 products; removed: R37;R38;R26;R35;R36;R33;R34;R31;R22;R12;R19;R14;R02;R27;R17 | same |
 | Cronbach's alpha, fully crossed block | 0.785, 95% CI [0.736, 0.823] (1,000 replications); 3 raters, 270 products (rater IDs **not printed**) | same |
-| BIC, M1 vs GRM | M1 33,758.516 (ΔBIC 0.000); GRM 33,907.907 (ΔBIC 149.391) | `tbl-model-fit` (N2) |
-| BIC, M1 vs M2 | M1 33,758.516; M2 33,919.859 (ΔBIC to best 161.343) | `tbl-model-fit` |
-| BIC, M2 vs M3 | M2 33,919.859; M3 33,960.730 (ΔBIC to best 202.214) | `tbl-model-fit` |
+| BIC, M1 vs GRM | M1 33,758.5 (ΔBIC 0.0); GRM 33,907.9 (ΔBIC 149.4) | `tbl-model-fit` (N2); Δ from unlabelled cell `mfdelta01` (N2) |
+| BIC, M1 vs M2 | M1 33,758.5; M2 33,919.9 (ΔBIC to best 161.3; M1 is the best model on BIC) | `tbl-model-fit`; Δ from cell `mfdelta01` |
+| BIC, M2 vs M3 | M2 33,919.9; M3 33,960.7 (ΔBIC to best: M2 161.3, M3 202.2); the M3 − M2 difference is **not printed** | `tbl-model-fit`; Δ from cell `mfdelta01` |
 | M1 severity range | −1.320 (SE 0.067, R31) to 1.363 (SE 0.057, R06); span 2.684 logits **[CHANGED DIRECTION: the most lenient rater is now R31, not R19]** | N2 stdout below `fig-m1-rater-severity` |
 | GRM discrimination range | R18 0.65 (0.26) to R37 7.63 (5.69) **[CHANGED DIRECTION: the maximum is now R37, not R26]** | `tbl-grm-rater-parameters` (N2) |
 | M3 discrimination range | R18 0.302 (SE 0.138) to R37 6.343 (SE 4.925); ratio max/min 21.034 **[CHANGED DIRECTION: the maximum is now R37]** | `tbl-discrimination-m3`, `tbl-discrimination-summary` (N3) |
@@ -237,24 +237,37 @@ Formatting as printed (same conventions as before, plus one change):
 ### Scoring model
 
 **F2.3 Information criteria**
-- **Finding:** The GRM has the lowest AIC and SABIC. M1 has the lowest BIC, and the GRM's BIC is 149.391 higher.
-- **Linked object:** `tbl-model-fit`
-- **Numbers (as printed):**
+- **Finding:** The GRM has the lowest AIC and SABIC. M1 has the lowest BIC, and the GRM's ΔBIC is 149.4.
+- **Linked object:** `tbl-model-fit`. The deltas come from the unlabelled cell `mfdelta01` directly below it, which is not an embedded object.
+- **Numbers (as printed, one decimal):**
 
-  | Model | Software | Family | Log-likelihood | Parameters | AIC | BIC | SABIC | ΔAIC | ΔBIC | ΔSABIC |
-  |---|---|---|---|---|---|---|---|---|---|---|
-  | M1 (rating-scale MFRM) | sirt::rm.facets | adjacent category | -16,714.178 | 40 | 33,508.356 | 33,758.516 | 33,631.415 | 976.331 | 0.000 | 422.565 |
-  | M2 (partial-credit MFRM) | mirt | adjacent category | -16,188.180 | 187 | 32,750.359 | 33,919.859 | 33,325.660 | 218.334 | 161.343 | 116.811 |
-  | M3 (GPCM) | mirt | adjacent category | -16,072.424 | 220 | 32,584.848 | 33,960.730 | 33,261.673 | 52.824 | 202.214 | 52.824 |
-  | GRM | mirt | cumulative (not in LR ladder) | -16,046.012 | 220 | 32,532.025 | 33,907.907 | 33,208.849 | 0.000 | 149.391 | 0.000 |
+  `tbl-model-fit` (caption ends "... log-likelihood, number of parameters and information criteria."):
+
+  | Model | Software | Family | Log-likelihood | Parameters | AIC | BIC | SABIC |
+  |---|---|---|---|---|---|---|---|
+  | M1 (rating-scale MFRM) | sirt::rm.facets | adjacent category | -16,714.2 | 40 | 33,508.4 | 33,758.5 | 33,631.4 |
+  | M2 (partial-credit MFRM) | mirt | adjacent category | -16,188.2 | 187 | 32,750.4 | 33,919.9 | 33,325.7 |
+  | M3 (GPCM) | mirt | adjacent category | -16,072.4 | 220 | 32,584.8 | 33,960.7 | 33,261.7 |
+  | GRM | mirt | cumulative (not in LR ladder) | -16,046.0 | 220 | 32,532.0 | 33,907.9 | 33,208.8 |
+
+  Cell `mfdelta01` (difference to the best model on each criterion):
+
+  | Model | ΔAIC | ΔBIC | ΔSABIC |
+  |---|---|---|---|
+  | M1 (rating-scale MFRM) | 976.3 | 0.0 | 422.6 |
+  | M2 (partial-credit MFRM) | 218.3 | 161.3 | 116.8 |
+  | M3 (GPCM) | 52.8 | 202.2 | 52.8 |
+  | GRM | 0.0 | 149.4 | 0.0 |
 
 - **Direction/comparison** *(read off printed values)*:
   - AIC and SABIC rank GRM < M3 < M2 < M1. BIC ranks M1 < GRM < M2 < M3. These are the same orders as before.
-  - The GRM's ΔBIC rose from 0.416 to 149.391. M1 and the GRM are no longer close on BIC. **[CHANGED DIRECTION: no longer a near-tie]**
+  - The GRM's ΔBIC rose from 0.416 (previous data basis, printed then with three decimals) to 149.4. M1 and the GRM are no longer close on BIC. **[CHANGED DIRECTION: no longer a near-tie]**
   - M3 and the GRM both have 220 parameters.
-- **Caveats in data:** Pairwise BIC differences other than Δ-to-best (for example M3 − M2) are **not printed**.
-
-### Reliability and number of ratings
+  - Because M1 is best on BIC, M2's ΔBIC (161.3) is the printed M2 − M1 BIC difference. Because the GRM is best on AIC and SABIC, M3's ΔAIC and ΔSABIC (both 52.8) are the printed M3 − GRM differences.
+- **Caveats in data:**
+  - Pairwise differences that are not a Δ to the best model (for example BIC M3 − M2, AIC M2 − M3, AIC M2 − M1) are **not printed** anywhere.
+  - Display changed on 2026-11-29 (no refit). `tbl-model-fit` now prints one decimal and no Δ columns, and the Δ values are printed with one decimal in `mfdelta01`.
+  - The GRM's fit values are also printed with three decimals in `tbl-grm-convergence` (N3): -16,046.012; 220; 32,532.025; 33,907.907; 33,208.849. This is unchanged (see F3.5). So the GRM row exists in two printed precisions.
 
 **F2.4 Product-level reliability by number of ratings**
 - **Finding:** Mean rel_post rises from 0.516 (1 rating, 802 products) to 0.956 (14 ratings, 1 product). It decreases once, from 0.918 at 9 to 0.912 at 10, and is equal at 12 and 13 (0.937).
@@ -716,7 +729,7 @@ Formatting as printed (same conventions as before, plus one change):
 - M1 severity SEs other than those of R31 (0.067) and R06 (0.057).
 - The median GRM a, and a GRM max/min ratio.
 - The count of † raters (17 can be counted, but no count is printed).
-- Pairwise BIC/AIC differences between non-best models.
+- Pairwise AIC/BIC/SABIC differences between two models when neither is the best model on that criterion (for example BIC M3 − M2, AIC M2 − M3). Only differences to the best model are printed (cell `mfdelta01`, N2, one decimal); `tbl-lr-tests` (N3) prints χ², df, df if all categories used, df equal and p only.
 - Simulated reliability for k > 10.
 - Krippendorff's alpha by k.
 - Per-rater non-recognition counts.
