@@ -1,14 +1,14 @@
 quantity,final_data,all_raters,note
-n_raters,25,29,
-n_ratings,9831,9862,
-n_products,3841,3842,
-excluded_raters,,"R20;R21;R22;R28;R29;R29 (one category, not estimable)",
-empirical_marginal_reliability,0.694895714412876,0.694529985080276,Var(theta)/(Var(theta)+mean(PSD^2))
-model_based_marginal_reliability,0.970081605930873,0.97207019359674,mirt::marginal_rxx (hypothetical full panel)
-theta_pearson_common_products,0.999968493528064,,"all-raters vs final GRM, 3841 common products"
-theta_spearman_common_products,0.999958794279689,,"all-raters vs final GRM, 3841 common products"
-theta_mean_abs_diff,0.001872518977726,,"all-raters vs final GRM, 3841 common products"
-theta_max_abs_diff,0.165176030004472,,"all-raters vs final GRM, 3841 common products"
-share_products_changing_quintile,0.00364488414475397,,"all-raters vs final GRM, 3841 common products"
-a_max_abs_diff_common_raters,0.21450656560812,,"all-raters vs final GRM, 25 common raters"
-a_pearson_common_raters,0.997960054976603,,"all-raters vs final GRM, 25 common raters"
+n_raters,34,37,
+n_ratings,10856,10885,
+n_products,3843,3844,
+excluded_raters,,"R20;R21;R28;R29;R29 (one category, not estimable)",
+empirical_marginal_reliability,0.70559951725197,0.705218604931133,Var(theta)/(Var(theta)+mean(PSD^2))
+model_based_marginal_reliability,0.978200717758993,0.978927694533513,mirt::marginal_rxx (hypothetical full panel)
+theta_pearson_common_products,0.999978189430071,,"all-raters vs final GRM, 3843 common products"
+theta_spearman_common_products,0.9999772006559,,"all-raters vs final GRM, 3843 common products"
+theta_mean_abs_diff,0.00111718625363951,,"all-raters vs final GRM, 3843 common products"
+theta_max_abs_diff,0.156393417723014,,"all-raters vs final GRM, 3843 common products"
+share_products_changing_quintile,0.00104085349986989,,"all-raters vs final GRM, 3843 common products"
+a_max_abs_diff_common_raters,0.506720433523386,,"all-raters vs final GRM, 34 common raters"
+a_pearson_common_raters,0.999023472599902,,"all-raters vs final GRM, 34 common raters"

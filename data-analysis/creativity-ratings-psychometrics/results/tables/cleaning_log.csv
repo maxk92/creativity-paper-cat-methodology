@@ -1,6 +1,7 @@
 step,n_rows_before,n_rows_after,n_rows_affected,description
-drop_action_not_recognized,11323,9891,1432,Rows where the rater flagged the action as not recognized were excluded
-drop_missing_id,9891,9891,0,Rows with missing action_id/rater_id removed
-drop_out_of_range,9891,9890,1,"Rating values outside {1,...,7} or non-integer removed"
-drop_missing_rating,9890,9890,0,Rows with missing or non-convertible rating removed
-resolve_duplicates,9890,9863,27,"Duplicates resolved: latest entry per (action_id, rater_id) kept"
+merge_rater_accounts,12397,12397,0,200 rows from 1 duplicate account(s) relabelled to the person's canonical account (no rows removed)
+drop_action_not_recognized,12397,10918,1479,Rows where the rater flagged the action as not recognized were excluded
+drop_missing_id,10918,10918,0,Rows with missing action_id/rater_id removed
+drop_out_of_range,10918,10917,1,"Rating values outside {1,...,7} or non-integer removed"
+drop_missing_rating,10917,10917,0,Rows with missing or non-convertible rating removed
+resolve_duplicates,10917,10886,31,"Duplicates resolved: latest entry per (action_id, rater_id) kept"

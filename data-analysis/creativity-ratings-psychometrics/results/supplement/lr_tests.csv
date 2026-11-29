@@ -1,3 +1,3 @@
 comparison,logLik_restricted,logLik_general,X2,df,p,df_expected_formula,df_matches_formula,note
-M1 vs M2: rater-specific thresholds,-15180.581443666597,-14741.29095407752,878.5809791781539,110,4.174939095331443e-120,120,FALSE,Across software (rm.facets vs mirt). df differ from (J-1)(K-2) when raters leave END categories unused (fewer step parameters in M2). Raters with internal category gaps (R27) make the nesting approximate.
-M2 vs M3: rater-specific discriminations,-14741.29095407752,-14652.570724156156,177.44045984272816,24,2.2547989055320275e-25,24,TRUE,"mirt, same object"
+M1 vs M2: rater-specific thresholds,-16714.177764310967,-16188.179620925008,1051.9962867719187,147,1.5121918426213637e-136,165,FALSE,Across software (rm.facets vs mirt). df differ from (J-1)(K-2) when raters leave END categories unused (fewer step parameters in M2). Raters with internal category gaps (R27) make the nesting approximate.
+M2 vs M3: rater-specific discriminations,-16188.179620925008,-16072.424240277353,231.51076129531066,33,1.147036516489199e-31,33,TRUE,"mirt, same object"

@@ -1,6 +1,6 @@
-# Findings (revision 2026-11-21, data freeze 2026-11-17)
+# Findings (update 2026-11-29, data basis 2026-11-29)
 
-Results-interpreter output, Phase 4 of the revision run. Every value below was read from the stored outputs of notebooks 00–03, in the precision and format printed there. Nothing was rounded, derived or carried over from the previous findings file. Where a statement compares printed numbers (for example "lowest", "above 1" or "inside the range"), it is marked *(read off printed values)*: the notebook does not print the comparison itself.
+This is the results-interpreter output for the re-run on new data. Every value below was re-read from the stored outputs of notebooks 00–03 as they stand after today's re-run, in the precision and format the notebooks print. Nothing was rounded, derived or carried over from the 2026-11-17 file. Where a statement compares printed numbers (for example "lowest", "above 1" or "inside the range"), it is marked *(read off printed values)*, because the notebook does not print the comparison itself. Lines tagged **[CHANGED DIRECTION]** are statements that are qualitatively different from the previous findings file.
 
 Sources:
 - **N0** = `data-analysis/creativity-ratings-psychometrics/notebooks/00_data_loading_preprocessing.ipynb`
@@ -8,16 +8,21 @@ Sources:
 - **N2** = `.../notebooks/02_jrt_results.ipynb` (main-paper objects)
 - **N3** = `.../notebooks/03_jrt_supplement.ipynb` (supplementary objects)
 
-Labels found: N0 has 1 (`tbl-cleaning-log`), N1 has 6, N2 has 14, N3 has 32, for 53 in total. Every label below has at least one finding. None of the N2/N3 objects shows the "placeholder line" for a missing source file.
+Labels found: N0 has 1, N1 has 6, N2 has 14 and N3 has 32, for 53 in total. These are the same labels as before. Every label below has at least one finding.
 
-Formatting as printed:
-- N0: the `to_markdown` output of a raw data frame, with no thousands separators.
-- N1 `show_table`: no thousands separators; any column with a non-integer prints 3 decimals. The `fb6df84b` output uses `round(3)`.
-- N2/N3: thousands separators. Columns with non-integers print 3 decimals. p prints as "< .001". Missing values print as "–".
-- `est_se`: estimate (SE) with 2 decimals.
-- `est_ci`: estimate [low, high].
-- `tbl-sensitivity-rater-exclusion`: 5 decimals.
-- `tbl-rater-overview`: hand-formatted, 2 decimals, no thousands separator.
+Formatting as printed (same conventions as before, plus one change):
+- N0 prints raw `to_markdown` with no thousands separators.
+- N1 `show_table` prints no thousands separators. A column containing any non-integer prints 3 decimals.
+  - **New:** the IQR column of `tbl-overview-rater-response-styles` now prints 3 decimals (for example "1.000"), because R36's IQR is 3.750.
+- N2/N3 print thousands separators, 3 decimals for non-integers, "< .001" for p and "–" for missing values.
+  - `est_se` prints estimate (SE) to 2 decimals. `est_ci` prints estimate [low, high].
+  - `tbl-sensitivity-rater-exclusion` prints 5 decimals.
+  - `tbl-rater-overview` is hand-formatted: 2 decimals, no thousands separator.
+
+**Abbreviations in this file:**
+- Purely supplementary per-rater tables are given as compact inline lists rather than full tables.
+- `tbl-grm-information-summary` (F3.18) is abbreviated to its extremes. Full rows are in N3 and `results/supplement/rater_information_summary.csv`.
+- For `tbl-category-usage` (F3.4), the full rows are given only for raters that are new or changed. Unchanged rows are marked as such.
 
 ---
 
@@ -25,219 +30,181 @@ Formatting as printed:
 
 | Quantity | Value as printed | Source label |
 |---|---|---|
-| Ratings / products / raters (analysed) | 9,831 / 3,841 / 25 | `tbl-design-summary` (N2) |
-| Empirical marginal reliability of the obtained GRM scores | 0.695, 95% CI [0.673, 0.711] (200 parameter draws) | `tbl-grm-reliability-ci`, `tbl-reliability-overview` (N3) |
-| Model-based marginal reliability, hypothetical full panel | 0.970, 95% CI [0.966, 0.973] (200 parameter draws) | `tbl-grm-reliability-ci`, `tbl-reliability-overview` (N3) |
-| Krippendorff's alpha (ordinal) | 0.402, 95% bootstrap CI [0.375, 0.427], 1,000 replications; 25 raters, 2,984 products | `tbl-naive-indices`, `tbl-reliability-overview` (N3) |
-| Cronbach's alpha, pairwise covariances | 0.959, 95% CI [0.931, 0.970] (bootstrap, 513 of 1,000 replications computable, approximate); 18 raters, 1,948 products; removed: R26;R12;R19;R14;R02;R27;R17 | `tbl-naive-indices`, `tbl-reliability-overview` (N3) |
+| Ratings / products / raters (analysed) | 10,856 / 3,843 / 34 | `tbl-design-summary` (N2) |
+| Empirical marginal reliability of the obtained GRM scores | 0.706, 95% CI [0.686, 0.719] (200 parameter draws) | `tbl-grm-reliability-ci`, `tbl-reliability-overview` (N3) |
+| Model-based marginal reliability, hypothetical full panel | 0.978, 95% CI [0.975, 0.981] (200 parameter draws) | same |
+| Krippendorff's alpha (ordinal) | 0.386, 95% bootstrap CI [0.361, 0.407], 1,000 replications; 34 raters, 3,041 products | `tbl-naive-indices`, `tbl-reliability-overview` (N3) |
+| Cronbach's alpha, pairwise covariances | 0.963, 95% CI [0.937, 0.972] (bootstrap, 508 of 1,000 replications computable, approximate); 19 raters, 1,950 products; removed: R37;R38;R26;R35;R36;R33;R34;R31;R22;R12;R19;R14;R02;R27;R17 | same |
 | Cronbach's alpha, fully crossed block | 0.785, 95% CI [0.736, 0.823] (1,000 replications); 3 raters, 270 products (rater IDs **not printed**) | same |
-| BIC, M1 vs GRM | M1 30,617.021 (ΔBIC 0.000); GRM 30,617.437 (ΔBIC 0.416) | `tbl-model-fit` (N2) |
-| BIC, M1 vs M2 | M1 30,617.021; M2 30,646.324 (ΔBIC to best 29.303) | `tbl-model-fit` (N2) |
-| BIC, M2 vs M3 | M2 30,646.324; M3 30,666.967 (ΔBIC to best 49.946) | `tbl-model-fit` (N2) |
-| M1 severity range | −1.005 (SE 0.059, R19) to 1.383 (SE 0.058, R06); span 2.388 logits | N2 stdout of cell `f52ad063` (below `fig-m1-rater-severity`) |
-| GRM discrimination range | R18 0.65 (0.26) to R26 4.17 (1.49) | `tbl-grm-rater-parameters` (N2) |
-| M3 discrimination range | R18 0.298 (SE 0.138) to R26 3.056 (SE 1.372); ratio max/min 10.254 | `tbl-discrimination-m3`, `tbl-discrimination-summary` (N3) |
-| Smallest k with simulated reliability ≥ .80 | 4 | N2 stdout of cell `49c2492b` |
-| Simulated actual design topped up to at least 4 ratings per product | 0.837 [0.832, 0.842] | `tbl-grm-reliability-min-ratings`, `tbl-reliability-overview` (N3) |
+| BIC, M1 vs GRM | M1 33,758.516 (ΔBIC 0.000); GRM 33,907.907 (ΔBIC 149.391) | `tbl-model-fit` (N2) |
+| BIC, M1 vs M2 | M1 33,758.516; M2 33,919.859 (ΔBIC to best 161.343) | `tbl-model-fit` |
+| BIC, M2 vs M3 | M2 33,919.859; M3 33,960.730 (ΔBIC to best 202.214) | `tbl-model-fit` |
+| M1 severity range | −1.320 (SE 0.067, R31) to 1.363 (SE 0.057, R06); span 2.684 logits **[CHANGED DIRECTION: the most lenient rater is now R31, not R19]** | N2 stdout below `fig-m1-rater-severity` |
+| GRM discrimination range | R18 0.65 (0.26) to R37 7.63 (5.69) **[CHANGED DIRECTION: the maximum is now R37, not R26]** | `tbl-grm-rater-parameters` (N2) |
+| M3 discrimination range | R18 0.302 (SE 0.138) to R37 6.343 (SE 4.925); ratio max/min 21.034 **[CHANGED DIRECTION: the maximum is now R37]** | `tbl-discrimination-m3`, `tbl-discrimination-summary` (N3) |
+| Smallest k with simulated reliability ≥ .80 | 4 (unchanged) | N2 stdout, cell `49c2492b` |
+| Simulated actual design topped up to at least 4 ratings per product | 0.833 [0.828, 0.837] | `tbl-grm-reliability-min-ratings`, `tbl-reliability-overview` (N3) |
 
 ---
 
 ## N0: Data loading and preprocessing
 
-**F0.1 Raw export and pseudonymisation**
-- **Finding:** The sheet export was downloaded with 11323 rows. The pseudonym key holds 30 raters, 1 of them new in this download.
-- **Linked object:** none. These are stdout lines of cells `520638b8` and `fdbdb3b4`.
-- **Numbers:** "Downloaded 11323 rows." and "Raters in the key: 30; new in this download: 1 (key saved to data/raw/rater_pseudonym_key.csv)". The event lookup cell `722729d7` printed "Event details saved: … (4284 actions)".
+**F0.1 Raw export, account merge and pseudonymisation**
+- **Finding:** The sheet export has 12397 rows. One duplicate account was merged (200 rows relabelled). The pseudonym key now holds 38 raters, 8 of them new in this download.
+- **Linked object:** none. The values are stdout of cells `520638b8` and `fdbdb3b4`.
+- **Numbers:**
+  - "Downloaded 12397 rows."
+  - "Account merges: 1 duplicate account(s), 200 rows relabelled to the canonical account."
+  - "Raters in the key: 38; new in this download: 8 (key saved to data/raw/rater_pseudonym_key.csv)"
+  - Cell `722729d7`: "Event details saved: … (4284 actions)"
 - **Direction/comparison:** —
-- **Caveats in data:** The 4284 event rows refer to all action ids in the raw export, before any cleaning.
+- **Caveats in data:**
+  - The merge runs before pseudonymisation, and no original IDs are printed.
+  - N0 does not print which pseudonym is the merged rater. That this is R22 comes from the task brief, not from N0.
 
 **F0.2 Cleaning steps**
-- **Finding:** Five cleaning steps reduced 11323 raw rows to 9863 rows.
+- **Finding:** Six logged cleaning steps reduced 12397 raw rows to 10886 rows. The first step, merge_rater_accounts, removes no rows.
 - **Linked object:** `tbl-cleaning-log`
 - **Numbers (as printed):**
 
   | step | n_rows_before | n_rows_after | n_rows_affected | description |
   |---|---|---|---|---|
-  | drop_action_not_recognized | 11323 | 9891 | 1432 | Rows where the rater flagged the action as not recognized were excluded |
-  | drop_missing_id | 9891 | 9891 | 0 | Rows with missing action_id/rater_id removed |
-  | drop_out_of_range | 9891 | 9890 | 1 | Rating values outside {1,...,7} or non-integer removed |
-  | drop_missing_rating | 9890 | 9890 | 0 | Rows with missing or non-convertible rating removed |
-  | resolve_duplicates | 9890 | 9863 | 27 | Duplicates resolved: latest entry per (action_id, rater_id) kept |
+  | merge_rater_accounts | 12397 | 12397 | 0 | 200 rows from 1 duplicate account(s) relabelled to the person's canonical account (no rows removed) |
+  | drop_action_not_recognized | 12397 | 10918 | 1479 | Rows where the rater flagged the action as not recognized were excluded |
+  | drop_missing_id | 10918 | 10918 | 0 | Rows with missing action_id/rater_id removed |
+  | drop_out_of_range | 10918 | 10917 | 1 | Rating values outside {1,...,7} or non-integer removed |
+  | drop_missing_rating | 10917 | 10917 | 0 | Rows with missing or non-convertible rating removed |
+  | resolve_duplicates | 10917 | 10886 | 31 | Duplicates resolved: latest entry per (action_id, rater_id) kept |
 
-- **Direction/comparison:** —
 - **Caveats in data:**
-  - Stdout of `fb9eaf36`: "Rows flagged as action_not_recognized: 1432".
-  - Stdout of `36dd5cb3`: missing action_id 0, missing rater_id 0, non-convertible values 0.
-  - The single out-of-range value was a rating of 0.0 by R04 (cell `793192b4`).
-  - Rule for duplicates (markdown `6ad60c29`): "the entry with the latest timestamp is kept". Sheet order is not used.
+  - "Rows flagged as action_not_recognized: 1479".
+  - Missing action_id 0, missing rater_id 0, non-convertible values 0.
+  - The single out-of-range value is again a rating of 0.0 by R04.
+  - The duplicate rule is unchanged ("latest timestamp is kept").
 
 **F0.3 Duplicates**
-- **Finding:** 53 rows had a duplicated (action_id, rater_id) combination, and resolving them removed 27 rows.
-- **Linked object:** none (stdout of `72468670`). The pair count is printed in N2 `tbl-design-summary`.
+- **Finding:** 61 rows had a duplicated (action_id, rater_id) combination. Resolving them removed 31 rows.
+- **Linked object:** none (stdout of `72468670`). The pair counts are in N2 `tbl-design-summary`.
 - **Numbers:**
-  - "Rows with a duplicate (action_id, rater_id) combination: 53"
-  - "Cleaning complete: 9891 -> 9863 rows." (`n0` was set after the not-recognised step.)
-  - N2 `tbl-design-summary`: "duplicate pairs resolved in 00: 26" and "duplicate pairs conflicting: 1".
-- **Direction/comparison:**
-  - In the printed listing, one combination (R22) appears three times. *(read off printed values)*
-  - The one conflicting pair is R14 with ratings 1.0 and 2.0. All other duplicates carry identical ratings. *(read off printed values)*
+  - N0 stdout: "Rows with a duplicate (action_id, rater_id) combination: 61" and "Cleaning complete: 10918 -> 10886 rows."
+  - N2: "duplicate pairs resolved in 00: 30" and "duplicate pairs conflicting: 1".
+- **Direction/comparison:** The printed listing in N0 is now truncated ("..."). The following can be seen only in `results/tables/flagged_duplicate_rater_action_pairs.csv`, **not in the notebook printout**:
+  - The R22 combination appears three times.
+  - The conflicting pair is R14 with ratings 1.0 and 2.0.
 - **Caveats in data:** —
 
 **F0.4 Cleaned data before exclusion**
-- **Finding:** The cleaned file has 9863 rows from 30 raters and 3842 actions.
-- **Linked object:** none (stdout of `dd37b3ec`).
-- **Numbers:** "Cleaned data saved: … (9863 rows)", "Raters: 30", "Actions: 3842", "Warnings collected: 3".
-- **Direction/comparison:** —
-- **Caveats in data:** The counts are before the exclusion of raters with fewer than 15 ratings.
+- **Finding:** The cleaned file has 10886 rows from 38 raters and 3844 actions.
+- **Numbers:** "Cleaned data saved: … (10886 rows)", "Raters: 38", "Actions: 3844", "Warnings collected: 3".
+- **Caveats in data:** These counts are before the exclusion of raters with fewer than 15 ratings.
 
 ---
 
 ## N1: Data overview (after exclusion)
 
 **F1.1 Exclusion and sample size**
-- **Finding:** Of 9863 loaded ratings, 32 ratings from 5 raters with fewer than 15 ratings were excluded. 9831 ratings of 3841 products by 25 raters remain.
-- **Linked object:** none (stdout of `f6039400` and `981d6824`). The same counts appear in `tbl-overview-ratings-per-action`.
+- **Finding:** Of 10886 loaded ratings, 30 ratings from 4 raters with fewer than 15 ratings were excluded. That leaves 10856 ratings of 3843 products by 34 raters. **[CHANGED DIRECTION: 4 excluded raters instead of 5; R22 is no longer excluded]**
 - **Numbers:**
-  - "Loaded 9863 ratings; excluded 32 ratings from 5 raters with fewer than 15 ratings (R20, R21, R22, R28, R29); 9831 ratings remain."
-  - "Total ratings: 9831", "Distinct products: 3841", "Distinct raters: 25"
-  - "Average ratings per product: 2.56", "Average ratings per rater: 393.2"
-- **Direction/comparison:** —
-- **Caveats in data:** —
+  - "Loaded 10886 ratings; excluded 30 ratings from 4 raters with fewer than 15 ratings (R20, R21, R28, R29); 10856 ratings remain."
+  - "Total ratings: 10856"; "Distinct products: 3843"; "Distinct raters: 34"
+  - "Average ratings per product: 2.82"; "Average ratings per rater: 319.3"
 
 **F1.2 Ratings per product and per rater**
-- **Finding:** 857 products have 1 rating, 2227 have 2 and 757 have 3 or more. The maximum is 14 ratings per product. Raters gave between 47 and 1174 ratings.
+- **Finding:** 802 products have 1 rating, 1631 have 2 and 1410 have 3 or more. The maximum is 14 ratings per product. Raters gave between 17 and 1174 ratings.
 - **Linked object:** `tbl-overview-ratings-per-action`
 - **Numbers (as printed):**
-
-  | quantity | value |
-  |---|---|
-  | n_ratings | 9831 |
-  | n_products | 3841 |
-  | n_raters | 25 |
-  | n_products_1_rating | 857 |
-  | n_products_2_ratings | 2227 |
-  | n_products_3plus_ratings | 757 |
-  | share_products_1_rating | 0.223 |
-  | share_products_2_ratings | 0.580 |
-  | share_products_3plus_ratings | 0.197 |
-  | max_ratings_per_product | 14 |
-  | mean_ratings_per_product | 2.559 |
-  | harmonic_mean_ratings_per_product | 1.819 |
-  | median_ratings_per_rater | 369 |
-  | min_ratings_per_rater | 47 |
-  | max_ratings_per_rater | 1174 |
-
-- **Full distribution of products by number of ratings** (stdout of `3b12b8bf`):
-
-  | Ratings per product | Products |
-  |---|---|
-  | 1 | 857 |
-  | 2 | 2227 |
-  | 3 | 73 |
-  | 4 | 93 |
-  | 5 | 143 |
-  | 6 | 185 |
-  | 7 | 124 |
-  | 8 | 77 |
-  | 9 | 25 |
-  | 10 | 22 |
-  | 11 | 8 |
-  | 12 | 5 |
-  | 13 | 1 |
-  | 14 | 1 |
-
-- **Cumulative counts ("k or more ratings"):** 1: 3841; 2: 2984; 3: 757; 4: 684; 5: 591; 6: 448; 7: 263; 8: 139; 9: 62; 10: 37; 11: 15; 12: 7; 13: 2; 14: 1.
-- **Ratings per rater (ascending):**
-
-  | Rater | Ratings | Rater | Ratings | Rater | Ratings |
-  |---|---|---|---|---|---|
-  | R30 | 47 | R12 | 264 | R07 | 547 |
-  | R27 | 47 | R14 | 327 | R23 | 589 |
-  | R17 | 52 | R16 | 357 | R04 | 620 |
-  | R18 | 55 | R11 | 369 | R05 | 633 |
-  | R15 | 73 | R10 | 383 | R03 | 720 |
-  | R26 | 136 | R09 | 400 | R02 | 873 |
-  | R25 | 138 | R24 | 481 | R01 | 1174 |
-  | R19 | 250 | R06 | 520 | R08 | 522 |
-  | R13 | 254 | | | | |
-
-- **Direction/comparison:**
-  - Four raters have about 50 ratings: R17 (52), R18 (55), R27 (47) and R30 (47). *(read off printed values)*
-  - R26 has 136 ratings and R24 has 481. *(read off printed values)*
-- **Caveats in data:** Rows from 10 ratings up rest on 22, 8, 5, 1 and 1 products.
+  - n_ratings 10856; n_products 3843; n_raters 34
+  - n_products_1_rating 802; n_products_2_ratings 1631; n_products_3plus_ratings 1410
+  - share_products_1_rating 0.209; share_products_2_ratings 0.424; share_products_3plus_ratings 0.367
+  - max_ratings_per_product 14; mean_ratings_per_product 2.825; harmonic_mean_ratings_per_product 1.958
+  - median_ratings_per_rater 252; min_ratings_per_rater 17; max_ratings_per_rater 1174
+- **Distribution of products by number of ratings** (stdout of `3b12b8bf`): 1: 802; 2: 1631; 3: 644; 4: 155; 5: 107; 6: 176; 7: 145; 8: 93; 9: 44; 10: 26; 11: 11; 12: 5; 13: 3; 14: 1.
+- **Cumulative counts ("k or more ratings"):** 1: 3843; 2: 3041; 3: 1410; 4: 766; 5: 611; 6: 504; 7: 328; 8: 183; 9: 90; 10: 46; 11: 20; 12: 9; 13: 4; 14: 1.
+- **Ratings per rater (ascending):** R38 17; R37 21; R27 47; R30 47; R17 52; R18 55; R36 66; R15 73; R35 91; R34 96; R33 115; R25 138; R26 168; R31 193; R22 194; R32 200; R19 250; R13 254; R12 264; R14 327; R16 357; R11 369; R10 383; R09 400; R24 481; R06 520; R08 522; R07 547; R23 589; R04 620; R05 633; R03 720; R02 873; R01 1174.
+- **Direction/comparison** *(read off printed values)*:
+  - The two raters with the fewest ratings are R38 (17) and R37 (21). They are below the old ~50 group of R27 47, R30 47, R17 52 and R18 55. **[CHANGED DIRECTION: the minimum is no longer 47]**
+  - R26 now has 168 ratings (previously 136).
+- **Caveats in data:** The rows from 10 ratings up rest on 26, 11, 5, 3 and 1 products.
 
 **F1.3 Connectivity and rater overlap**
-- **Finding:** The rater–product graph forms one connected component (3841 products, 25 raters). A rater's overlap with their best-connected partner ranges from 41 (R30) to 416 (R23, R24).
-- **Linked object:** `fig-overview-rater-overlap`. The values come from the stdout of `bacf60d8` and `aa371443`.
+- **Finding:** There is one connected component (3843 products, 34 raters). A rater's overlap with their best-connected partner ranges from 13 (R38) to 416 (R23, R24). **[CHANGED DIRECTION: the minimum is now R38, not R30]**
+- **Linked object:** `fig-overview-rater-overlap` (values from the stdout of `bacf60d8` and `aa371443`).
 - **Numbers:**
   - "Number of connected components: 1"
-  - Best-partner overlap (ascending): R30 41, R27 42, R17 44, R19 47, R26 49, R18 50, R15 64, R14 114, R25 125, R12 145, R09 147, R13 154, R10 157, R05 190, R08 191, R06 240, R02 257, R04 257, R16 307, R01 329, R03 329, R11 357, R07 371, R23 416, R24 416.
-- **Direction/comparison:** —
-- **Caveats in data:** The figure itself prints no numbers (a heat map of jointly rated products).
+  - Best-partner overlap: R38 13, R37 19, R36 20, R35 31, R34 32, R33 38, R30 41, R27 42, R17 44, R19 47, R18 50, R26 59, R15 64, R31 68, R22 76, R14 114, R25 125, R12 145, R09 147, R13 154, R10 157, R32 174, R05 190, R08 191, R06 240, R02 257, R04 257, R16 307, R03 329, R01 329, R11 357, R07 371, R24 416, R23 416.
 
 **F1.4 Distribution of all ratings**
-- **Finding:** Categories 1 and 2 hold the largest shares of all ratings. Category 7 holds the smallest.
-- **Linked object:** `fig-overview-rating-distribution`. The values come from the stdout of `31873726`.
+- **Finding:** Categories 1 and 2 hold the largest shares of all ratings, and category 7 the smallest.
+- **Linked object:** `fig-overview-rating-distribution` (stdout of `31873726`).
 - **Numbers:**
 
   | Category | n | share |
   |---|---|---|
-  | 1 | 2278 | 0.231716 |
-  | 2 | 2501 | 0.254399 |
-  | 3 | 1940 | 0.197335 |
-  | 4 | 1455 | 0.148001 |
-  | 5 | 1032 | 0.104974 |
-  | 6 | 476 | 0.048418 |
-  | 7 | 149 | 0.015156 |
+  | 1 | 2498 | 0.230103 |
+  | 2 | 2713 | 0.249908 |
+  | 3 | 2132 | 0.196389 |
+  | 4 | 1614 | 0.148674 |
+  | 5 | 1163 | 0.107130 |
+  | 6 | 555 | 0.051124 |
+  | 7 | 181 | 0.016673 |
 
 - **Direction/comparison:** Frequencies decrease from category 2 to category 7. *(read off printed values)*
-- **Caveats in data:** —
 
 **F1.5 Rater response styles**
-- **Finding:** Rater mean ratings range from 1.760 (R06) to 4.012 (R19). Eight raters used fewer than 7 categories.
-- **Linked object:** `tbl-overview-rater-response-styles` and `fig-overview-rater-response-styles` (panels A–D).
-- **Numbers (`tbl-overview-rater-response-styles`, as printed; sorted by mean):**
-
-  | Rater | Ratings | Mean | Median | SD | IQR | Categories used | Entropy | Share 1 | Share 7 | Share extreme | Share middle |
-  |---|---|---|---|---|---|---|---|---|---|---|---|
-  | R06 | 520 | 1.760 | 1 | 1.111 | 1 | 6 | 1.191 | 0.579 | 0.000 | 0.579 | 0.192 |
-  | R27 | 47 | 2.064 | 2 | 1.241 | 2 | 5 | 1.337 | 0.447 | 0.000 | 0.447 | 0.277 |
-  | R17 | 52 | 2.077 | 2 | 1.296 | 2 | 5 | 1.367 | 0.481 | 0.000 | 0.481 | 0.327 |
-  | R01 | 1174 | 2.164 | 2 | 1.022 | 2 | 6 | 1.358 | 0.287 | 0.000 | 0.287 | 0.315 |
-  | R14 | 327 | 2.223 | 2 | 1.364 | 2 | 7 | 1.494 | 0.413 | 0.006 | 0.419 | 0.318 |
-  | R11 | 369 | 2.333 | 2 | 1.397 | 2 | 7 | 1.532 | 0.344 | 0.003 | 0.347 | 0.309 |
-  | R07 | 547 | 2.404 | 2 | 1.406 | 2 | 7 | 1.580 | 0.335 | 0.004 | 0.338 | 0.353 |
-  | R30 | 47 | 2.638 | 2 | 1.750 | 3 | 7 | 1.670 | 0.383 | 0.043 | 0.426 | 0.383 |
-  | R05 | 633 | 2.716 | 2 | 1.554 | 3 | 7 | 1.700 | 0.251 | 0.019 | 0.270 | 0.382 |
-  | R03 | 720 | 2.750 | 3 | 1.402 | 2 | 6 | 1.643 | 0.224 | 0.000 | 0.224 | 0.493 |
-  | R04 | 620 | 2.821 | 2 | 1.628 | 3 | 7 | 1.715 | 0.265 | 0.008 | 0.273 | 0.405 |
-  | R26 | 136 | 2.853 | 3 | 1.353 | 2 | 6 | 1.648 | 0.169 | 0.000 | 0.169 | 0.507 |
-  | R10 | 383 | 2.997 | 3 | 1.311 | 2 | 7 | 1.564 | 0.065 | 0.005 | 0.070 | 0.488 |
-  | R08 | 522 | 3.000 | 3 | 1.545 | 2 | 7 | 1.761 | 0.193 | 0.013 | 0.207 | 0.492 |
-  | R25 | 138 | 3.029 | 3 | 1.249 | 2 | 6 | 1.602 | 0.130 | 0.000 | 0.130 | 0.638 |
-  | R02 | 873 | 3.032 | 3 | 1.841 | 3 | 7 | 1.822 | 0.276 | 0.052 | 0.328 | 0.391 |
-  | R16 | 357 | 3.084 | 3 | 1.285 | 2 | 7 | 1.639 | 0.104 | 0.008 | 0.112 | 0.622 |
-  | R12 | 264 | 3.360 | 3 | 1.152 | 1 | 7 | 1.547 | 0.042 | 0.004 | 0.045 | 0.735 |
-  | R15 | 73 | 3.466 | 3 | 1.700 | 3 | 7 | 1.793 | 0.096 | 0.027 | 0.123 | 0.452 |
-  | R23 | 589 | 3.469 | 3 | 1.531 | 3 | 7 | 1.799 | 0.110 | 0.029 | 0.139 | 0.625 |
-  | R09 | 400 | 3.643 | 4 | 1.819 | 3 | 7 | 1.903 | 0.158 | 0.055 | 0.212 | 0.495 |
-  | R13 | 254 | 3.681 | 4 | 1.116 | 1 | 7 | 1.520 | 0.016 | 0.004 | 0.020 | 0.799 |
-  | R24 | 481 | 3.715 | 4 | 1.504 | 2 | 7 | 1.787 | 0.071 | 0.019 | 0.089 | 0.630 |
-  | R18 | 55 | 3.836 | 4 | 1.259 | 2 | 6 | 1.584 | 0.018 | 0.000 | 0.018 | 0.764 |
-  | R19 | 250 | 4.012 | 4 | 1.646 | 2 | 7 | 1.865 | 0.068 | 0.064 | 0.132 | 0.580 |
-
-- **Direction/comparison:**
-  - R19 has the highest raw mean and R06 the lowest. *(read off printed values)*
-  - SD ranges from 1.022 (R01) to 1.841 (R02). *(read off printed values)*
-  - Raters using fewer than 7 categories: R27 and R17 (5 categories each); R06, R01, R03, R26, R25 and R18 (6 categories each). *(read off printed values)*
-- **Caveats in data:** R09's mean prints as 3.642 in the `round(3)` output of `fb6df84b` and as 3.643 in the labelled table (see Flags).
+- **Finding:** Rater means range from 1.760 (R06) to 4.508 (R31). Thirteen raters used fewer than 7 categories. **[CHANGED DIRECTION: the highest mean is now R31, not R19; 13 raters instead of 8]**
+- **Linked object:** `tbl-overview-rater-response-styles`, `fig-overview-rater-response-styles`
+- **Numbers (abbreviated; full table in N1 and `results/tables/rater_descriptive_statistics.csv`).** Each entry reads Rater: n | mean | SD | categories used | share 1 | share 7 | share middle | entropy. Raters are sorted by mean.
+  - R06: 520 | 1.760 | 1.111 | 6 | 0.579 | 0.000 | 0.192 | 1.191
+  - R37: 21 | 1.905 | 1.044 | 4 | 0.476 | 0.000 | 0.286 | 1.235
+  - R34: 96 | 2.010 | 1.310 | 6 | 0.479 | 0.000 | 0.229 | 1.340
+  - R27: 47 | 2.064 | 1.241 | 5 | 0.447 | 0.000 | 0.277 | 1.337
+  - R17: 52 | 2.077 | 1.296 | 5 | 0.481 | 0.000 | 0.327 | 1.367
+  - R01: 1174 | 2.164 | 1.022 | 6 | 0.287 | 0.000 | 0.315 | 1.358
+  - R35: 91 | 2.165 | 1.515 | 6 | 0.495 | 0.000 | 0.264 | 1.410
+  - R14: 327 | 2.223 | 1.364 | 7 | 0.413 | 0.006 | 0.318 | 1.494
+  - R32: 200 | 2.285 | 1.419 | 7 | 0.410 | 0.015 | 0.350 | 1.522
+  - R11: 369 | 2.333 | 1.397 | 7 | 0.344 | 0.003 | 0.309 | 1.532
+  - R07: 547 | 2.404 | 1.406 | 7 | 0.335 | 0.004 | 0.353 | 1.580
+  - R30: 47 | 2.638 | 1.750 | 7 | 0.383 | 0.043 | 0.383 | 1.670
+  - R05: 633 | 2.716 | 1.554 | 7 | 0.251 | 0.019 | 0.382 | 1.700
+  - R03: 720 | 2.750 | 1.402 | 6 | 0.224 | 0.000 | 0.493 | 1.643
+  - R26: 168 | 2.815 | 1.289 | 6 | 0.155 | 0.000 | 0.512 | 1.612
+  - R04: 620 | 2.821 | 1.628 | 7 | 0.265 | 0.008 | 0.405 | 1.715
+  - R10: 383 | 2.997 | 1.311 | 7 | 0.065 | 0.005 | 0.488 | 1.564
+  - R08: 522 | 3.000 | 1.545 | 7 | 0.193 | 0.013 | 0.492 | 1.761
+  - R25: 138 | 3.029 | 1.249 | 6 | 0.130 | 0.000 | 0.638 | 1.602
+  - R02: 873 | 3.032 | 1.841 | 7 | 0.276 | 0.052 | 0.391 | 1.822
+  - R36: 66 | 3.061 | 2.030 | 7 | 0.258 | 0.076 | 0.227 | 1.745 (IQR 3.750)
+  - R16: 357 | 3.084 | 1.285 | 7 | 0.104 | 0.008 | 0.622 | 1.639
+  - R22: 194 | 3.268 | 1.377 | 7 | 0.062 | 0.005 | 0.582 | 1.659
+  - R12: 264 | 3.360 | 1.152 | 7 | 0.042 | 0.004 | 0.735 | 1.547
+  - R15: 73 | 3.466 | 1.700 | 7 | 0.096 | 0.027 | 0.452 | 1.793
+  - R23: 589 | 3.469 | 1.531 | 7 | 0.110 | 0.029 | 0.625 | 1.799
+  - R09: 400 | 3.643 | 1.819 | 7 | 0.158 | 0.055 | 0.495 | 1.903
+  - R38: 17 | 3.647 | 1.169 | 5 | 0.000 | 0.000 | 0.765 | 1.499
+  - R13: 254 | 3.681 | 1.116 | 7 | 0.016 | 0.004 | 0.799 | 1.520
+  - R24: 481 | 3.715 | 1.504 | 7 | 0.071 | 0.019 | 0.630 | 1.787
+  - R18: 55 | 3.836 | 1.259 | 6 | 0.018 | 0.000 | 0.764 | 1.584
+  - R19: 250 | 4.012 | 1.646 | 7 | 0.068 | 0.064 | 0.580 | 1.865
+  - R33: 115 | 4.078 | 1.171 | 6 | 0.000 | 0.017 | 0.800 | 1.554
+  - R31: 193 | 4.508 | 1.585 | 7 | 0.026 | 0.109 | 0.570 | 1.821
+- **Direction/comparison** *(read off printed values)*:
+  - R31 has the highest raw mean and R06 the lowest. R19 (4.012) is now third, after R31 and R33. **[CHANGED DIRECTION]**
+  - SD ranges from 1.022 (R01) to 2.030 (R36). **[CHANGED DIRECTION: the maximum was R02 1.841]**
+  - The share of category 1 ranges from 0.579 (R06) to 0.000 (R33, R38). **[CHANGED DIRECTION: the minimum was R13 0.016]**
+  - The share of category 7 is highest for R31 (0.109). **[CHANGED DIRECTION: it was R19 0.064]**
+  - The middle share is highest for R33 (0.800), then R13 (0.799), R38 (0.765), R18 (0.764) and R12 (0.735). It is lowest for R06 (0.192). **[CHANGED DIRECTION: R13 is no longer highest]**
+  - Entropy ranges from 1.191 (R06) to 1.903 (R09), unchanged.
+  - Raters using fewer than 7 categories:
+    - R37 (4)
+    - R27, R17 and R38 (5 each)
+    - R06, R34, R01, R35, R03, R26, R25, R18 and R33 (6 each)
+- **Caveats in data:**
+  - R09's mean prints as 3.642 in the `round(3)` output of `fb6df84b` and as 3.643 in the labelled table.
+  - R38 (17) and R37 (21) rest on very few ratings.
 
 **F1.6 Degree distributions**
-- **Finding:** No rater rated 2 or fewer products.
-- **Linked object:** `fig-overview-degree-distributions`. The value is in the stdout of `9f03e286`.
-- **Numbers:** "Raters with <= 2 rated products: 0". The figure shows the same distributions as F1.2.
-- **Direction/comparison:** —
-- **Caveats in data:** —
+- **Finding:** "Raters with <= 2 rated products: 0" (`fig-overview-degree-distributions`).
 
 ---
 
@@ -246,791 +213,514 @@ Formatting as printed:
 ### Data basis
 
 **F2.1 Design summary**
-- **Finding:** All models use 9,831 ratings of 3,841 products by 25 raters. The design matrix fill is 0.102, with one connected component. 23 of 300 rater pairs share no products.
+- **Finding:** The models use 10,856 ratings of 3,843 products by 34 raters. Matrix fill is 0.083, with one component. 90 of 561 rater pairs share no products.
 - **Linked object:** `tbl-design-summary`
 - **Numbers (as printed):**
-
-  | Quantity | Value |
-  |---|---|
-  | n ratings | 9,831 |
-  | n products | 3,841 |
-  | n raters | 25 |
-  | min ratings per rater (exclusion cut-off) | 15 |
-  | raters excluded | R20;R21;R22;R28;R29 |
-  | ratings excluded | 32 |
-  | products dropped | 1 |
-  | n categories | 7 |
-  | scale | 1-7 |
-  | internal coding | rating - 1 (0-6) |
-  | ratings per product mean | 2.559 |
-  | ratings per product median | 2 |
-  | ratings per product min | 1 |
-  | ratings per product max | 14 |
-  | ratings per product harmonic mean | 1.819 |
-  | products with 1 rating | 857 |
-  | ratings per rater min | 47 |
-  | ratings per rater max | 1,174 |
-  | matrix fill | 0.102 |
-  | n components | 1 |
-  | rater pairs total | 300 |
-  | rater pairs without overlap | 23 |
-  | rater pairs overlap median | 22.500 |
-  | raters with category gaps | 8 |
-  | raters with internal gap | 1 |
-  | duplicate pairs resolved in 00 | 26 |
-  | duplicate pairs conflicting | 1 |
-
-- **Direction/comparison:** —
+  - n ratings 10,856; n products 3,843; n raters 34
+  - min ratings per rater (exclusion cut-off) 15
+  - raters excluded R20;R21;R28;R29; ratings excluded 30; products dropped 1
+  - n categories 7; scale 1-7; internal coding rating - 1 (0-6)
+  - ratings per product: mean 2.825; median 2; min 1; max 14; harmonic mean 1.958
+  - products with 1 rating 802
+  - ratings per rater: min 17; max 1,174
+  - matrix fill 0.083; n components 1
+  - rater pairs total 561; rater pairs without overlap 90; rater pairs overlap median 10
+  - raters with category gaps 13; raters with internal gap 1
+  - duplicate pairs resolved in 00: 30; duplicate pairs conflicting: 1
 - **Caveats in data:**
-  - Note `65dd75e4`: "missing ratings are left out of the likelihood, not imputed."
-  - Retained raters in every rater table: R01–R19, R23–R27, R30.
+  - Retained raters in every rater table: R01–R19, R22–R27, R30–R38. **[CHANGED DIRECTION: R22 and R31–R38 are added]**
+  - The note still says missing ratings are "left out of the likelihood, not imputed."
 
 **F2.2 Category use per rater (figure)**
-- **Finding:** The figure shows each rater's share of ratings per category, sorted by raw mean. Labels give the number of ratings and any unused categories.
-- **Linked object:** `fig-category-usage-shares`
-- **Numbers:** The figure labels are drawn from the same data as `tbl-category-usage` (F3.4). No separate numbers are printed.
-- **Direction/comparison:** —
-- **Caveats in data:** The note says raters who never use a category "get fewer thresholds in mirt".
+- `fig-category-usage-shares` prints no separate numbers. It is drawn from the same data as `tbl-category-usage` (F3.4).
 
 ### Scoring model
 
 **F2.3 Information criteria**
-- **Finding:** The GRM has the lowest AIC and SABIC. M1 has the lowest BIC, and the GRM's BIC is 0.416 higher.
+- **Finding:** The GRM has the lowest AIC and SABIC. M1 has the lowest BIC, and the GRM's BIC is 149.391 higher.
 - **Linked object:** `tbl-model-fit`
 - **Numbers (as printed):**
 
   | Model | Software | Family | Log-likelihood | Parameters | AIC | BIC | SABIC | ΔAIC | ΔBIC | ΔSABIC |
   |---|---|---|---|---|---|---|---|---|---|---|
-  | M1 (rating-scale MFRM) | sirt::rm.facets | adjacent category | -15,180.581 | 31 | 30,423.163 | 30,617.021 | 30,518.517 | 837.551 | 0.000 | 425.373 |
-  | M2 (partial-credit MFRM) | mirt | adjacent category | -14,741.291 | 141 | 29,764.582 | 30,646.324 | 30,198.292 | 178.970 | 29.303 | 105.147 |
-  | M3 (GPCM) | mirt | adjacent category | -14,652.571 | 165 | 29,635.141 | 30,666.967 | 30,142.674 | 49.530 | 49.946 | 49.530 |
-  | GRM | mirt | cumulative (not in LR ladder) | -14,627.806 | 165 | 29,585.612 | 30,617.437 | 30,093.144 | 0.000 | 0.416 | 0.000 |
+  | M1 (rating-scale MFRM) | sirt::rm.facets | adjacent category | -16,714.178 | 40 | 33,508.356 | 33,758.516 | 33,631.415 | 976.331 | 0.000 | 422.565 |
+  | M2 (partial-credit MFRM) | mirt | adjacent category | -16,188.180 | 187 | 32,750.359 | 33,919.859 | 33,325.660 | 218.334 | 161.343 | 116.811 |
+  | M3 (GPCM) | mirt | adjacent category | -16,072.424 | 220 | 32,584.848 | 33,960.730 | 33,261.673 | 52.824 | 202.214 | 52.824 |
+  | GRM | mirt | cumulative (not in LR ladder) | -16,046.012 | 220 | 32,532.025 | 33,907.907 | 33,208.849 | 0.000 | 149.391 | 0.000 |
 
 - **Direction/comparison** *(read off printed values)*:
-  - AIC ranks the models GRM < M3 < M2 < M1. SABIC gives the same order.
-  - BIC ranks them M1 < GRM < M2 < M3.
-  - Within the ladder, BIC is lower for M1 than for M2, and lower for M2 than for M3.
-  - M3 and the GRM both have 165 parameters.
-- **Caveats in data:**
-  - Note `e9c5d61f`: the GRM "belongs to the cumulative family, so it is compared with the ladder by information criteria only".
-  - Pairwise BIC differences other than Δ-to-best (for example M3 − M2) are **not printed; not quotable**.
+  - AIC and SABIC rank GRM < M3 < M2 < M1. BIC ranks M1 < GRM < M2 < M3. These are the same orders as before.
+  - The GRM's ΔBIC rose from 0.416 to 149.391. M1 and the GRM are no longer close on BIC. **[CHANGED DIRECTION: no longer a near-tie]**
+  - M3 and the GRM both have 220 parameters.
+- **Caveats in data:** Pairwise BIC differences other than Δ-to-best (for example M3 − M2) are **not printed**.
 
 ### Reliability and number of ratings
 
 **F2.4 Product-level reliability by number of ratings**
-- **Finding:** Mean rel_post rises from 0.526 (1 rating, 857 products) to 0.955 (14 ratings, 1 product). The mean decreases once, from 0.917 at 9 ratings to 0.915 at 10 ratings.
+- **Finding:** Mean rel_post rises from 0.516 (1 rating, 802 products) to 0.956 (14 ratings, 1 product). It decreases once, from 0.918 at 9 to 0.912 at 10, and is equal at 12 and 13 (0.937).
 - **Linked object:** `tbl-grm-reliability-by-n`
 - **Numbers (as printed):**
 
   | Ratings per product | Products | Mean rel_post | Median rel_post | Mean rel_info | Mean PSD |
   |---|---|---|---|---|---|
-  | 1 | 857 | 0.526 | 0.541 | 0.546 | 0.683 |
-  | 2 | 2,227 | 0.703 | 0.713 | 0.717 | 0.540 |
-  | 3 | 73 | 0.770 | 0.777 | 0.791 | 0.472 |
-  | 4 | 93 | 0.815 | 0.834 | 0.817 | 0.425 |
-  | 5 | 143 | 0.852 | 0.860 | 0.858 | 0.382 |
-  | 6 | 185 | 0.879 | 0.886 | 0.882 | 0.346 |
-  | 7 | 124 | 0.891 | 0.897 | 0.897 | 0.328 |
-  | 8 | 77 | 0.904 | 0.908 | 0.907 | 0.308 |
-  | 9 | 25 | 0.917 | 0.923 | 0.916 | 0.286 |
-  | 10 | 22 | 0.915 | 0.926 | 0.917 | 0.286 |
-  | 11 | 8 | 0.919 | 0.925 | 0.921 | 0.282 |
-  | 12 | 5 | 0.931 | 0.928 | 0.930 | 0.261 |
-  | 13 | 1 | 0.944 | 0.944 | 0.945 | 0.237 |
-  | 14 | 1 | 0.955 | 0.955 | 0.954 | 0.211 |
+  | 1 | 802 | 0.516 | 0.540 | 0.536 | 0.690 |
+  | 2 | 1,631 | 0.698 | 0.709 | 0.712 | 0.543 |
+  | 3 | 644 | 0.763 | 0.772 | 0.774 | 0.481 |
+  | 4 | 155 | 0.808 | 0.823 | 0.812 | 0.433 |
+  | 5 | 107 | 0.850 | 0.858 | 0.855 | 0.385 |
+  | 6 | 176 | 0.878 | 0.884 | 0.881 | 0.346 |
+  | 7 | 145 | 0.893 | 0.898 | 0.899 | 0.324 |
+  | 8 | 93 | 0.903 | 0.910 | 0.906 | 0.309 |
+  | 9 | 44 | 0.918 | 0.922 | 0.917 | 0.284 |
+  | 10 | 26 | 0.912 | 0.925 | 0.915 | 0.290 |
+  | 11 | 11 | 0.923 | 0.930 | 0.922 | 0.275 |
+  | 12 | 5 | 0.937 | 0.927 | 0.938 | 0.247 |
+  | 13 | 3 | 0.937 | 0.944 | 0.937 | 0.249 |
+  | 14 | 1 | 0.956 | 0.956 | 0.954 | 0.211 |
 
 - **Direction/comparison** *(read off printed values)*:
-  - Mean rel_post has one dip, at 10 ratings (0.915 against 0.917 at 9).
-  - Median rel_post has one dip, at 11 ratings (0.925 against 0.926 at 10).
-  - Mean PSD is equal at 9 and 10 ratings (0.286).
-  - Mean rel_post first reaches at least 0.80 at 4 ratings (0.815).
-- **Caveats in data:** The rows for 10, 11, 12, 13 and 14 ratings rest on 22, 8, 5, 1 and 1 products. Rows 9–14 have fewer than 30 products each.
+  - Mean rel_post dips at 10 and is flat between 12 and 13. **[CHANGED DIRECTION: it previously rose at every step except 10]**
+  - Median rel_post dips at 12 (0.927 against 0.930 at 11). **[CHANGED DIRECTION: the dip was at 11]**
+  - Mean PSD rises at 10 (0.290 against 0.284) and at 13 (0.249 against 0.247). **[CHANGED DIRECTION: it was flat at 9/10]**
+  - Mean rel_post first reaches at least 0.80 at 4 ratings (0.808).
+  - No mean reaches 0.978.
+- **Caveats in data:** The rows for 10–14 rest on 26, 11, 5, 3 and 1 products.
 
-**F2.5 Observed vs simulated reliability (figure) and smallest k reaching .80**
-- **Finding:** In the projection, k = 4 is the smallest number of ratings per product with simulated empirical reliability of at least .80.
-- **Linked object:** `fig-grm-reliability-observed-vs-simulated`, with the stdout of cell `49c2492b`.
+**F2.5 Observed vs simulated (figure) and smallest k**
+- **Finding:** k = 4 is still the smallest k with simulated empirical reliability of at least .80.
+- **Linked object:** `fig-grm-reliability-observed-vs-simulated`, stdout of `49c2492b`.
 - **Numbers:**
   - "50 replications of 2000 simulated products per k; seed 20260713."
   - "Smallest k with simulated empirical reliability of at least .80: 4."
-  - The figure's annotation lines are computed from `reliability_min_ratings.csv` (at least 4 per product) and the "GRM: model-based marginal reliability" row of `reliability_overview.csv`. Their values are printed in N3: 0.837 and 0.970 (F3.9, F3.10).
-- **Direction/comparison:** See F3.15 for the observed vs simulated comparison per k.
-- **Caveats in data:** In the figure, dots for fewer than 10 products are faded (caption).
-- **Simulation assumptions, VERBATIM** (N2 markdown `16431696`): "Line and band: the projection from the fitted GRM, in which simulated products with θ ~ N(0, 1) each receive k ratings from k raters of the panel drawn at random (equal probability), with ratings generated and scored by the fitted GRM (parameters treated as known; 50 replications of 2,000 products per k). Dashed lines: the actual design topped up so that every product has at least 4 ratings (simulated the same way), and the model-based reliability of the hypothetical full panel."
+  - The annotation lines of the figure use 0.833 (at least 4 ratings) and 0.978 (model-based), as printed in N3.
+- **Simulation assumptions:** the VERBATIM text of markdown `16431696` is unchanged from the previous file.
 
 ### Raters
 
 **F2.6 M1 severity**
-- **Finding:** M1 severity ranges from −1.005 for R19 (most lenient) to 1.383 for R06 (most severe), a span of 2.388 logits.
-- **Linked object:** `fig-m1-rater-severity`, with the stdout of cell `f52ad063`.
-- **Numbers:** "M1 severity ranges from -1.005 (SE 0.059, R19) to 1.383 (SE 0.058, R06): a span of 2.388 logits." Severity for every rater (2 decimals) is in `tbl-rater-overview` (F3.16).
-- **Direction/comparison:** R19 also has the highest raw mean (4.012) and R06 the lowest (1.760) (F1.5). *(read off printed values)*
-- **Caveats in data:** SEs of the other raters' M1 severities are drawn in the figure only and are **not printed**.
+- **Finding:** "M1 severity ranges from -1.320 (SE 0.067, R31) to 1.363 (SE 0.057, R06): a span of 2.684 logits." **[CHANGED DIRECTION: the most lenient rater is R31, not R19]**
+- **Linked object:** `fig-m1-rater-severity`, stdout of `f52ad063`.
+- **Direction/comparison:** R31 also has the highest raw mean (4.508), and R06 the lowest (1.760). *(read off printed values)*
+- **Caveats in data:** The SEs of the other raters' severities are **not printed**.
 
 **F2.7 GRM rater parameters**
-- **Finding:** GRM discrimination a ranges from 0.65 (R18, SE 0.26) to 4.17 (R26, SE 1.49). Raters who did not use the top categories have fewer thresholds.
+- **Finding:** GRM discrimination a ranges from 0.65 (R18, SE 0.26) to 7.63 (R37, SE 5.69). **[CHANGED DIRECTION]**
 - **Linked object:** `tbl-grm-rater-parameters`
 - **Numbers (as printed; estimate (SE)):**
 
   | Rater | Ratings | a | b1 | b2 | b3 | b4 | b5 | b6 |
   |---|---|---|---|---|---|---|---|---|
-  | R01 | 1,174 | 1.79 (0.13) | -0.83 (0.06) | 0.59 (0.05) | 1.79 (0.10) | 2.86 (0.16) | 3.94 (0.29) | – |
-  | R02 | 873 | 2.60 (0.30) | -0.68 (0.06) | -0.02 (0.05) | 0.40 (0.05) | 0.90 (0.06) | 1.40 (0.08) | 2.02 (0.12) |
-  | R03 | 720 | 1.85 (0.17) | -1.11 (0.08) | -0.16 (0.06) | 0.76 (0.07) | 1.29 (0.10) | 2.49 (0.19) | – |
-  | R04 | 620 | 2.05 (0.22) | -0.76 (0.08) | 0.17 (0.06) | 0.67 (0.07) | 1.11 (0.08) | 2.06 (0.14) | 3.43 (0.30) |
-  | R05 | 633 | 2.36 (0.22) | -0.84 (0.07) | 0.12 (0.05) | 0.66 (0.06) | 1.27 (0.08) | 1.85 (0.12) | 2.68 (0.19) |
-  | R06 | 520 | 3.15 (0.45) | 0.24 (0.05) | 0.97 (0.07) | 1.52 (0.10) | 2.17 (0.15) | 2.59 (0.21) | – |
-  | R07 | 547 | 1.91 (0.16) | -0.52 (0.07) | 0.45 (0.07) | 1.14 (0.09) | 1.80 (0.12) | 2.58 (0.18) | 3.99 (0.44) |
-  | R08 | 522 | 2.11 (0.24) | -1.19 (0.10) | -0.30 (0.06) | 0.39 (0.07) | 1.11 (0.09) | 1.91 (0.14) | 3.03 (0.26) |
-  | R09 | 400 | 0.95 (0.15) | -1.99 (0.30) | -0.96 (0.18) | -0.04 (0.12) | 0.72 (0.15) | 1.78 (0.25) | 3.44 (0.48) |
-  | R10 | 383 | 2.37 (0.32) | -2.01 (0.16) | -0.20 (0.07) | 0.44 (0.08) | 1.08 (0.11) | 2.03 (0.19) | 3.21 (0.40) |
-  | R11 | 369 | 1.95 (0.20) | -0.47 (0.08) | 0.61 (0.08) | 1.18 (0.10) | 1.67 (0.13) | 2.69 (0.24) | 4.04 (0.59) |
-  | R12 | 264 | 2.91 (0.50) | -2.01 (0.20) | -0.88 (0.10) | 0.20 (0.08) | 1.32 (0.12) | 2.19 (0.19) | 3.50 (0.46) |
-  | R13 | 254 | 1.49 (0.21) | -3.43 (0.49) | -1.56 (0.19) | -0.32 (0.11) | 1.14 (0.16) | 2.59 (0.32) | 4.39 (0.82) |
-  | R14 | 327 | 2.45 (0.45) | -0.17 (0.08) | 0.56 (0.08) | 1.09 (0.11) | 1.91 (0.18) | 2.56 (0.26) | 3.35 (0.42) |
-  | R15 | 73 | 2.71 (0.52) | -1.67 (0.24) | -0.23 (0.14) | 0.26 (0.13) | 0.64 (0.14) | 1.31 (0.19) | 2.66 (0.42) |
-  | R16 | 357 | 2.37 (0.21) | -1.56 (0.12) | -0.53 (0.07) | 0.46 (0.07) | 1.38 (0.10) | 2.41 (0.18) | 3.28 (0.31) |
-  | R17 | 52 | 1.73 (0.51) | -0.19 (0.20) | 0.45 (0.23) | 1.15 (0.35) | 1.73 (0.50) | – | – |
-  | R18 | 55 | 0.65 (0.26) | -6.39 (2.92) | -2.66 (1.15) | -0.53 (0.48) | 0.96 (0.57) | 4.34 (1.72) | – |
-  | R19 | 250 | 1.97 (0.39) | -1.97 (0.25) | -1.02 (0.15) | -0.40 (0.11) | 0.33 (0.10) | 1.10 (0.15) | 2.10 (0.26) |
-  | R23 | 589 | 1.71 (0.13) | -1.77 (0.12) | -0.93 (0.08) | 0.01 (0.06) | 0.81 (0.08) | 1.85 (0.13) | 2.87 (0.20) |
-  | R24 | 481 | 2.56 (0.20) | -1.78 (0.11) | -0.83 (0.07) | -0.17 (0.06) | 0.51 (0.06) | 1.41 (0.09) | 2.72 (0.19) |
-  | R25 | 138 | 3.03 (0.45) | -1.28 (0.14) | -0.46 (0.10) | 0.35 (0.09) | 1.28 (0.14) | 2.42 (0.34) | – |
-  | R26 | 136 | 4.17 (1.49) | -0.98 (0.14) | -0.12 (0.09) | 0.53 (0.11) | 1.32 (0.16) | 2.12 (0.25) | – |
-  | R27 | 47 | 2.85 (0.82) | -0.24 (0.16) | 0.48 (0.17) | 0.95 (0.22) | 2.23 (0.51) | – | – |
-  | R30 | 47 | 2.69 (0.69) | -0.27 (0.17) | 0.21 (0.16) | 0.63 (0.18) | 1.16 (0.25) | 2.11 (0.39) | 2.56 (0.48) |
+  | R01 | 1,174 | 1.78 (0.12) | -0.83 (0.06) | 0.59 (0.05) | 1.80 (0.09) | 2.88 (0.16) | 3.98 (0.29) | – |
+  | R02 | 873 | 2.43 (0.25) | -0.69 (0.06) | -0.02 (0.05) | 0.41 (0.05) | 0.92 (0.06) | 1.42 (0.08) | 2.07 (0.12) |
+  | R03 | 720 | 1.84 (0.16) | -1.12 (0.08) | -0.16 (0.06) | 0.76 (0.07) | 1.29 (0.10) | 2.50 (0.19) | – |
+  | R04 | 620 | 1.86 (0.19) | -0.81 (0.08) | 0.15 (0.06) | 0.68 (0.07) | 1.14 (0.09) | 2.14 (0.15) | 3.57 (0.33) |
+  | R05 | 633 | 2.41 (0.22) | -0.83 (0.07) | 0.11 (0.05) | 0.64 (0.06) | 1.25 (0.08) | 1.83 (0.11) | 2.67 (0.18) |
+  | R06 | 520 | 3.26 (0.46) | 0.23 (0.05) | 0.96 (0.07) | 1.51 (0.09) | 2.17 (0.15) | 2.58 (0.20) | – |
+  | R07 | 547 | 1.85 (0.15) | -0.53 (0.07) | 0.46 (0.07) | 1.16 (0.09) | 1.84 (0.12) | 2.64 (0.19) | 4.08 (0.45) |
+  | R08 | 522 | 2.08 (0.22) | -1.18 (0.09) | -0.29 (0.06) | 0.40 (0.07) | 1.13 (0.09) | 1.94 (0.14) | 3.07 (0.26) |
+  | R09 | 400 | 0.97 (0.15) | -1.96 (0.29) | -0.95 (0.17) | -0.04 (0.12) | 0.71 (0.14) | 1.75 (0.24) | 3.39 (0.46) |
+  | R10 | 383 | 2.57 (0.34) | -1.96 (0.14) | -0.22 (0.07) | 0.40 (0.07) | 1.02 (0.10) | 1.93 (0.17) | 3.08 (0.38) |
+  | R11 | 369 | 1.95 (0.19) | -0.47 (0.08) | 0.62 (0.08) | 1.18 (0.10) | 1.68 (0.13) | 2.69 (0.24) | 4.06 (0.59) |
+  | R12 | 264 | 2.74 (0.43) | -2.05 (0.20) | -0.89 (0.10) | 0.22 (0.08) | 1.37 (0.12) | 2.26 (0.20) | 3.61 (0.48) |
+  | R13 | 254 | 1.57 (0.21) | -3.31 (0.46) | -1.51 (0.18) | -0.31 (0.11) | 1.12 (0.15) | 2.52 (0.30) | 4.26 (0.77) |
+  | R14 | 327 | 2.08 (0.35) | -0.20 (0.09) | 0.58 (0.09) | 1.15 (0.12) | 2.03 (0.20) | 2.74 (0.29) | 3.58 (0.47) |
+  | R15 | 73 | 2.64 (0.50) | -1.68 (0.24) | -0.22 (0.14) | 0.27 (0.13) | 0.66 (0.14) | 1.33 (0.20) | 2.73 (0.43) |
+  | R16 | 357 | 2.45 (0.21) | -1.55 (0.11) | -0.53 (0.07) | 0.45 (0.07) | 1.37 (0.10) | 2.41 (0.17) | 3.28 (0.30) |
+  | R17 | 52 | 1.67 (0.49) | -0.20 (0.21) | 0.46 (0.23) | 1.18 (0.37) | 1.78 (0.51) | – | – |
+  | R18 | 55 | 0.65 (0.26) | -6.37 (2.88) | -2.66 (1.14) | -0.53 (0.48) | 0.96 (0.56) | 4.34 (1.70) | – |
+  | R19 | 250 | 2.17 (0.41) | -1.86 (0.22) | -0.96 (0.13) | -0.37 (0.10) | 0.32 (0.09) | 1.07 (0.14) | 2.03 (0.23) |
+  | R22 | 194 | 1.45 (0.24) | -2.37 (0.35) | -0.53 (0.14) | 0.39 (0.13) | 1.10 (0.18) | 2.56 (0.36) | 4.47 (0.88) |
+  | R23 | 589 | 1.70 (0.12) | -1.78 (0.12) | -0.94 (0.08) | 0.02 (0.06) | 0.82 (0.08) | 1.87 (0.13) | 2.89 (0.21) |
+  | R24 | 481 | 2.55 (0.19) | -1.78 (0.11) | -0.83 (0.07) | -0.17 (0.06) | 0.51 (0.06) | 1.41 (0.09) | 2.74 (0.19) |
+  | R25 | 138 | 3.11 (0.46) | -1.25 (0.14) | -0.45 (0.09) | 0.35 (0.09) | 1.28 (0.13) | 2.40 (0.33) | – |
+  | R26 | 168 | 4.74 (1.84) | -1.01 (0.12) | -0.10 (0.08) | 0.59 (0.10) | 1.40 (0.15) | 2.24 (0.24) | – |
+  | R27 | 47 | 2.88 (0.81) | -0.23 (0.15) | 0.48 (0.17) | 0.94 (0.22) | 2.22 (0.50) | – | – |
+  | R30 | 47 | 2.70 (0.67) | -0.26 (0.17) | 0.21 (0.16) | 0.63 (0.18) | 1.16 (0.25) | 2.11 (0.39) | 2.57 (0.48) |
+  | R31 | 193 | 1.09 (0.22) | -3.70 (0.75) | -2.15 (0.41) | -0.97 (0.23) | 0.01 (0.15) | 0.89 (0.20) | 2.32 (0.42) |
+  | R32 | 200 | 2.16 (0.26) | -0.32 (0.10) | 0.36 (0.09) | 1.07 (0.12) | 1.94 (0.19) | 2.56 (0.27) | 3.02 (0.36) |
+  | R33 | 115 | 2.49 (0.56) | -1.58 (0.25) | -0.47 (0.13) | 0.52 (0.13) | 1.50 (0.20) | 2.71 (0.42) | – |
+  | R34 | 96 | 1.96 (0.48) | 0.09 (0.14) | 1.08 (0.19) | 1.60 (0.25) | 1.98 (0.31) | 3.51 (0.70) | – |
+  | R35 | 91 | 2.68 (0.77) | 0.06 (0.13) | 0.66 (0.14) | 1.08 (0.18) | 1.29 (0.21) | 2.25 (0.39) | – |
+  | R36 | 66 | 2.22 (0.60) | -0.67 (0.21) | 0.32 (0.17) | 0.76 (0.19) | 0.96 (0.20) | 1.27 (0.23) | 2.22 (0.36) |
+  | R37 | 21 | 7.63 (5.69) | -0.56 (0.18) | 0.23 (0.18) | 0.84 (0.22) | – | – | – |
+  | R38 | 17 | 1.04 (0.57) | -2.24 (1.00) | -0.75 (0.51) | 0.74 (0.82) | 2.74 (1.63) | – | – |
 
 - **Direction/comparison** *(read off printed values)*:
-  - R17 and R27 have four thresholds (b1–b4).
-  - R01, R03, R06, R18, R25 and R26 have five thresholds (b1–b5).
-  - The largest SE of a is R26's (1.49). The SEs of the four low-count raters are R17 0.51, R18 0.26, R27 0.82 and R30 0.69.
-  - The second-lowest a is R09's: 0.95 (0.15).
+  - Number of thresholds per rater: **[CHANGED DIRECTION]**
+    - R37 has three thresholds (b1–b3).
+    - R17, R27 and R38 have four.
+    - R01, R03, R06, R18, R25, R26, R33, R34 and R35 have five.
+    - All others have six.
+  - b1 ranges from -6.37 (R18, SE 2.88) to 0.23 (R06, SE 0.05). The next lowest b1 is -3.70 (R31, SE 0.75). **[CHANGED DIRECTION: it was R13]**
+  - Positive b1 values: R06 0.23, R34 0.09 and R35 0.06. **[CHANGED DIRECTION: R06 is no longer the only positive b1]**
+  - The largest SEs of a are R37 5.69, R26 1.84, R27 0.81, R35 0.77 and R30 0.67. **[CHANGED DIRECTION: R37 is now the largest]**
+  - The second-highest a is R26 4.74. Below it come R06 3.26, R25 3.11, R27 2.88, R12 2.74, R30 2.70 and R35 2.68.
+  - The second-lowest a is still R09 0.97 (0.15). Next are R38 1.04 and R31 1.09.
 - **Caveats in data:**
-  - Note `c934c8c9`: for a rater with an internal gap (R27; F3.4), "the thresholds separate other category boundaries and are not directly comparable with those of the other raters."
-  - R18's b1 has an SE of 2.92.
+  - The note on internal gaps is generic and names no rater. R27 is the only rater with an internal gap (F3.4).
+  - R37 rests on 21 ratings and R38 on 17.
 
-**F2.8 GRM discrimination with 95% intervals (figure)**
-- **Finding:** The figure shows a per rater ± 1.96 SE, sorted by a, with a dashed line at the median.
-- **Linked object:** `fig-grm-rater-discrimination-ci`
-- **Numbers:** As in F2.7. The median of a is drawn as a line but **not printed**.
-- **Direction/comparison:** —
-- **Caveats in data:** —
-
-**F2.9 Category response functions (figure)**
-- **Finding:** The figure shows the category response functions per rater.
-- **Linked object:** `fig-grm-category-response-functions`
-- **Numbers:** No numbers printed (PNG from the R pipeline).
-- **Direction/comparison:** —
-- **Caveats in data:** —
-
-**F2.10 Rater information with intervals (figures)**
-- **Finding:** The first figure shows average information per rating with 95% intervals from 200 accepted parameter draws. The second shows the full information functions.
-- **Linked object:** `fig-grm-rater-information-ci` and `fig-grm-rater-information`
-- **Numbers:** The values are printed in N3 `tbl-grm-rater-information-ci` (F3.17).
-- **Direction/comparison:** —
-- **Caveats in data:** The note says wide intervals are "typically for raters with few ratings".
+**F2.8–F2.10 Figures**
+- `fig-grm-rater-discrimination-ci`: values as in F2.7. The median of a is **not printed**.
+- `fig-grm-category-response-functions`: no numbers.
+- `fig-grm-rater-information-ci` and `fig-grm-rater-information`: values are in N3 F3.17. The note still says wide intervals are "typically for raters with few ratings".
 
 ### Scores
 
 **F2.11 Raw mean vs GRM score**
-- **Finding:** Kendall's τ-b between raw mean and GRM score is 0.773 for products with 1 rating, 0.818 for 2 ratings and 0.861 for 3+ ratings. Shares of pairs in reversed order are 0.076, 0.066 and 0.065.
-- **Linked object:** `tbl-raw-mean-vs-grm` and `fig-raw-mean-vs-theta`
+- **Finding:** Kendall's τ-b is 0.772 (1 rating), 0.813 (2) and 0.802 (3+). The reversed shares are 0.077, 0.068 and 0.092.
+- **Linked object:** `tbl-raw-mean-vs-grm`, `fig-raw-mean-vs-theta`
 - **Numbers (as printed):**
 
-  | Ratings per product | Products | Kendall's τ-b | Share of pairs in reversed order | Mean θ̂ range at equal raw mean | Maximum θ̂ range at equal raw mean |
+  | Ratings per product | Products | Kendall's τ-b | Share reversed | Mean θ̂ range at equal raw mean | Max θ̂ range at equal raw mean |
   |---|---|---|---|---|---|
-  | 1 | 857 | 0.773 | 0.076 | 1.240 | 1.420 |
-  | 2 | 2,227 | 0.818 | 0.066 | 1.558 | 2.129 |
-  | 3+ | 757 | 0.861 | 0.065 | 0.507 | 1.306 |
+  | 1 | 802 | 0.772 | 0.077 | 1.215 | 1.440 |
+  | 2 | 1,631 | 0.813 | 0.068 | 1.511 | 2.080 |
+  | 3+ | 1,410 | 0.802 | 0.092 | 0.646 | 1.833 |
 
 - **Direction/comparison** *(read off printed values)*:
-  - τ-b increases from 1 to 2 to 3+ ratings.
-  - The reversed share is highest at 1 rating (0.076) and lower at 2 (0.066) and 3+ (0.065).
-  - The largest maximum θ̂ range at equal raw mean is at 2 ratings (2.129).
-- **Caveats in data:** Note `aa174433`: "The raw mean is tied for almost all products (with one rating it takes only 7 values)". The θ̂ range is printed without a unit label.
+  - τ-b rises from 1 to 2 ratings and falls from 2 to 3+. **[CHANGED DIRECTION: it previously rose monotonically]**
+  - The reversed share is highest at 3+ (0.092). **[CHANGED DIRECTION: it was highest at 1 rating]**
+  - The largest maximum θ̂ range is still at 2 ratings (2.080).
 
 **F2.12 Change of product ranking relative to the GRM**
-- **Finding:** Spearman ρ with the GRM scores is 0.980 (M1), 0.984 (M2) and 0.997 (M3).
 - **Linked object:** `tbl-score-agreement`
 - **Numbers (as printed):**
 
-  | Model | Pearson r | Spearman ρ | Mean percentile shift | 95th percentile of shift | Maximum shift | Share changing quintile | Share changing ≥ 2 quintiles |
+  | Model | Pearson r | Spearman ρ | Mean percentile shift | 95th pct of shift | Max shift | Share changing quintile | Share ≥ 2 quintiles |
   |---|---|---|---|---|---|---|---|
-  | M1 (rating-scale MFRM) | 0.978 | 0.980 | 0.040 | 0.123 | 0.432 | 0.188 | 0.003 |
-  | M2 (partial-credit MFRM) | 0.986 | 0.984 | 0.032 | 0.111 | 0.404 | 0.155 | 0.005 |
-  | M3 (GPCM) | 0.996 | 0.997 | 0.016 | 0.046 | 0.225 | 0.073 | 0.000 |
+  | M1 | 0.977 | 0.978 | 0.042 | 0.130 | 0.408 | 0.195 | 0.004 |
+  | M2 | 0.984 | 0.982 | 0.035 | 0.121 | 0.396 | 0.172 | 0.003 |
+  | M3 | 0.996 | 0.996 | 0.017 | 0.051 | 0.220 | 0.086 | 0.000 |
 
-- **Direction/comparison:** Agreement with the GRM is highest for M3 and lowest for M1 on every column. *(read off printed values)*
-- **Caveats in data:** The percentile shift is on a 0–1 scale (caption).
+- **Direction/comparison:** Agreement is highest for M3 and lowest for M1 on every column. *(read off printed values)*
 
 ---
 
 ## N3: Supplementary objects
 
-### Data and exclusion
+**F3.1 Excluded raters** (`tbl-excluded-raters`): R20 13; R21 9; R28 7; R29 1; each "fewer than 15 ratings". **[CHANGED DIRECTION: R22 is no longer listed]**
 
-**F3.1 Excluded raters**
-- **Finding:** Five raters with fewer than 15 ratings were excluded.
-- **Linked object:** `tbl-excluded-raters`
-- **Numbers:** R20 13; R21 9; R22 2; R28 7; R29 1. Reason for each: "fewer than 15 ratings".
-- **Direction/comparison:** —
-- **Caveats in data:** The total of 32 is printed in `tbl-design-summary` and N1.
+**F3.2 Exclusion sensitivity refit** (`tbl-sensitivity-rater-exclusion`)
+- n raters: Final data 34, All raters 37
+- n ratings: 10,856 vs 10,885
+- n products: 3,843 vs 3,844
+- excluded raters: "R20;R21;R28;R29;R29 (one category, not estimable)"
+- empirical marginal reliability: 0.70560 vs 0.70522
+- model based marginal reliability: 0.97820 vs 0.97893
+- comparisons over 3,843 common products:
+  - theta pearson 0.99998; theta spearman 0.99998
+  - theta mean abs diff 0.00112; theta max abs diff 0.15639
+  - share products changing quintile 0.00104
+- comparisons over 34 common raters: a max abs diff 0.50672; a pearson 0.99902
+- **Caveats in data:** R29 is still listed twice, so 37 = 34 + R20, R21, R28.
 
-**F3.2 Exclusion sensitivity refit**
-- **Finding:** Refitting the GRM on all raters gives 29 raters, because R29 was not estimable. Empirical reliability is 0.69453 against 0.69490, and θ̂ correlates at r = 0.99997 over the 3,841 common products. The largest absolute θ̂ change is 0.16518.
-- **Linked object:** `tbl-sensitivity-rater-exclusion`
-- **Numbers (as printed):**
+**F3.3 Ratings per product (figure)** (`fig-design-ratings-per-product`): the counts are the same as in F1.2.
 
-  | Quantity | Final data | All raters | Note |
-  |---|---|---|---|
-  | n raters | 25 | 29 | – |
-  | n ratings | 9,831 | 9,862 | – |
-  | n products | 3,841 | 3,842 | – |
-  | excluded raters | – | R20;R21;R22;R28;R29;R29 (one category, not estimable) | – |
-  | empirical marginal reliability | 0.69490 | 0.69453 | Var(theta)/(Var(theta)+mean(PSD^2)) |
-  | model based marginal reliability | 0.97008 | 0.97207 | mirt::marginal rxx (hypothetical full panel) |
-  | theta pearson common products | 0.99997 | – | all-raters vs final GRM, 3,841 common products |
-  | theta spearman common products | 0.99996 | – | same |
-  | theta mean abs diff | 0.00187 | – | same |
-  | theta max abs diff | 0.16518 | – | same |
-  | share products changing quintile | 0.00364 | – | same |
-  | a max abs diff common raters | 0.21451 | – | all-raters vs final GRM, 25 common raters |
-  | a pearson common raters | 0.99796 | – | same |
+**F3.4 Category use per rater** (`tbl-category-usage`)
+- **Finding:** Thirteen raters left at least one category unused. R27 is the only rater with an internal gap (True).
+- **Rows unchanged from the previous file:** R01–R19 (except as noted), R23, R24, R25, R27 and R30. They are re-read and identical.
+- **Changed and new rows** (counts for categories 1–7 | total | missing | internal gap):
+  - R26: 26 51 42 31 13 5 0 | 168 | 7 | False
+  - R22: 12 58 47 32 34 10 1 | 194 | – | False
+  - R31: 5 17 33 40 37 40 21 | 193 | – | False
+  - R32: 82 42 36 26 8 3 3 | 200 | – | False
+  - R33: 0 9 29 37 26 12 2 | 115 | 1 | False
+  - R34: 46 27 9 5 8 1 0 | 96 | 7 | False
+  - R35: 45 19 10 4 10 3 0 | 91 | 7 | False
+  - R36: 17 20 8 3 4 9 5 | 66 | – | False
+  - R37: 10 5 4 2 0 0 0 | 21 | 5;6;7 | False
+  - R38: 0 3 5 5 3 1 0 | 17 | 1;7 | False
+- **Direction/comparison** *(read off printed values; the count 13 is printed in `tbl-design-summary`)*:
+  - The raters with missing categories are R01, R03, R06, R17, R18, R25, R26, R27, R33, R34, R35, R37 and R38.
+  - Category 7 is unused by 12 of them, all except R33. **[CHANGED DIRECTION: previously 8]**
+  - Category 1 is unused by R33 and R38. This is new.
 
-- **Direction/comparison:** —
-- **Caveats in data:** The "excluded raters" cell lists R29 twice (see Flags).
+**F3.5 Convergence** (`tbl-grm-convergence`)
+- Settings: EM; 61 quadrature points; Oakes SEs; tolerance 10⁻⁴
+- Converged True after **964** iterations; information matrix positive definite True
+- Fit: log-likelihood -16,046.012; 220 parameters; AIC 32,532.025; BIC 33,907.907; SABIC 33,208.849
+- Data: 3,843 products; 10,856 ratings
 
-**F3.3 Ratings per product (figure)**
-- **Finding:** Bar chart of products by number of ratings, with count labels.
-- **Linked object:** `fig-design-ratings-per-product`
-- **Numbers:** Same counts as F1.2 / F2.4 (857, 2,227, 73, 93, 143, 185, 124, 77, 25, 22, 8, 5, 1, 1).
-- **Direction/comparison:** —
-- **Caveats in data:** —
+**F3.6 Rater fit (GRM)** (`tbl-grm-rater-fit`). Each entry reads infit / outfit / S-X² p. All raters have 20 imputations.
+- R01 0.743/0.713/0.432; R02 0.525/0.496/0.616; R03 0.769/0.762/0.438; R04 0.664/0.622/0.430; R05 0.637/0.600/0.482
+- R06 0.588/0.447/0.574; R07 0.841/0.749/0.354; R08 0.621/0.607/0.426; R09 0.879/0.875/0.484; R10 0.631/0.610/0.403
+- R11 0.891/0.848/0.544; R12 0.566/0.563/0.506; R13 0.850/0.852/0.514; R14 0.614/0.538/0.487; R15 0.789/0.708/0.605
+- R16 0.830/0.821/0.562; R17 0.934/0.873/0.679; R18 0.982/0.972/0.599; R19 0.519/0.544/0.508; R22 0.851/0.847/0.561
+- R23 0.884/0.871/0.617; R24 0.771/0.778/0.474; R25 0.752/0.735/0.494; R26 0.278/0.254/0.562; R27 0.687/0.687/0.602
+- R30 0.851/0.677/0.529; R31 0.891/0.884/0.513; R32 0.875/0.793/0.532; R33 0.660/0.666/0.574; R34 0.737/0.663/0.484
+- R35 0.641/0.459/0.741; R36 0.584/0.482/0.462; R37 0.390/0.202/0.437; R38 1.016/1.005/0.645
 
-**F3.4 Category use per rater**
-- **Finding:** Eight raters left at least one category unused. R17 left 6 and 7 unused; R27 left 5 and 7 unused, which gives R27 an internal gap.
-- **Linked object:** `tbl-category-usage`
-- **Numbers (as printed; counts per category 1–7, total, missing categories, internal gap):**
-
-  | Rater | Cat 1 | Cat 2 | Cat 3 | Cat 4 | Cat 5 | Cat 6 | Cat 7 | Ratings | Missing | Internal gap |
-  |---|---|---|---|---|---|---|---|---|---|---|
-  | R01 | 337 | 461 | 259 | 87 | 24 | 6 | 0 | 1,174 | 7 | False |
-  | R02 | 241 | 179 | 124 | 126 | 91 | 67 | 45 | 873 | – | False |
-  | R03 | 161 | 182 | 185 | 82 | 88 | 22 | 0 | 720 | 7 | False |
-  | R04 | 164 | 164 | 90 | 69 | 92 | 36 | 5 | 620 | – | False |
-  | R05 | 159 | 190 | 102 | 90 | 50 | 30 | 12 | 633 | – | False |
-  | R06 | 301 | 113 | 57 | 34 | 9 | 6 | 0 | 520 | 7 | False |
-  | R07 | 183 | 152 | 96 | 61 | 36 | 17 | 2 | 547 | – | False |
-  | R08 | 101 | 127 | 106 | 91 | 60 | 30 | 7 | 522 | – | False |
-  | R09 | 63 | 62 | 72 | 60 | 66 | 55 | 22 | 400 | – | False |
-  | R10 | 25 | 156 | 76 | 64 | 47 | 13 | 2 | 383 | – | False |
-  | R11 | 127 | 118 | 51 | 31 | 32 | 9 | 1 | 369 | – | False |
-  | R12 | 11 | 48 | 90 | 77 | 27 | 10 | 1 | 264 | – | False |
-  | R13 | 4 | 35 | 68 | 91 | 44 | 11 | 1 | 254 | – | False |
-  | R14 | 135 | 80 | 48 | 42 | 14 | 6 | 2 | 327 | – | False |
-  | R15 | 7 | 22 | 11 | 9 | 13 | 9 | 2 | 73 | – | False |
-  | R16 | 37 | 85 | 111 | 75 | 36 | 10 | 3 | 357 | – | False |
-  | R17 | 25 | 10 | 9 | 4 | 4 | 0 | 0 | 52 | 6;7 | False |
-  | R18 | 1 | 8 | 14 | 12 | 16 | 4 | 0 | 55 | 7 | False |
-  | R19 | 17 | 37 | 40 | 55 | 50 | 35 | 16 | 250 | – | False |
-  | R23 | 65 | 99 | 151 | 117 | 100 | 40 | 17 | 589 | – | False |
-  | R24 | 34 | 84 | 97 | 105 | 101 | 51 | 9 | 481 | – | False |
-  | R25 | 18 | 30 | 39 | 34 | 15 | 2 | 0 | 138 | 7 | False |
-  | R26 | 23 | 39 | 31 | 26 | 12 | 5 | 0 | 136 | 7 | False |
-  | R27 | 21 | 12 | 6 | 7 | 0 | 1 | 0 | 47 | 5;7 | True |
-  | R30 | 18 | 8 | 7 | 6 | 5 | 1 | 2 | 47 | – | False |
-
-- **Direction/comparison:** The raters with missing categories are R01, R03, R06, R17, R18, R25, R26 and R27. *(read off printed values; the count 8 is printed in `tbl-design-summary`)*
-- **Caveats in data:** R18 used category 1 once.
-
-### Estimation and fit (GRM)
-
-**F3.5 Convergence**
-- **Finding:** The GRM converged after 550 EM iterations, and the information matrix is positive definite.
-- **Linked object:** `tbl-grm-convergence`
-- **Numbers:** Method EM; Quadrature points 61; SE type Oakes; Tolerance 10⁻⁴; Converged True; Iterations 550; Information matrix positive definite True; Log-likelihood -14,627.806; Parameters 165; AIC 29,585.612; BIC 30,617.437; SABIC 30,093.144; Products 3,841; Ratings (total) 9,831.
-- **Direction/comparison:** —
-- **Caveats in data:** —
-
-**F3.6 Rater fit (GRM): infit, outfit, S-X²**
-- **Finding:** All GRM infit and outfit values are below 1, ranging from 0.315/0.303 (R26) to 0.983/0.973 (R18). All S-X² p values lie between 0.362 and 0.601.
-- **Linked object:** `tbl-grm-rater-fit`
-- **Numbers (as printed):**
-
-  | Rater | Ratings | Infit | Outfit | S-X² | df | p | Imputations |
-  |---|---|---|---|---|---|---|---|
-  | R01 | 1,174 | 0.727 | 0.698 | 276.211 | 271.950 | 0.417 | 20 |
-  | R02 | 873 | 0.472 | 0.439 | 368.246 | 369.700 | 0.512 | 20 |
-  | R03 | 720 | 0.754 | 0.748 | 352.199 | 356.700 | 0.557 | 20 |
-  | R04 | 620 | 0.616 | 0.577 | 375.216 | 366.250 | 0.362 | 20 |
-  | R05 | 633 | 0.623 | 0.616 | 350.331 | 357.800 | 0.601 | 20 |
-  | R06 | 520 | 0.586 | 0.449 | 220.221 | 222.850 | 0.537 | 20 |
-  | R07 | 547 | 0.820 | 0.721 | 355.990 | 360.000 | 0.550 | 20 |
-  | R08 | 522 | 0.594 | 0.582 | 361.903 | 356.750 | 0.414 | 20 |
-  | R09 | 400 | 0.875 | 0.872 | 546.126 | 549.250 | 0.530 | 20 |
-  | R10 | 383 | 0.628 | 0.612 | 300.552 | 304.000 | 0.545 | 20 |
-  | R11 | 369 | 0.873 | 0.833 | 350.459 | 344.750 | 0.405 | 20 |
-  | R12 | 264 | 0.521 | 0.518 | 237.786 | 238.550 | 0.502 | 20 |
-  | R13 | 254 | 0.850 | 0.853 | 332.963 | 334.000 | 0.506 | 20 |
-  | R14 | 327 | 0.543 | 0.462 | 304.957 | 298.750 | 0.390 | 20 |
-  | R15 | 73 | 0.775 | 0.697 | 309.445 | 311.050 | 0.515 | 20 |
-  | R16 | 357 | 0.828 | 0.820 | 286.520 | 292.600 | 0.589 | 20 |
-  | R17 | 52 | 0.927 | 0.873 | 329.705 | 332.550 | 0.534 | 20 |
-  | R18 | 55 | 0.983 | 0.973 | 428.288 | 427.050 | 0.474 | 20 |
-  | R19 | 250 | 0.544 | 0.567 | 403.243 | 397.700 | 0.413 | 20 |
-  | R23 | 589 | 0.875 | 0.862 | 420.134 | 411.700 | 0.376 | 20 |
-  | R24 | 481 | 0.761 | 0.768 | 307.662 | 306.400 | 0.469 | 20 |
-  | R25 | 138 | 0.751 | 0.738 | 248.519 | 242.300 | 0.378 | 20 |
-  | R26 | 136 | 0.315 | 0.303 | 201.364 | 206.050 | 0.579 | 20 |
-  | R27 | 47 | 0.675 | 0.676 | 236.936 | 231.100 | 0.382 | 20 |
-  | R30 | 47 | 0.841 | 0.676 | 323.239 | 325.300 | 0.522 | 20 |
-
+  S-X²/df values are in N3 and `results/supplement/rater_fit.csv`.
 - **Direction/comparison** *(read off printed values)*:
-  - No S-X² p is below .05. The lowest is 0.362 (R04) and the highest 0.601 (R05).
-  - No infit or outfit is above 1.3.
-  - Raters marked † in `tbl-rater-overview` (infit or outfit outside 0.7–1.3): R19, R15, R12, R10, R08, R02, R26, R04, R05, R30, R01, R27, R14 and R06. All of these are values below 0.7. The count of 14 is **not printed**.
-- **Caveats in data:** Note `80860554`, VERBATIM: "With about 2 ratings per product, values below 1 are expected, because the score is estimated from the very ratings being checked. S-X² … needs complete data, so the missing ratings are imputed 20 times from the fitted model and S-X² is averaged. About 90% of the cells are imputed, which makes the test conservative. The flags in the rater-fit output (flag_infit, flag_outfit; R/01_grm.R) mark values outside 0.7–1.3; with this design they mostly mark values below 0.7, which is expected rather than misfit."
+  - Infit ranges from 0.278 (R26) to 1.016 (R38). Outfit ranges from 0.202 (R37) to 1.005 (R38). **[CHANGED DIRECTION: R38 is above 1 on both, so "all below 1" no longer holds; the minimum outfit is now R37]**
+  - S-X² p ranges from 0.354 (R07) to 0.741 (R35). None is below .05.
+  - No value is above 1.3.
+  - † in `tbl-rater-overview`: R19, R33, R12, R10, R08, R02, R36, R04, R26, R05, R30, R37, R27, R14, R35, R34 and R06. That is 17 raters, all for values below 0.7; the count is **not printed**. **[CHANGED DIRECTION: R15 and R01 are no longer flagged]**
+- **Caveats in data:** The note text is unchanged, including the hard-coded "about 2 ratings per product" and "About 90% of the cells are imputed".
 
-**F3.7 Local dependence (Q3)**
-- **Finding:** Mean Q3 over 256 computable rater pairs is −0.188, and 36 pairs are flagged. The largest deviation from the mean is for R02–R26 (Q3 −0.806; minus mean −0.618).
-- **Linked object:** `tbl-grm-q3-flagged`, with the stdout of cell `42f0ab09`.
-- **Numbers:** "Mean Q3 over 256 computable rater pairs: -0.188; pairs flagged (flag_q3): 36". Top 10 pairs among those with ≥ 30 shared products:
+**F3.7 Local dependence (Q3)** (`tbl-grm-q3-flagged`, stdout of `42f0ab09`)
+- "Mean Q3 over 411 computable rater pairs: -0.182; pairs flagged (flag_q3): 37"
+- Top 10 pairs (rater pair, shared products, Q3, Q3 minus mean); all are flagged True:
+  - R02–R26 59 -0.819 -0.636
+  - R02–R34 32 -0.672 -0.489
+  - R04–R26 39 -0.653 -0.471
+  - R08–R12 51 -0.608 -0.425
+  - R09–R23 130 0.222 0.405
+  - R02–R33 33 -0.584 -0.402
+  - R03–R10 49 -0.565 -0.382
+  - R13–R32 30 0.183 0.365
+  - R17–R24 37 0.183 0.365
+  - R10–R11 32 0.144 0.326
+- **Direction/comparison:** Six of the listed deviations are negative and four positive (R09–R23, R13–R32, R17–R24, R10–R11). R02 appears in three pairs. **[CHANGED DIRECTION: previously eight negative and two positive, with R02 in five]** *(read off printed values)*
 
-  | Rater 1 | Rater 2 | Shared products | Q3 | Q3 minus mean Q3 | Flagged |
-  |---|---|---|---|---|---|
-  | R02 | R26 | 49 | -0.806 | -0.618 | True |
-  | R08 | R12 | 51 | -0.645 | -0.457 | True |
-  | R02 | R04 | 257 | -0.638 | -0.450 | True |
-  | R09 | R23 | 130 | 0.220 | 0.408 | True |
-  | R04 | R26 | 34 | -0.591 | -0.403 | True |
-  | R02 | R14 | 114 | -0.577 | -0.389 | True |
-  | R02 | R08 | 72 | -0.545 | -0.357 | True |
-  | R03 | R10 | 49 | -0.534 | -0.346 | True |
-  | R17 | R24 | 37 | 0.157 | 0.345 | True |
-  | R02 | R05 | 57 | -0.531 | -0.343 | True |
+**F3.8 Global fit (C2)** (`tbl-grm-global-fit`): Computable False; 561 rater pairs; 90 without shared products. Note: "Not computable: 90 of 561 rater pairs share no products, so their bivariate moments and hence C2 are undefined."
 
-- **Direction/comparison:** Eight of the ten listed deviations are negative and two are positive (R09–R23, R17–R24). *(read off printed values)*
-- **Caveats in data:**
-  - Note `8869ac3e`: Q3 is computed for pairs with ≥ 3 jointly rated products. "With few raters per product, Q3 is biased negatively". The flag marks pairs with ≥ 30 shared products and a deviation > 0.2.
-  - R02 appears in five of the ten listed pairs. *(read off printed values)*
+**F3.9 Reliability overview** (`tbl-reliability-overview`)
+- Krippendorff's alpha 0.386: 95% bootstrap CI [0.361, 0.407], 1,000 replications.
+- Cronbach's alpha (pairwise) 0.963: 95% CI [0.937, 0.972] (bootstrap, 508 of 1,000 replications computable, approximate); 19 raters; removed: R37;R38;R26;R35;R36;R33;R34;R31;R22;R12;R19;R14;R02;R27;R17.
+- Cronbach's alpha (crossed block) 0.785: [0.736, 0.823]; 3 raters, 270 products.
+- GRM empirical 0.706: 95% CI [0.686, 0.719] (200 parameter draws).
+- GRM at least 4 ratings (simulated) 0.833: 95% range [0.828, 0.837], 50 replications; 6,312 ratings added to 3,077 products.
+- GRM model-based 0.978: 95% CI [0.975, 0.981].
+- Median rel post 0.724 (first quartile 0.613, third quartile 0.814); IQR rel post 0.201.
+- Marginal reliability of the other models: M1 0.969; M2 0.968; M3 0.974.
 
-**F3.8 Global fit (C2)**
-- **Finding:** C2 could not be computed.
-- **Linked object:** `tbl-grm-global-fit`
-- **Numbers:** Computable False; Rater pairs 300; Rater pairs without shared products 23; Note: "Not computable: 23 of 300 rater pairs share no products, so their bivariate moments and hence C2 are undefined."
-- **Direction/comparison:** —
-- **Caveats in data:** —
+**F3.10 Top-up simulation** (`tbl-grm-reliability-min-ratings`)
+- Actual design: 0 products topped up | 0 ratings added | 10,856 total | 0.703 [0.695, 0.710] | mean rel_post 0.704 | 50 replications.
+- At least 4 ratings: 3,077 products topped up | 6,312 ratings added | 17,168 total | 0.833 [0.828, 0.837] | mean rel_post 0.833 | 50 replications.
+- **Direction/comparison:** The observed 0.706 lies inside [0.695, 0.710]. *(read off printed values)*
+- The verbatim assumptions in markdown `bad7fbeb` are unchanged.
 
-### Reliability (observed)
+**F3.11** `fig-grm-rel-post-by-n`: see F2.4.
 
-**F3.9 Reliability overview**
-- **Finding:** The overview table lists the reliability and agreement indices side by side. Krippendorff's α is 0.402, pairwise Cronbach's α 0.959, crossed-block α 0.785, GRM empirical 0.695, simulated at-least-4 design 0.837 and GRM model-based 0.970.
-- **Linked object:** `tbl-reliability-overview`
-- **Numbers (as printed):**
+**F3.12 Reliability with intervals** (`tbl-grm-reliability-ci`): empirical 0.706 (0.686–0.719); model based 0.978 (0.975–0.981). Draws 200; **Draws rejected 170** (previously 53).
 
-  | Index | Refers to | Value | CI or note |
-  |---|---|---|---|
-  | Krippendorff's alpha (ordinal) | consensus of single ratings | 0.402 | 95% bootstrap CI [0.375, 0.427], 1,000 replications |
-  | Cronbach's alpha (pairwise covariances) | consistency of the unweighted rater mean | 0.959 | 95% CI [0.931, 0.970] (bootstrap, 513 of 1,000 replications computable, approximate); 18 raters; removed: R26;R12;R19;R14;R02;R27;R17 |
-  | Cronbach's alpha (fully crossed block) | consistency of the unweighted rater mean (crossed subset) | 0.785 | 95% CI [0.736, 0.823] (bootstrap, 1,000 replications); 3 raters, 270 products |
-  | GRM: empirical marginal reliability | actual theta hat (primary) | 0.695 | 95% CI [0.673, 0.711] (200 parameter draws); Var(theta)/(Var(theta)+mean(PSD^2)) |
-  | GRM: empirical marginal reliability, at least 4 ratings per product (simulated) | actual design topped up to at least 4 ratings per product | 0.837 | 95% range [0.832, 0.842], 50 replications; 7,098 ratings added to 3,157 products |
-  | GRM: model-based marginal reliability | hypothetical full panel | 0.970 | 95% CI [0.966, 0.973] (200 parameter draws); mirt::marginal rxx, all raters |
-  | GRM: median rel post | precision per product | 0.706 | first quartile 0.601, third quartile 0.796 |
-  | GRM: IQR rel post | precision per product | 0.195 | – |
-  | M1 (rating-scale MFRM): marginal reliability | comparison | 0.960 | – |
-  | M2 (partial-credit MFRM): marginal reliability | comparison | 0.959 | – |
-  | M3 (GPCM): marginal reliability | comparison | 0.966 | – |
+**F3.13 Reliability summary** (`tbl-grm-reliability-summary`)
+- Empirical marginal reliability 0.706. Model based: mirt 0.978; grid 0.978.
+- var theta eap 0.706; mean psd squared 0.294.
+- rel post: min 0.075, p10 0.509, q1 0.613, median 0.724, q3 0.814, p90 0.886, max 0.967, mean 0.706, iqr 0.201.
+- Consistency: cor rel_post/rel_info 0.951; mean diff 0.013; max abs diff 0.353; products with abs diff > 0.1: 257.
 
-- **Direction/comparison:** —
-- **Caveats in data:** The note above the table (`a045416a`) says the indices "answer different questions … They are not interchangeable."
+**F3.14 Naive indices** (`tbl-naive-indices`)
+- Pairwise Cronbach's alpha 0.963 [0.937, 0.972]; 19 raters; 1,950 products; 1,000 replications, 492 failed.
+- Crossed-block alpha 0.785 [0.736, 0.823]; 3 raters; 270 products; 0 failed.
+- Krippendorff's alpha 0.386 [0.361, 0.407]; 34 raters; 3,041 products; 0 failed.
+- The 3,041 products match the "2 or more ratings" count in N1. *(read off)*
+- The crossed-block rater IDs are **not printed**.
+- Figures `fig-grm-rel-post-histogram`, `fig-grm-rel-post-by-theta`, `fig-grm-rel-consistency` and `fig-grm-panel-information` print no further numbers.
 
-**F3.10 Top-up simulation (at least 4 ratings per product)**
-- **Finding:** The simulated actual design gives 0.691 [0.684, 0.699]. The design topped up to at least 4 ratings per product gives 0.837 [0.832, 0.842] (3,157 products topped up, 7,098 ratings added, 16,929 ratings in total).
-- **Linked object:** `tbl-grm-reliability-min-ratings`
-- **Numbers (as printed):**
+**F3.15 Projection and observed vs simulated** (`tbl-grm-reliability-projection`, `fig-grm-reliability-projection`, `tbl-grm-reliability-observed-vs-simulated`)
 
-  | Design | Products topped up | Ratings added | Ratings (total) | Empirical reliability [95% range] | Mean rel_post | Replications |
-  |---|---|---|---|---|---|---|
-  | Actual design | 0 | 0 | 9,831 | 0.691 [0.684, 0.699] | 0.693 | 50 |
-  | At least 4 ratings per product | 3,157 | 7,098 | 16,929 | 0.837 [0.832, 0.842] | 0.837 | 50 |
-
-- **Direction/comparison:** The observed empirical reliability (0.695, F3.12) lies inside the simulated actual-design range [0.684, 0.699]. *(read off printed values)*
-- **Caveats in data:** none beyond the note.
-- **Simulation assumptions, VERBATIM** (N3 markdown `bad7fbeb`): "A projection built on the actual design (R/03_simulations.R). Two designs are simulated with the same machinery. In the design labelled actual, each product keeps exactly the raters who rated it. In the design labelled at least 4 ratings per product, each product keeps its raters, and every product with fewer than 4 ratings is assigned additional raters, drawn at random with equal probability and without replacement from the panel raters who had not rated it, until it has 4; products with 4 or more ratings are unchanged. In each of the 50 replications, every real product receives a creativity value θ drawn from N(0, 1), all ratings in the design (kept and added rater–product pairs alike) are generated from the fitted GRM, and the products are scored by EAP with the fitted parameters treated as known. The real ratings themselves are not reused; the actual-design row is a validation that should reproduce the observed empirical reliability of the real scores."
-
-**F3.11 rel_post by number of ratings (figure)**
-- **Finding:** Figure version of `tbl-grm-reliability-by-n`.
-- **Linked object:** `fig-grm-rel-post-by-n`
-- **Numbers:** See F2.4.
-- **Direction/comparison:** —
-- **Caveats in data:** —
-
-**F3.12 Reliability with intervals**
-- **Finding:** Empirical marginal reliability is 0.695 [0.673, 0.711] and model-based marginal reliability 0.970 [0.966, 0.973]. 200 draws were accepted and 53 rejected.
-- **Linked object:** `tbl-grm-reliability-ci`
-- **Numbers:**
-  - empirical marginal reliability 0.695 (0.673–0.711), Draws 200, Draws rejected 53
-  - model based marginal reliability 0.970 (0.966–0.973), Draws 200, Draws rejected 53
-- **Direction/comparison:** —
-- **Caveats in data:** Note `6b94d19e`, VERBATIM: "95% intervals from 200 draws of the model parameters from their asymptotic normal distribution (estimates and Oakes covariance matrix). For the empirical reliability, products are also resampled in each draw. … A draw is rejected and replaced when it is not a valid GRM, that is when some discrimination a ≤ 0 or some rater's thresholds are out of order".
-
-**F3.13 Reliability summary**
-- **Finding:** rel_post ranges from 0.071 to 0.955 across products (median 0.706). rel_post and rel_info correlate at 0.947.
-- **Linked object:** `tbl-grm-reliability-summary`
-- **Numbers (as printed):**
-  - empirical marginal reliability (primary; actual scores) 0.695
-  - model based marginal reliability mirt (hypothetical full panel) 0.970; grid (check) 0.970
-  - var theta eap 0.695; mean psd squared 0.305
-  - rel post: min 0.071, p10 0.507, q1 0.601, median 0.706, q3 0.796, p90 0.879, max 0.955, mean 0.695, iqr 0.195
-  - consistency cor rel post rel info 0.947; consistency mean diff rel info minus rel post 0.014; consistency max abs diff 0.365; products abs diff gt 0.1: 274
-- **Direction/comparison:** —
-- **Caveats in data:** —
-
-**F3.14 Naive indices: Cronbach's α and Krippendorff's α**
-- **Finding:** Pairwise Cronbach's α is 0.959 (18 raters, 1,948 products; 487 of 1,000 bootstrap replications failed). Crossed-block α is 0.785 (3 raters, 270 products). Krippendorff's α (ordinal) is 0.402 (25 raters, 2,984 products).
-- **Linked object:** `tbl-naive-indices`
-- **Numbers (as printed):**
-
-  | Index | Value | 95% CI lower | 95% CI upper | Raters | Products | Bootstrap replications | Failed replications |
-  |---|---|---|---|---|---|---|---|
-  | Cronbach's alpha: pairwise covariances, all usable raters | 0.959 | 0.931 | 0.970 | 18 | 1,948 | 1,000 | 487 |
-  | Cronbach's alpha: fully crossed block (listwise complete) | 0.785 | 0.736 | 0.823 | 3 | 270 | 1,000 | 0 |
-  | Krippendorff's alpha (ordinal) | 0.402 | 0.375 | 0.427 | 25 | 2,984 | 1,000 | 0 |
-
-- **Direction/comparison:** —
-- **Caveats in data:**
-  - The seven raters dropped from the pairwise α are printed in `tbl-reliability-overview`: R26;R12;R19;R14;R02;R27;R17.
-  - The **IDs of the 3 crossed-block raters are not printed**.
-  - The pairwise-α CI is "approximate" (note `a8b49d80`).
-  - The 2,984 products match the count of products with 2 or more ratings (N1 cumulative). *(read off printed values)*
-- Further figures in this section, with no numbers printed beyond the tables above:
-  - `fig-grm-rel-post-histogram`: distribution of rel_post.
-  - `fig-grm-rel-post-by-theta`: rel_post by EAP, coloured by number of ratings.
-  - `fig-grm-rel-consistency`: rel_info vs rel_post.
-  - `fig-grm-panel-information`: full-panel information and I/(I+1). The caption says "The curve is hypothetical: it applies to a product rated by all raters."
-
-### Simulated reliability by number of ratings
-
-**F3.15 Projection by k and observed vs simulated**
-- **Finding:** Simulated empirical reliability rises from 0.526 at k = 1 to 0.928 at k = 10. It first reaches at least .80 at k = 4 (0.832).
-- **Linked object:** `tbl-grm-reliability-projection`, `fig-grm-reliability-projection` and `tbl-grm-reliability-observed-vs-simulated`
-- **Numbers (as printed):**
-
-  | k | Products (observed) | Observed mean rel_post | Simulated empirical reliability [95% range] | Simulated mean rel_post |
+  | k | Products | Observed mean rel_post | Simulated [95% range] | Simulated mean rel_post |
   |---|---|---|---|---|
-  | 1 | 857 | 0.526 | 0.526 [0.511, 0.538] | 0.527 |
-  | 2 | 2,227 | 0.703 | 0.702 [0.691, 0.712] | 0.703 |
-  | 3 | 73 | 0.770 | 0.785 [0.776, 0.793] | 0.785 |
-  | 4 | 93 | 0.815 | 0.832 [0.825, 0.838] | 0.832 |
-  | 5 | 143 | 0.852 | 0.862 [0.857, 0.867] | 0.862 |
-  | 6 | 185 | 0.879 | 0.883 [0.879, 0.889] | 0.883 |
-  | 7 | 124 | 0.891 | 0.898 [0.892, 0.903] | 0.899 |
-  | 8 | 77 | 0.904 | 0.911 [0.907, 0.914] | 0.911 |
-  | 9 | 25 | 0.917 | 0.920 [0.916, 0.923] | 0.920 |
-  | 10 | 22 | 0.915 | 0.928 [0.925, 0.932] | 0.928 |
-  | 11 | 8 | 0.919 | – | – |
-  | 12 | 5 | 0.931 | – | – |
-  | 13 | 1 | 0.944 | – | – |
-  | 14 | 1 | 0.955 | – | – |
+  | 1 | 802 | 0.516 | 0.516 [0.504, 0.527] | 0.515 |
+  | 2 | 1,631 | 0.698 | 0.695 [0.682, 0.706] | 0.694 |
+  | 3 | 644 | 0.763 | 0.779 [0.770, 0.788] | 0.779 |
+  | 4 | 155 | 0.808 | 0.829 [0.821, 0.835] | 0.829 |
+  | 5 | 107 | 0.850 | 0.860 [0.853, 0.864] | 0.860 |
+  | 6 | 176 | 0.878 | 0.882 [0.878, 0.885] | 0.882 |
+  | 7 | 145 | 0.893 | 0.898 [0.892, 0.901] | 0.898 |
+  | 8 | 93 | 0.903 | 0.910 [0.906, 0.913] | 0.910 |
+  | 9 | 44 | 0.918 | 0.919 [0.916, 0.923] | 0.920 |
+  | 10 | 26 | 0.912 | 0.927 [0.924, 0.931] | 0.927 |
+  | 11–14 | 11 / 5 / 3 / 1 | 0.923 / 0.937 / 0.937 / 0.956 | – | – |
 
-  The last column comes from `tbl-grm-reliability-projection`. The other columns come from `tbl-grm-reliability-observed-vs-simulated`.
 - **Direction/comparison** *(read off printed values)*:
-  - The observed mean lies **inside** the simulated 95% range at k = 1, 2 and 9.
-  - It lies **below** the range at k = 3, 4, 5, 7, 8 and 10.
-  - At k = 6 the observed 0.879 **equals** the printed lower bound 0.879, so it is not distinguishable at printed precision (see Flags B5).
-  - At every k from 3 to 10 the observed mean is below the simulated point estimate.
-  - No simulation exists for k = 11–14.
-- **Caveats in data:** As in F2.4, k ≥ 9 rests on 25 or fewer products.
-- **Projection assumptions, VERBATIM** (N3 markdown `ab9edce2`): "A model-based gauge of the value of adding ratings, complementing the observed values. Products with θ ~ N(0, 1) are simulated; each gets k ratings from k raters of the actual panel, drawn at random, with ratings generated from the fitted GRM and scored with its parameters (treated as known). The table gives the empirical marginal reliability (mean and 95% range over replications) and the mean product-level reliability rel_post." The caption of `tbl-grm-reliability-projection` adds: "raters of the panel drawn at random (each equally likely) … 50 replications of 2,000 products". The seed is printed in N2 (F2.5): 20260713.
+  - Simulated reliability rises at every k, and first reaches ≥ .80 at k = 4 (0.829).
+  - The observed mean lies **inside** the simulated range at k = 1, 2, 7 and 9. **[CHANGED DIRECTION: k = 7 is now inside]**
+  - It lies **below** the range at k = 3, 4, 5, 8 and 10.
+  - At k = 6 the observed 0.878 equals the printed lower bound 0.878.
+  - The observed mean is below the simulated point estimate at every k from 3 to 10. At k = 2 it is above it (0.698 against 0.695).
 
-### Rater parameters, information, category use
+**F3.16 Rater overview** (`tbl-rater-overview`, sorted by M1 severity). Each entry reads Rater: n | mean | severity | a | share [95%] | infit/outfit | unused.
+- R31: 193 | 4.51 | -1.32 | 1.09 | 0.7% [0.3, 1.4] | 0.89/0.88 | –
+- R38: 17 | 3.65 | -1.13 | 1.04 | 0.6% [0.0, 2.1] | 1.02/1.00 | 1,7
+- R19: 250 | 4.01 | -0.95 | 2.17 | 2.8% [1.2, 4.6] | 0.52/0.54 † | –
+- R33: 115 | 4.08 | -0.95 | 2.49 | 3.3% [1.3, 5.3] | 0.66/0.67 † | 1
+- R18: 55 | 3.84 | -0.80 | 0.65 | 0.3% [0.0, 0.7] | 0.98/0.97 | 7
+- R24: 481 | 3.72 | -0.75 | 2.55 | 3.6% [2.3, 4.5] | 0.77/0.78 | –
+- R13: 254 | 3.68 | -0.68 | 1.57 | 1.4% [0.7, 2.1] | 0.85/0.85 | –
+- R09: 400 | 3.64 | -0.58 | 0.97 | 0.6% [0.3, 1.0] | 0.88/0.88 | –
+- R23: 589 | 3.47 | -0.57 | 1.70 | 1.7% [1.2, 2.2] | 0.88/0.87 | –
+- R15: 73 | 3.47 | -0.46 | 2.64 | 3.6% [1.5, 6.4] | 0.79/0.71 | –
+- R12: 264 | 3.36 | -0.37 | 2.74 | 3.7% [2.0, 6.0] | 0.57/0.56 † | –
+- R22: 194 | 3.27 | -0.31 | 1.45 | 1.2% [0.5, 2.1] | 0.85/0.85 | –
+- R10: 383 | 3.00 | -0.24 | 2.57 | 3.4% [1.9, 4.9] | 0.63/0.61 † | –
+- R16: 357 | 3.08 | -0.20 | 2.45 | 3.2% [2.2, 4.4] | 0.83/0.82 | –
+- R25: 138 | 3.03 | -0.18 | 3.11 | 4.9% [2.4, 7.3] | 0.75/0.74 | 7
+- R08: 522 | 3.00 | -0.13 | 2.08 | 2.5% [1.7, 3.6] | 0.62/0.61 † | –
+- R02: 873 | 3.03 | -0.06 | 2.43 | 3.2% [1.9, 4.6] | 0.52/0.50 † | –
+- R03: 720 | 2.75 | 0.02 | 1.84 | 1.9% [1.3, 2.7] | 0.77/0.76 | 7
+- R36: 66 | 3.06 | 0.08 | 2.22 | 2.6% [0.6, 5.0] | 0.58/0.48 † | –
+- R04: 620 | 2.82 | 0.14 | 1.86 | 1.9% [1.2, 2.8] | 0.66/0.62 † | –
+- R26: 168 | 2.82 | 0.16 | 4.74 | 9.2% [1.2, 18.5] | 0.28/0.25 † | 7
+- R05: 633 | 2.72 | 0.17 | 2.41 | 3.1% [2.0, 4.2] | 0.64/0.60 † | –
+- R30: 47 | 2.64 | 0.26 | 2.70 | 3.4% [1.2, 6.6] | 0.85/0.68 † | –
+- R07: 547 | 2.40 | 0.52 | 1.85 | 1.8% [1.2, 2.4] | 0.84/0.75 | –
+- R11: 369 | 2.33 | 0.58 | 1.95 | 1.9% [1.2, 2.8] | 0.89/0.85 | –
+- R32: 200 | 2.29 | 0.61 | 2.16 | 2.3% [1.3, 3.3] | 0.88/0.79 | –
+- R37: 21 | 1.90 | 0.66 | 7.63 | 14.3% [2.0, 30.6] | 0.39/0.20 † | 5,6,7
+- R17: 52 | 2.08 | 0.67 | 1.67 | 1.4% [0.2, 3.1] | 0.93/0.87 | 6,7
+- R01: 1174 | 2.16 | 0.76 | 1.78 | 1.6% [1.1, 2.1] | 0.74/0.71 | 7
+- R27: 47 | 2.06 | 0.79 | 2.88 | 3.5% [0.7, 7.1] | 0.69/0.69 † | 5,7
+- R14: 327 | 2.22 | 0.82 | 2.08 | 2.1% [1.0, 3.2] | 0.61/0.54 † | –
+- R35: 91 | 2.16 | 0.87 | 2.68 | 2.9% [0.5, 5.6] | 0.64/0.46 † | 7
+- R34: 96 | 2.01 | 1.22 | 1.96 | 1.7% [0.5, 3.1] | 0.74/0.66 † | 7
+- R06: 520 | 1.76 | 1.36 | 3.26 | 3.6% [1.7, 5.2] | 0.59/0.45 † | 7
+- **Direction/comparison: places where the raw-mean order and the severity order disagree** *(read off printed values)*:
+  - R31 has the highest raw mean and the lowest severity. R06 has the lowest raw mean and the highest severity.
+  - R38 has a raw mean of 3.65 but the second-lowest severity, -1.13. That is more lenient than R19 (4.01; -0.95), R33 (4.08; -0.95) and R18 (3.84; -0.80).
+  - R33 has a higher raw mean than R19 (4.08 against 4.01), but the same severity (-0.95).
+  - R14 (2.22) still has a higher raw mean than R01 (2.16), R17 (2.08) and R27 (2.06), and a higher severity than each of them (0.82 against 0.76, 0.67 and 0.79). R14 is now the **fourth**-strictest rater, after R06 (1.36), R34 (1.22) and R35 (0.87). **[CHANGED DIRECTION: it was second after R06]**
+  - R37 has the second-lowest raw mean (1.90) but a severity of 0.66, more lenient than R17, R01, R27, R14, R35, R34 and R06.
+  - R09 (3.64) has a higher raw mean than R23 (3.47), with severities of -0.58 and -0.57.
+  - R03 (2.75) has a lower raw mean than R26 and R04 (both 2.82), but a more lenient severity (0.02 against 0.16 and 0.14).
+- **Caveats in data:** No row now prints 0.70 next to a †. The old R15/R01 display issue is gone, because their outfits are 0.708 and 0.713.
 
-**F3.16 Rater overview**
-- **Finding:** The overview table combines raw mean, M1 severity, GRM a, information share, GRM fit and unused categories per rater, sorted by M1 severity.
-- **Linked object:** `tbl-rater-overview`
-- **Numbers (as printed):**
-
-  | Rater | Ratings | Mean rating | Severity (M1) | a (GRM) | Share of panel information [95% interval] | Infit / outfit (GRM) | Unused categories |
-  |---|---|---|---|---|---|---|---|
-  | R19 | 250 | 4.01 | -1.00 | 1.97 | 3.3% [1.4, 5.8] | 0.54 / 0.57 † | – |
-  | R18 | 55 | 3.84 | -0.82 | 0.65 | 0.4% [0.0, 1.1] | 0.98 / 0.97 | 7 |
-  | R24 | 481 | 3.72 | -0.78 | 2.56 | 5.3% [3.8, 6.4] | 0.76 / 0.77 | – |
-  | R13 | 254 | 3.68 | -0.71 | 1.49 | 1.8% [1.0, 2.7] | 0.85 / 0.85 | – |
-  | R23 | 589 | 3.47 | -0.59 | 1.71 | 2.5% [1.8, 3.2] | 0.87 / 0.86 | – |
-  | R09 | 400 | 3.64 | -0.59 | 0.95 | 0.8% [0.4, 1.3] | 0.87 / 0.87 | – |
-  | R15 | 73 | 3.47 | -0.48 | 2.71 | 5.5% [2.8, 9.0] | 0.77 / 0.70 † | – |
-  | R12 | 264 | 3.36 | -0.42 | 2.91 | 6.0% [3.3, 9.3] | 0.52 / 0.52 † | – |
-  | R10 | 383 | 3.00 | -0.24 | 2.37 | 4.2% [2.2, 6.1] | 0.63 / 0.61 † | – |
-  | R16 | 357 | 3.08 | -0.21 | 2.37 | 4.4% [3.2, 5.9] | 0.83 / 0.82 | – |
-  | R25 | 138 | 3.03 | -0.20 | 3.03 | 6.7% [3.9, 9.6] | 0.75 / 0.74 | 7 |
-  | R08 | 522 | 3.00 | -0.15 | 2.11 | 3.7% [2.3, 5.0] | 0.59 / 0.58 † | – |
-  | R02 | 873 | 3.03 | -0.07 | 2.60 | 5.1% [2.8, 7.0] | 0.47 / 0.44 † | – |
-  | R03 | 720 | 2.75 | 0.00 | 1.85 | 2.8% [1.8, 3.8] | 0.75 / 0.75 | 7 |
-  | R26 | 136 | 2.85 | 0.11 | 4.17 | 11.2% [2.1, 20.5] | 0.31 / 0.30 † | 7 |
-  | R04 | 620 | 2.82 | 0.16 | 2.05 | 3.3% [2.1, 4.5] | 0.62 / 0.58 † | – |
-  | R05 | 633 | 2.72 | 0.17 | 2.36 | 4.3% [2.7, 6.2] | 0.62 / 0.62 † | – |
-  | R30 | 47 | 2.64 | 0.25 | 2.69 | 4.9% [1.6, 9.4] | 0.84 / 0.68 † | – |
-  | R07 | 547 | 2.40 | 0.53 | 1.91 | 2.7% [2.1, 3.8] | 0.82 / 0.72 | – |
-  | R11 | 369 | 2.33 | 0.58 | 1.95 | 2.8% [1.9, 3.9] | 0.87 / 0.83 | – |
-  | R17 | 52 | 2.08 | 0.68 | 1.73 | 2.1% [0.5, 4.3] | 0.93 / 0.87 | 6,7 |
-  | R01 | 1174 | 2.16 | 0.76 | 1.79 | 2.4% [1.7, 3.2] | 0.73 / 0.70 † | 7 |
-  | R27 | 47 | 2.06 | 0.80 | 2.85 | 5.0% [1.6, 10.3] | 0.67 / 0.68 † | 5,7 |
-  | R14 | 327 | 2.22 | 0.84 | 2.45 | 3.9% [1.9, 6.6] | 0.54 / 0.46 † | – |
-  | R06 | 520 | 1.76 | 1.38 | 3.15 | 4.9% [3.1, 7.5] | 0.59 / 0.45 † | 7 |
-
-- **Direction/comparison: places where the raw-mean order and the M1 severity order disagree** *(read off printed values; offered to replace the old R18 illustration, which no longer holds)*:
-  - **R14** has a raw mean of 2.22, higher than R01 (2.16), R17 (2.08) and R27 (2.06). Its M1 severity of 0.84 is higher (stricter) than theirs (0.76, 0.68, 0.80), and it is the second-strictest rater after R06.
-  - **R09** has a raw mean of 3.64, higher than R23 (3.47), but both have an M1 severity of -0.59.
-  - **R03** has a raw mean of 2.75, lower than R26 (2.85) and R04 (2.82), yet its severity of 0.00 is more lenient than theirs (0.11, 0.16).
-  - **R17** has a raw mean of 2.08, lower than R01 (2.16), but a more lenient severity (0.68 against 0.76).
-  - The top two match in both orders: R19 has the highest raw mean and the lowest severity, and R18 is second on both (3.84; -0.82).
-- **Caveats in data:**
-  - The table's † rule: "infit or outfit outside 0.7–1.3".
-  - R15 ("0.77 / 0.70 †") and R01 ("0.73 / 0.70 †") print an outfit of 0.70 but carry †. Their unrounded outfits are 0.697 and 0.698 in `tbl-grm-rater-fit` (see Flags).
-
-**F3.17 Rater information with intervals**
-- **Finding:** Information per rating ranges from 0.13 (R18) to 3.96 (R26). R26's share of panel information is 0.112 [0.021, 0.205].
-- **Linked object:** `tbl-grm-rater-information-ci`
-- **Numbers (as printed; information per rating [95% interval] | share [95% interval]):**
-  - R01 0.84 [0.61, 1.09] | 0.024 [0.017, 0.032]
-  - R02 1.83 [1.09, 2.48] | 0.051 [0.028, 0.070]
-  - R03 0.99 [0.61, 1.32] | 0.028 [0.018, 0.038]
-  - R04 1.17 [0.75, 1.61] | 0.033 [0.021, 0.045]
-  - R05 1.52 [1.07, 2.09] | 0.043 [0.027, 0.062]
-  - R06 1.75 [1.04, 2.61] | 0.049 [0.031, 0.075]
-  - R07 0.97 [0.75, 1.29] | 0.027 [0.021, 0.038]
-  - R08 1.30 [0.86, 1.73] | 0.037 [0.023, 0.050]
-  - R09 0.29 [0.16, 0.49] | 0.008 [0.004, 0.013]
-  - R10 1.48 [0.80, 2.20] | 0.042 [0.022, 0.061]
-  - R11 0.99 [0.63, 1.33] | 0.028 [0.019, 0.039]
-  - R12 2.11 [1.14, 3.37] | 0.060 [0.033, 0.093]
-  - R13 0.65 [0.36, 1.00] | 0.018 [0.010, 0.027]
-  - R14 1.40 [0.68, 2.32] | 0.039 [0.019, 0.066]
-  - R15 1.95 [0.99, 3.33] | 0.055 [0.028, 0.090]
-  - R16 1.56 [1.10, 2.10] | 0.044 [0.032, 0.059]
-  - R17 0.75 [0.15, 1.62] | 0.021 [0.005, 0.043]
-  - R18 0.13 [0.00, 0.37] | 0.004 [0.000, 0.011]
-  - R19 1.18 [0.51, 2.05] | 0.033 [0.014, 0.058]
-  - R23 0.89 [0.66, 1.14] | 0.025 [0.018, 0.032]
-  - R24 1.87 [1.35, 2.30] | 0.053 [0.038, 0.064]
-  - R25 2.38 [1.43, 3.54] | 0.067 [0.039, 0.096]
-  - R26 3.96 [0.66, 8.40] | 0.112 [0.021, 0.205]
-  - R27 1.78 [0.57, 3.68] | 0.050 [0.016, 0.103]
-  - R30 1.74 [0.57, 3.52] | 0.049 [0.016, 0.094]
-- **Direction/comparison:** R26 has the widest interval. *(read off printed values)*
-- **Caveats in data:** Intervals are from 200 accepted parameter draws (caption).
-
-**F3.18 Information shares along θ (figure) and information summary**
-- **Finding:** For each rater, the summary gives information per rating, the θ at maximum information, the maximum, and the share of panel information overall and at θ = −2 to 2.
-- **Linked object:** `fig-grm-information-shares` (figure, no numbers printed) and `tbl-grm-information-summary`
-- **Numbers (as printed; Information per rating | θ at max | Max information | Share | Share at θ = −2 / −1 / 0 / 1 / 2):**
-  - R01 0.839 | 2.850 | 0.954 | 0.024 | 0.022/0.028/0.022/0.023/0.025
-  - R02 1.826 | 0.400 | 2.141 | 0.051 | 0.014/0.050/0.053/0.053/0.050
-  - R03 0.990 | 0.900 | 1.068 | 0.028 | 0.032/0.033/0.026/0.027/0.026
-  - R04 1.167 | 0.650 | 1.340 | 0.033 | 0.020/0.035/0.032/0.033/0.032
-  - R05 1.521 | 0.700 | 1.739 | 0.043 | 0.022/0.047/0.041/0.043/0.044
-  - R06 1.755 | 2.300 | 3.026 | 0.049 | 0.001/0.007/0.055/0.074/0.078
-  - R07 0.971 | 1.300 | 1.147 | 0.027 | 0.013/0.026/0.027/0.029/0.030
-  - R08 1.296 | 0.350 | 1.383 | 0.037 | 0.040/0.044/0.034/0.034/0.034
-  - R09 0.290 | 0.100 | 0.295 | 0.008 | 0.018/0.010/0.007/0.007/0.008
-  - R10 1.479 | 0.500 | 1.727 | 0.042 | 0.098/0.033/0.042/0.042/0.042
-  - R11 0.986 | 1.200 | 1.204 | 0.028 | 0.012/0.025/0.027/0.030/0.030
-  - R12 2.114 | 1.400 | 2.328 | 0.060 | 0.151/0.076/0.055/0.052/0.061
-  - R13 0.647 | -0.600 | 0.661 | 0.018 | 0.042/0.022/0.016/0.016/0.017
-  - R14 1.397 | 0.800 | 1.856 | 0.039 | 0.005/0.021/0.043/0.046/0.048
-  - R15 1.954 | 0.350 | 2.314 | 0.055 | 0.105/0.048/0.056/0.055/0.040
-  - R16 1.561 | 2.550 | 1.635 | 0.044 | 0.076/0.052/0.039/0.040/0.041
-  - R17 0.755 | 0.800 | 0.953 | 0.021 | 0.008/0.016/0.023/0.024/0.020
-  - R18 0.130 | -0.450 | 0.132 | 0.004 | 0.009/0.004/0.003/0.003/0.003
-  - R19 1.175 | -0.450 | 1.215 | 0.033 | 0.073/0.041/0.030/0.029/0.029
-  - R23 0.891 | 0.300 | 0.911 | 0.025 | 0.052/0.031/0.023/0.022/0.023
-  - R24 1.868 | -0.200 | 1.985 | 0.053 | 0.107/0.064/0.050/0.046/0.039
-  - R25 2.378 | -0.450 | 2.603 | 0.067 | 0.057/0.085/0.063/0.060/0.055
-  - R26 3.963 | 0.500 | 4.741 | 0.112 | 0.017/0.151/0.117/0.099/0.117
-  - R27 1.784 | 0.600 | 2.482 | 0.050 | 0.004/0.025/0.058/0.057/0.053
-  - R30 1.735 | 0.400 | 2.286 | 0.049 | 0.005/0.027/0.056/0.055/0.055
-- **Direction/comparison:** —
-- **Caveats in data:** —
-
-### Adjacent-category ladder
-
-**F3.19 Likelihood-ratio tests**
-- **Finding:** M2 fits better than M1, χ²(110) = 878.581, p < .001, where the formula gives df 120. M3 fits better than M2, χ²(24) = 177.440, p < .001.
-- **Linked object:** `tbl-lr-tests`
-- **Numbers (as printed):**
-
-  | Comparison | χ² | df | df if all categories used | df equal | p |
-  |---|---|---|---|---|---|
-  | M1 vs M2: rater-specific thresholds | 878.581 | 110 | 120 | False | < .001 |
-  | M2 vs M3: rater-specific discriminations | 177.440 | 24 | 24 | True | < .001 |
-
-- **Direction/comparison:** —
-- **Caveats in data:** Note `ac96ef6d`, VERBATIM: "'df if all categories used' is the df if every rater used all 7 categories: (J − 1)(K − 2) for M1 vs M2 and J − 1 for M2 vs M3, with J raters and K categories. A rater who never uses an end category of the scale has one step parameter less in M2 (see the category-use table), so the observed df of M1 vs M2 is smaller by the number of categories raters never used (unused end categories and any internal gap)." The parameter counts are 31 / 141 / 165 / 165 (F2.3).
-
-**F3.20 M3 discriminations**
-- **Finding:** M3 discriminations range from 0.298 (R18) to 3.056 (R26), a max/min ratio of 10.254.
-- **Linked object:** `tbl-discrimination-m3` and `tbl-discrimination-summary`
-- **Numbers (estimate, SE, ascending):**
-  - R18 0.298 (0.138); R09 0.316 (0.056); R17 0.775 (0.265); R23 0.824 (0.077)
-  - R13 0.866 (0.150); R03 0.903 (0.113); R19 0.930 (0.252); R11 0.990 (0.133)
-  - R07 1.021 (0.112); R04 1.037 (0.161); R08 1.088 (0.169); R05 1.211 (0.155)
-  - R01 1.213 (0.106); R02 1.239 (0.220); R14 1.240 (0.306); R30 1.307 (0.474)
-  - R10 1.395 (0.268); R16 1.504 (0.178); R24 1.588 (0.169); R15 1.606 (0.414)
-  - R25 2.018 (0.399); R27 2.061 (0.760); R06 2.162 (0.393); R12 2.421 (0.592)
-  - R26 3.056 (1.372)
-  - Summary: min 0.298; q1 0.930; median 1.213; q3 1.588; max 3.056; ratio max min 10.254; sd 0.634.
-- **Direction/comparison:** The lowest (R18) and highest (R26) raters are the same in M3 and the GRM (F2.7). *(read off printed values)*
-- **Caveats in data:** —
-
-**F3.21 Unordered step parameters**
-- **Finding:** Nine raters have unordered steps in M2 and eight in M3.
-- **Linked object:** `tbl-threshold-order`
-- **Numbers (as printed):**
-  - M2 (partial-credit MFRM):
-    - R03 (5 steps, 1 reversal; -0.92;-0.24;1.10;0.69;2.68)
-    - R04 (6, 1; -0.57;0.59;0.71;0.59;2.28;3.93)
-    - R05 (6, 1; -0.80;0.59;0.57;1.46;1.82;2.75)
-    - R06 (5, 1; 0.88;1.25;1.61;2.89;2.42)
-    - R11 (6, 1; -0.33;1.02;1.15;1.05;2.81;4.36)
-    - R15 (6, 1; -2.28;0.35;0.38;0.20;1.38;3.31)
-    - R17 (4, 2; 0.47;0.17;1.31;1.08)
-    - R27 (4, 1; 0.25;0.90;0.50;3.07)
-    - R30 (6, 2; 0.33;0.11;0.52;0.99;3.15;1.81)
-  - M3 (GPCM):
-    - R03 (5, 1; -0.82;-0.21;1.15;0.60;2.67)
-    - R04 (6, 1; -0.53;0.56;0.66;0.51;2.12;3.66)
-    - R09 (6, 2; -0.42;-0.70;0.59;-0.04;1.09;3.66)
-    - R11 (6, 1; -0.26;1.05;1.13;0.98;2.70;4.18)
-    - R15 (6, 1; -1.85;0.16;0.33;0.31;1.18;2.76)
-    - R17 (4, 2; 0.80;0.19;1.48;0.89)
-    - R18 (5, 1; -7.55;-2.20;0.45;-0.74;5.21)
-    - R30 (6, 2; 0.21;0.16;0.53;0.94;2.64;1.73)
-- **Direction/comparison:** The counts 9 and 8 are *(read off printed values)*; they are not printed as numbers.
-- **Caveats in data:** Note `d84db9cb`: "In the GRM, thresholds are ordered by construction."
-
-**F3.22 M1 rater fit**
-- **Finding:** Under M1, infit is above 1 for R09, R11, R17, R18 and R30, and outfit is above 1 for R09, R17, R18 and R30.
-- **Linked object:** `tbl-rater-fit-m1`
-- **Numbers (infit / outfit, as printed):**
-  - R01 0.500/0.514; R02 0.853/0.840; R03 0.677/0.672; R04 0.737/0.700; R05 0.756/0.726
-  - R06 0.893/0.700; R07 0.927/0.828; R08 0.585/0.590; R09 1.147/1.123; R10 0.450/0.430
-  - R11 1.011/0.954; R12 0.259/0.276; R13 0.469/0.474; R14 0.772/0.716; R15 0.812/0.760
-  - R16 0.552/0.576; R17 1.371/1.182; R18 1.233/1.307; R19 0.509/0.546; R23 0.814/0.806
-  - R24 0.606/0.609; R25 0.457/0.486; R26 0.366/0.385; R27 0.768/0.743; R30 1.136/1.051
+**F3.17 Rater information with intervals** (`tbl-grm-rater-information-ci`). Each entry reads information per rating [95%] | share [95%].
+- R01 0.83 [0.64, 1.05] | 0.016 [0.011, 0.021]
+- R02 1.61 [1.07, 2.12] | 0.032 [0.019, 0.046]
+- R03 0.98 [0.73, 1.28] | 0.019 [0.013, 0.027]
+- R04 0.98 [0.65, 1.29] | 0.019 [0.012, 0.028]
+- R05 1.59 [1.10, 2.03] | 0.031 [0.020, 0.042]
+- R06 1.85 [1.03, 2.64] | 0.036 [0.017, 0.052]
+- R07 0.92 [0.68, 1.17] | 0.018 [0.012, 0.024]
+- R08 1.26 [0.90, 1.82] | 0.025 [0.017, 0.036]
+- R09 0.30 [0.15, 0.51] | 0.006 [0.003, 0.010]
+- R10 1.72 [0.99, 2.52] | 0.034 [0.019, 0.049]
+- R11 0.99 [0.68, 1.35] | 0.019 [0.012, 0.028]
+- R12 1.91 [1.03, 3.02] | 0.037 [0.020, 0.060]
+- R13 0.71 [0.38, 1.07] | 0.014 [0.007, 0.021]
+- R14 1.06 [0.54, 1.77] | 0.021 [0.010, 0.032]
+- R15 1.86 [0.84, 3.24] | 0.036 [0.015, 0.064]
+- R16 1.65 [1.21, 2.16] | 0.032 [0.022, 0.044]
+- R17 0.71 [0.12, 1.61] | 0.014 [0.002, 0.031]
+- R18 0.13 [0.01, 0.37] | 0.003 [0.000, 0.007]
+- R19 1.41 [0.66, 2.60] | 0.028 [0.012, 0.046]
+- R22 0.63 [0.28, 1.03] | 0.012 [0.005, 0.021]
+- R23 0.88 [0.68, 1.11] | 0.017 [0.012, 0.022]
+- R24 1.85 [1.33, 2.37] | 0.036 [0.023, 0.045]
+- R25 2.48 [1.41, 3.83] | 0.049 [0.024, 0.073]
+- R26 4.69 [0.61, 10.27] | 0.092 [0.012, 0.185]
+- R27 1.81 [0.37, 3.78] | 0.035 [0.007, 0.071]
+- R30 1.75 [0.64, 3.54] | 0.034 [0.012, 0.066]
+- R31 0.37 [0.16, 0.73] | 0.007 [0.003, 0.014]
+- R32 1.18 [0.78, 1.70] | 0.023 [0.013, 0.033]
+- R33 1.67 [0.75, 2.92] | 0.033 [0.013, 0.053]
+- R34 0.85 [0.25, 1.57] | 0.017 [0.005, 0.031]
+- R35 1.50 [0.30, 3.03] | 0.029 [0.005, 0.056]
+- R36 1.32 [0.35, 2.48] | 0.026 [0.006, 0.050]
+- R37 7.32 [0.92, 19.10] | 0.143 [0.020, 0.306]
+- R38 0.33 [0.01, 1.18] | 0.006 [0.000, 0.021]
 - **Direction/comparison** *(read off printed values)*:
-  - The highest infit is R17's (1.371) and the highest outfit R18's (1.307).
-  - The lowest infit/outfit is R12's (0.259 / 0.276).
-  - R11's outfit (0.954) is below 1 while its infit (1.011) is above.
-- **Caveats in data:** —
+  - Information ranges from 0.13 (R18) to 7.32 (R37). Shares range from 0.003 (R18) to 0.143 (R37). **[CHANGED DIRECTION: the maximum was R26]**
+  - The widest intervals are R37's, then R26's, then R27's. **[CHANGED DIRECTION: the order was R26, R27, R30]**
 
-**F3.23 Correlations of scores between models**
-- **Finding:** Pearson correlations between model scores range from 0.978 (M1–GRM) to 0.996 (M3–GRM). Spearman correlations range from 0.980 (M1–GRM) to 0.997 (M3–GRM).
-- **Linked object:** `tbl-theta-correlations`
-- **Numbers (as printed, off-diagonal):**
-  - Pearson: M1–M2 0.993; M1–M3 0.982; M1–GRM 0.978; M2–M3 0.990; M2–GRM 0.986; M3–GRM 0.996.
-  - Spearman: M1–M2 0.996; M1–M3 0.985; M1–GRM 0.980; M2–M3 0.988; M2–GRM 0.984; M3–GRM 0.997.
-  - "M1, sirt default grid": 1.000 with M1 (Pearson and Spearman). Its other entries equal M1's.
-- **Direction/comparison:** —
-- **Caveats in data:** The sirt default-grid row is a software check (caption).
+**F3.18 Information summary** (`tbl-grm-information-summary`; abbreviated, full rows in N3 and `results/supplement/rater_information_summary.csv`)
+- θ at maximum information is highest for R01 (2.850), R16 (2.550), R32 (2.450) and R06 (2.300), and lowest for R13 (-0.600). **[CHANGED DIRECTION: R32 is now third]**
+- R06's share is 0.000 at θ = −2 and 0.067 at θ = 2.
+- The largest shares at θ = −2 are R12 0.112, R10 0.095, R24 0.087 and R15 0.084. **[CHANGED DIRECTION: R10 is now second; it was R12, R24, R15]**
+- The largest maximum information is R37 14.650. R26 has 5.918. *(read off)*
+- `fig-grm-information-shares` prints no numbers.
 
-**F3.24 Marginal and empirical reliability per model**
-- **Finding:** Empirical reliability of the obtained scores is 0.663 (M1), 0.669 (M2), 0.682 (M3) and 0.695 (GRM). Marginal (full-panel) reliability is 0.960, 0.959, 0.966 and 0.970.
-- **Linked object:** `tbl-marginal-reliability-models`
-- **Numbers (as printed):**
+**F3.19 LR tests** (`tbl-lr-tests`)
+- M1 vs M2: χ² 1,051.996, df 147, df if all categories used 165, df equal False, p < .001.
+- M2 vs M3: χ² 231.511, df 33, df if all categories used 33, df equal True, p < .001.
+- The parameter counts are 40/187/220/220.
 
-  | Model | Latent variance | Marginal reliability | marginal_rxx (mirt) | Empirical reliability |
-  |---|---|---|---|---|
-  | M1 (rating-scale MFRM) | 1.109 | 0.960 | – | 0.663 |
-  | M2 (partial-credit MFRM) | 1.192 | 0.959 | – | 0.669 |
-  | M3 (GPCM) | 1.000 | 0.966 | 0.966 | 0.682 |
-  | GRM | 1.000 | 0.970 | 0.970 | 0.695 |
+**F3.20 M3 discriminations** (`tbl-discrimination-m3`, `tbl-discrimination-summary`). Each entry is estimate (SE), in ascending order.
+- R18 0.302 (0.138); R09 0.321 (0.055); R31 0.401 (0.098); R38 0.458 (0.308); R22 0.689 (0.147); R17 0.764 (0.260)
+- R23 0.818 (0.076); R03 0.894 (0.106); R04 0.916 (0.132); R13 0.928 (0.157); R07 0.989 (0.107); R11 0.996 (0.133)
+- R34 0.999 (0.315); R14 1.044 (0.232); R36 1.055 (0.394); R19 1.059 (0.278); R08 1.084 (0.159); R02 1.125 (0.177)
+- R32 1.186 (0.189); R01 1.206 (0.101); R05 1.281 (0.159); R30 1.305 (0.458); R35 1.408 (0.586); R10 1.537 (0.287)
+- R15 1.568 (0.403); R16 1.571 (0.182); R24 1.572 (0.164); R33 1.725 (0.530); R27 2.037 (0.734); R25 2.108 (0.412)
+- R12 2.226 (0.496); R06 2.234 (0.394); R26 3.061 (1.249); R37 6.343 (4.925)
+- Summary: min 0.302; q1 0.919; median 1.104; q3 1.570; max 6.343; ratio max min 21.034; sd 1.059.
+- **Direction/comparison** *(read off printed values)*:
+  - The three lowest are R18, R09 and R31. **[CHANGED DIRECTION: R17 was third and is now sixth]**
+  - The two highest are R37 and R26. **[CHANGED DIRECTION: they were R26 and R12]**
+  - The lowest (R18) and highest (R37) raters are the same in M3 and the GRM.
 
-- **Direction/comparison:** Empirical reliability increases in the order M1 < M2 < M3 < GRM. *(read off printed values)*
-- **Caveats in data:** —
+**F3.21 Unordered step parameters** (`tbl-threshold-order`)
+- **M2:** 13 raters. Each entry gives steps, reversals and the step parameters.
+  - R03 (5, 1; -0.90;-0.23;1.09;0.67;2.64)
+  - R04 (6, 1; -0.56;0.57;0.67;0.53;2.21;3.83)
+  - R05 (6, 1; -0.77;0.58;0.54;1.42;1.77;2.70)
+  - R06 (5, 1; 0.87;1.22;1.58;2.86;2.38)
+  - R11 (6, 1; -0.31;1.02;1.13;1.00;2.75;4.30)
+  - R15 (6, 1; -2.25;0.36;0.38;0.19;1.36;3.27)
+  - R17 (4, 2; 0.46;0.15;1.29;1.06)
+  - R27 (4, 1; 0.25;0.88;0.47;3.03)
+  - R30 (6, 2; 0.34;0.11;0.51;0.98;3.12;1.77)
+  - R32 (6, 1; 0.23;0.34;1.00;2.27;2.55;2.19)
+  - R34 (5, 2; 0.51;1.63;1.59;0.99;4.05)
+  - R35 (5, 1; 0.69;0.98;1.63;0.16;2.72)
+  - R36 (6, 2; -0.58;0.97;1.42;0.52;0.40;2.27)
+- **M3:** 14 raters.
+  - R03 (5, 1; -0.82;-0.21;1.16;0.60;2.68)
+  - R04 (6, 1; -0.53;0.62;0.66;0.44;2.19;3.84)
+  - R09 (6, 2; -0.42;-0.69;0.59;-0.03;1.08;3.62)
+  - R11 (6, 1; -0.25;1.05;1.12;0.97;2.69;4.18)
+  - R15 (6, 1; -1.87;0.18;0.35;0.32;1.19;2.80)
+  - R17 (4, 2; 0.81;0.18;1.49;0.89)
+  - R18 (5, 1; -7.48;-2.18;0.45;-0.73;5.16)
+  - R22 (6, 1; -3.03;0.00;0.68;0.45;2.75;4.81)
+  - R30 (6, 2; 0.22;0.16;0.54;0.95;2.64;1.74)
+  - R31 (6, 1; -3.83;-2.15;-0.69;0.26;0.14;2.23)
+  - R32 (6, 1; 0.17;0.35;0.95;2.04;2.29;2.04)
+  - R34 (5, 2; 0.49;1.58;1.53;0.92;3.94)
+  - R35 (5, 1; 0.47;0.84;1.38;0.40;2.35)
+  - R36 (6, 2; -0.58;0.92;1.37;0.53;0.40;2.14)
+- **Direction/comparison:** The counts 13 and 14 are *(read off printed values)*. **[CHANGED DIRECTION: previously 9 and 8; M3 now has more unordered raters than M2]**
+
+**F3.22 M1 rater fit** (`tbl-rater-fit-m1`). Each entry reads infit/outfit.
+- R01 0.514/0.530; R02 0.896/0.876; R03 0.690/0.686; R04 0.786/0.749; R05 0.768/0.732; R06 0.885/0.698
+- R07 0.935/0.839; R08 0.624/0.626; R09 1.213/1.186; R10 0.472/0.450; R11 1.001/0.945; R12 0.276/0.293
+- R13 0.460/0.463; R14 0.811/0.762; R15 0.803/0.750; R16 0.528/0.552; R17 1.340/1.164; R18 1.213/1.306
+- R19 0.532/0.566; R22 0.682/0.654; R23 0.812/0.803; R24 0.595/0.598; R25 0.434/0.461; R26 0.367/0.379
+- R27 0.756/0.728; R30 1.124/1.041; R31 0.958/0.954; R32 0.981/0.895; R33 0.377/0.387; R34 0.981/0.859
+- R35 1.220/1.004; R36 1.156/1.055; R37 0.437/0.400; R38 0.912/0.870
+- **Direction/comparison** *(read off printed values)*:
+  - Infit is above 1 for R09, R11, R17, R18, R30, R35 and R36. Outfit is above 1 for R09, R17, R18, R30, R35 and R36. **[CHANGED DIRECTION: R35 and R36 are added]**
+  - The highest infit is R17's (1.340) and the highest outfit R18's (1.306). These are the only values above 1.3.
+  - The lowest infit and outfit are R12's (0.276/0.293). The next-lowest infits are R26 0.367 and R33 0.377.
+  - R11 has infit 1.001 and outfit 0.945.
+
+**F3.23 Correlations between model scores** (`tbl-theta-correlations`)
+- Pearson: M1–M2 0.993; M1–M3 0.981; M1–GRM 0.977; M2–M3 0.988; M2–GRM 0.984; M3–GRM 0.996.
+- Spearman: M1–M2 0.996; M1–M3 0.983; M1–GRM 0.978; M2–M3 0.987; M2–GRM 0.982; M3–GRM 0.996.
+- The sirt default grid correlates 1.000 with M1.
+
+**F3.24 Reliability per model** (`tbl-marginal-reliability-models`). Each entry reads latent variance / marginal reliability / marginal_rxx (mirt) / empirical reliability.
+- M1 1.025 / 0.969 / – / 0.672
+- M2 1.121 / 0.968 / – / 0.679
+- M3 1.000 / 0.974 / 0.974 / 0.692
+- GRM 1.000 / 0.978 / 0.978 / 0.706
+- Empirical reliability increases M1 < M2 < M3 < GRM. *(read off)*
 
 ---
 
-## Flags
+## Flags (notebook display issues that affect quoting)
+1. R09's raw mean prints as 3.642 (`fb6df84b`), 3.643 (labelled table) and 3.64 (`tbl-rater-overview`).
+2. `tbl-sensitivity-rater-exclusion` still lists R29 twice.
+3. Precision differs between outputs: the N1 stdout prints 2.82 ratings per product, and the tables print 2.825. The median overlap of rater pairs now prints as an integer, "10".
+4. Hard-coded note texts in N3 were not updated by the re-run. "about 2 ratings per product" and "About 90% of the cells are imputed" are printed text, not computed values. The mean is now 2.825.
+5. The N0 duplicate listing is truncated. The R22 triple and the R14 conflict are visible only in the CSV.
+6. The N0 markdown still refers to stale notebook names (`02a`–`02d`). It contains no numbers.
+7. `tbl-grm-q3-flagged` lists 10 of the 37 flagged pairs.
 
-**Differences from, and checks against, the revision brief (section B)**
-
-- **Freeze facts:**
-  - 11,323 rows ✓ (N0 "11323").
-  - 9,863 cleaned ratings by 30 raters ✓ (N0).
-  - 9,831 ratings of 3,841 products by 25 raters ✓.
-  - Excluded R20, R21, R22, R28, R29 ✓.
-  - Retained R01–R19, R23–R27, R30 ✓.
-  - No deviation.
-- **B1:** ΔBIC of the GRM is 0.416 ✓ ("about 0.4"). Within the ladder, BIC is lower for M1 than M2 and lower for M2 than M3, so BIC favours the constrained model in both comparisons. A direct M2–M3 BIC difference is not printed.
-- **B2:**
-  - R19 is the most lenient rater at −1.005 ✓, and the span is 2.388 ✓.
-  - R19 has the highest raw mean ✓.
-  - The old R18 illustration does not hold: R18 is second on both the raw-mean and severity orders. Candidate replacements are in F3.16, with R14 as the clearest case.
-- **B3:**
-  - R26 has 136 ratings ✓ and a = 4.17 (SE 1.49) ✓. R24 has 481 ✓.
-  - R17 (52), R18 (55), R27 (47) and R30 (47) ✓.
-  - R16 has 357 ✓. R15 has 73, between the ~50 group and the rest (not named in the brief).
-- **B4:** At one rating, τ-b is 0.773 ✓ and the reversed share 0.076 ✓. At two ratings the reversed share is 0.066 ✓.
-- **B5:**
-  - One dip at 10 ratings (22 products) ✓ for mean rel_post. Median rel_post has a separate dip at 11 ratings (0.925 < 0.926); the brief does not mention it.
-  - **Difference:** the brief says observed means lie below the simulated range at 3–8 and 10. At k = 6 the observed 0.879 equals the printed lower bound 0.879, so "below" cannot be stated at printed precision. Below the range at printed precision: k = 3, 4, 5, 7, 8 and 10. Inside: 1, 2 and 9.
-  - Products from 10 ratings up: 22, 8, 5, 1, 1 ✓.
-- **B6:**
-  - The pairwise α drops seven raters including R17 ✓ (R26;R12;R19;R14;R02;R27;R17).
-  - The crossed block has 3 raters × 270 products, α 0.785 ✓.
-  - **Difference:** the crossed-block rater IDs "R07, R23, R24" are **not printed in any notebook** and so are not quotable.
-- **B7:**
-  - χ²(110) = 878.581, formula df 120 ✓. χ²(24) = 177.440 ✓.
-  - Parameter counts 31/141/165/165 ✓. M3 ratio 10.254 ✓, R26 3.056 ✓.
-  - Under M1, values above 1 occur for R09 (both), R11 (infit only), R17 (both), R18 (both) and R30 (both) ✓.
-- **B8:** All-raters refit has 29 raters ✓ (R29 "one category, not estimable"). r = 0.99997 ✓ and the largest θ change is 0.16518 ✓.
-- **B9:**
-  - All design counts ✓: raw 11323; not recognised 1432; 26 pairs / 27 rows; 9863 by 30; 32 excluded; 1 product dropped; ratings per rater 47–1,174; mean 2.559, median 2, range 1–14; fill 0.102; 23 of 300; median overlap 22.500.
-  - 8 raters with category gaps, 1 with an internal gap (R27) ✓. R17 and R27 have four thresholds ✓.
-  - The 53 rows involved in duplicates (N0) is an additional printed value.
-- **C4 (brief, storytelling):** the brief writes "spread over up to about 2 logits". The notebook prints "Maximum θ̂ range at equal raw mean" 2.129 on the GRM θ̂ scale and gives no unit; "logits" is the brief's wording.
-
-**Notebook inconsistencies and display issues that affect quoting**
-
-1. **R09 raw mean:**
-   - N1 `fb6df84b` (`round(3)`) prints 3.642.
-   - The labelled `tbl-overview-rater-response-styles` prints 3.643.
-   - `tbl-rater-overview` prints 3.64.
-   - Quote the labelled-table value 3.643, or 3.64.
-2. **† flags at a printed 0.70** in `tbl-rater-overview`: R15 ("0.77 / 0.70 †") and R01 ("0.73 / 0.70 †") look inside 0.7–1.3 at 2 decimals. Their unrounded outfits in `tbl-grm-rater-fit` are 0.697 and 0.698.
-3. **`tbl-sensitivity-rater-exclusion`** prints "R20;R21;R22;R28;R29;R29 (one category, not estimable)", with R29 listed twice. The "excluded raters" row in the "All raters" column lists the included low-count raters, and R29 is marked not estimable, so "29 raters" = 25 + R20, R21, R22, R28.
-4. **Precision varies across objects:**
-   - Average ratings per product: N1 stdout prints 2.56, the tables print 2.559.
-   - Median ratings per rater is 369 (N1 table). Median ratings per *product* is 2 (N2 table). Do not confuse the two.
-5. **Thousands separators:** N1 and `tbl-rater-overview` print "1174"; the other N2/N3 tables print "1,174".
-6. **Stale note in N0** (markdown cells `64b27fc9` and `73ef4dcd`): it refers to analysis notebooks "`02a`–`02d`, `03`, and `02_creativity_ratings_R.qmd`", which are not the current pipeline. The note has no numbers. No stale counts and no "four excluded raters" wording were found in N0–N3.
-7. **N3 `tbl-grm-q3-flagged`** lists the top 10 pairs. The stdout reports 36 flagged pairs over 256 computable pairs. The other 26 flagged pairs are not listed.
-8. **Bootstrap counts for the pairwise Cronbach's α:** `tbl-reliability-overview` says "513 of 1,000 replications computable" and `tbl-naive-indices` says "Failed replications 487". These are consistent.
-
----
-
-## Not found (expected by the brief or the old findings, but printed by no notebook)
-
-- IDs of the 3 raters in the fully crossed Cronbach block (brief: R07, R23, R24).
-- Data fingerprint (md5) of the analysed data.
-- M1 severity SEs for raters other than R19 (0.059) and R06 (0.058). The others appear only as error bars in `fig-m1-rater-severity`.
-- Median GRM discrimination (drawn as a dashed line in `fig-grm-rater-discrimination-ci` only), and a GRM max/min discrimination ratio.
-- The number of raters flagged by GRM infit/outfit (14 daggers can be counted, but no count is printed).
-- Direct pairwise BIC/AIC differences between non-best models (for example M2 − M3). Only Δ to the best model is printed.
+## Not found
+- The IDs of the 3 crossed-block raters.
+- Which pseudonym the merged account maps to (R22 is stated only in the brief).
+- M1 severity SEs other than those of R31 (0.067) and R06 (0.057).
+- The median GRM a, and a GRM max/min ratio.
+- The count of † raters (17 can be counted, but no count is printed).
+- Pairwise BIC/AIC differences between non-best models.
 - Simulated reliability for k > 10.
-- Krippendorff's α by number of ratings per product.
-- Per-rater non-recognition counts or rates. Only the total of 1432 is printed.
-- The data-collection period. Only five timestamps of 2026-10-23 appear in a `head()` preview.
-- Rater background, recruitment and allocation rule.
-- Any significance test of differences in reliability between models.
-
-## Not quotable (not sources per brief section B; values existing only there must not be used)
-
-- `notebooks/01_data_overview_new_ratings.ipynb`: not opened.
-- `notebooks/04_score_analysis.ipynb`: not opened (exploratory, unlabelled).
-- `notebooks/local_rater_lookup.ipynb`: private, not opened.
-- `results/krippendorff_by_n_ratings.csv` and `R/krippendorff_by_n_ratings.R`: standalone. **No Krippendorff-by-n value is quotable.**
-- `results/figures/rating_progress.png`, `reports/`, `kolloq-presentation/` and its `scripts/`, `AUDIT.md`, and any archived data.
-- The README "Data behind the committed results" freeze facts. They coincide with the notebook values listed above; quote the notebooks.
-- The crossed-block rater IDs (R07, R23, R24) exist only in the brief, not in notebooks 00–03.
-- Any value in the previous `manuscript/03_findings.md` (old freeze), including 9,046 / 3,669 / 24 raters / 4.161 and the other stale strings in brief section B.
+- Krippendorff's alpha by k.
+- Per-rater non-recognition counts.
+- The data-collection period.
+- Rater background, rater pools and the allocation rule. Pool membership of R22 and R31–R38 is not in any notebook.
+- Any significance test of reliability differences.
+- The actual share of imputed S-X² cells (only the hard-coded "About 90%").

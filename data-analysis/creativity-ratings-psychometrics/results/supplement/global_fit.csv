@@ -1,2 +1,2 @@
 statistic,computable,rater_pairs,rater_pairs_without_overlap,note
-C2,FALSE,300,23,"Not computable: 23 of 300 rater pairs share no products, so their bivariate moments and hence C2 are undefined."
+C2,FALSE,561,90,"Not computable: 90 of 561 rater pairs share no products, so their bivariate moments and hence C2 are undefined."

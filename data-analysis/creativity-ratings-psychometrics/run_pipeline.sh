@@ -13,6 +13,6 @@ for s in 01_grm 02_comparison 03_simulations; do
   Rscript "R/$s.R" >> "$LOG" 2>&1 || { echo "!! $s failed - see $LOG"; tail -30 "$LOG"; exit 1; }
 done
 echo ">> notebooks  ($(date +%H:%M:%S))" | tee -a "$LOG"
-../../.venv/bin/jupyter nbconvert --to notebook --execute --inplace \
+../../.venv/bin/python -m nbconvert --to notebook --execute --inplace \
   notebooks/02_jrt_results.ipynb notebooks/03_jrt_supplement.ipynb >> "$LOG" 2>&1
 echo ">> done  ($(date +%H:%M:%S))" | tee -a "$LOG"

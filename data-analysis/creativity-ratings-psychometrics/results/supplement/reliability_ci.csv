@@ -1,3 +1,3 @@
 quantity,estimate,ci_low,ci_high,n_draws,n_draws_rejected,seed,method
-empirical_marginal_reliability,0.6948957144128758,0.6727842569325163,0.7111072342301217,200,53,20260713,"percentile interval over parameter draws (asymptotic normal, Oakes covariance) with products resampled"
-model_based_marginal_reliability,0.9700992230270624,0.9663238122266405,0.973366769755045,200,53,20260713,"percentile interval over parameter draws (asymptotic normal, Oakes covariance); grid version of marginal_rxx"
+empirical_marginal_reliability,0.7055995172519702,0.6858139218036958,0.7189733301974109,200,170,20260713,"percentile interval over parameter draws (asymptotic normal, Oakes covariance) with products resampled"
+model_based_marginal_reliability,0.978214718889433,0.9752046920878981,0.9809799868555018,200,170,20260713,"percentile interval over parameter draws (asymptotic normal, Oakes covariance); grid version of marginal_rxx"

@@ -1,11 +1,11 @@
 index,refers_to,value,ci_or_note
-Krippendorff's alpha (ordinal),consensus of single ratings,0.4020241336306837,"95% bootstrap CI [0.375, 0.427], 1,000 replications"
-Cronbach's alpha (pairwise covariances),consistency of the unweighted rater mean,0.9594611791252234,"95% CI [0.931, 0.970] (bootstrap, 513 of 1,000 replications computable, approximate); 18 raters; removed: R26;R12;R19;R14;R02;R27;R17"
+Krippendorff's alpha (ordinal),consensus of single ratings,0.3856167113527583,"95% bootstrap CI [0.361, 0.407], 1,000 replications"
+Cronbach's alpha (pairwise covariances),consistency of the unweighted rater mean,0.9626093931476883,"95% CI [0.937, 0.972] (bootstrap, 508 of 1,000 replications computable, approximate); 19 raters; removed: R37;R38;R26;R35;R36;R33;R34;R31;R22;R12;R19;R14;R02;R27;R17"
 Cronbach's alpha (fully crossed block),consistency of the unweighted rater mean (crossed subset),0.7851541142700931,"95% CI [0.736, 0.823] (bootstrap, 1,000 replications); 3 raters, 270 products"
-GRM: empirical marginal reliability,actual theta_hat (primary),0.6948957144128758,"95% CI [0.673, 0.711] (200 parameter draws); Var(theta)/(Var(theta)+mean(PSD^2))"
-GRM: model-based marginal reliability,hypothetical full panel,0.9700816059308732,"95% CI [0.966, 0.973] (200 parameter draws); mirt::marginal_rxx, all raters"
-GRM: median rel_post,precision per product,0.705792013084826,"first quartile 0.601, third quartile 0.796"
-GRM: IQR rel_post,precision per product,0.19541219523999065,
-M1 (rating-scale MFRM): marginal reliability,comparison,0.9597474600537952,
-M2 (partial-credit MFRM): marginal reliability,comparison,0.9593282695182624,
-M3 (GPCM): marginal reliability,comparison,0.9659941763906111,
+GRM: empirical marginal reliability,actual theta_hat (primary),0.7055995172519702,"95% CI [0.686, 0.719] (200 parameter draws); Var(theta)/(Var(theta)+mean(PSD^2))"
+GRM: model-based marginal reliability,hypothetical full panel,0.9782007177589926,"95% CI [0.975, 0.981] (200 parameter draws); mirt::marginal_rxx, all raters"
+GRM: median rel_post,precision per product,0.7242115561174916,"first quartile 0.613, third quartile 0.814"
+GRM: IQR rel_post,precision per product,0.20104971875384017,
+M1 (rating-scale MFRM): marginal reliability,comparison,0.9686432861607183,
+M2 (partial-credit MFRM): marginal reliability,comparison,0.9679493697503282,
+M3 (GPCM): marginal reliability,comparison,0.9741718404315661,
