@@ -33,3 +33,17 @@ z-add-offline-ratings-DONE/
 
 # Quarto render cache
 **/.quarto/
+
+# LaTeX/Quarto render intermediates (manuscript). The .tex and the *_files/
+# figure folders are NOT ignored here: keep-tex leaves them as the editable
+# submission source.
+manuscript/*.aux
+manuscript/*.log
+manuscript/*.out
+manuscript/*.toc
+manuscript/*.fls
+manuscript/*.fdb_latexmk
+manuscript/*.synctex.gz
+manuscript/*.upa
+manuscript/*.upb
+manuscript/_wc_tmp*

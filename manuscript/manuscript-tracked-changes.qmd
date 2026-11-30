@@ -28,6 +28,7 @@ format:
   #docx:
   #  number-sections: false
   pdf:
+    keep-tex: true  # .tex (+ _files/ figures) kept for submission as an editable file
     documentclass: article
     number-sections: false
     mainfont: "Linux Libertine O"  # has Greek glyphs (tau, theta, chi in table headers)
