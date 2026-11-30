@@ -5,7 +5,7 @@ it; a change in unmarked text stays unmarked; {--deletions--} and the citations
 or formulas that belong to deleted text ("ghosts", kept visible outside marks)
 are left exactly as they are.
 
-Ghosts are marked internally with \x01...\x02 (see tag_ghosts in run_round.py);
+Ghosts are marked internally with \x01...\x02 (see tag_ghosts.py);
 they are not part of the accepted text.
 """
 import difflib
