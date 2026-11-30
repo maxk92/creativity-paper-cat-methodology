@@ -1,177 +1,352 @@
-# Review of the revised manuscript (2026-11-23, JCB Route-B writing pass)
+# Review for The Journal of Creative Behavior (round of 2026-11-30)
 
-Reviewed as a skeptical referee for *The Journal of Creative Behavior*. Basis: `manuscript.qmd` as revised (line numbers refer to this file), the editorial brief `01_manuscript_revision_instructions_JCB.md` (§6 is the acceptance test), `revision_brief_2026-11-23.md`, `change_log_2026-11-23.md`, and the baseline `b1ace6c`. Render facts were taken from the coordinator and not re-checked: PDF builds without citeproc or cross-reference warnings; Method, Results and Supplement are byte-identical to the baseline.
+Basis: `manuscript/_review_work/final_state.qmd` (tracked changes accepted; line numbers "L<n>" refer to that file). Numbers were checked against `03_findings.md` only for internal consistency between passages; they were not re-derived. Literature checked against local PDFs this round: long2022 (p. 1414, Table 3), kaufman2008a (p. 174), long2015 (Table 3, p. 18), zahno2023 (p. 211), zahno2024 (pp. 1–2). Visible markers are treated as intentional, not as defects. The CONFIRM markers are judged on their wording (verdicts in Major 7).
 
-What I checked myself: every number in the abstract, Introduction, Discussion and Conclusion against the manuscript's own Method and Results text; Forthmann et al. (2025) against `pdfs_to_import/forthmann2025.pdf` (pp. 1–12). What I did not check: `03_findings.md` and `02_artifacts.md` (Results are unchanged from a baseline that was reviewed before), the other local PDFs, the supplement, and JCB's current author guidelines (word and abstract limits are stated below as things to confirm, not as known limits).
+## 1. Summary assessment
 
-The ANALYSIS PENDING markers and the open FILL IN markers are treated as intentional and are not counted as defects of this pass.
+**Major revision. Not yet submittable.** Two things block submission. First, the author facts in the Method are missing, and the open-science deposit and required statements do not exist yet. Second, the paper is too long: about 12,200 words of main text plus about 105 references (roughly 3,500 words) comes to some 15,500 words against JCB's hard limit of 12,000 including references.
 
-## Summary assessment
+On substance, the estimand argument holds, and the November review's structural points have mostly been dealt with. The data update has weakened three supports of the argument, though, and the text has not yet absorbed this:
 
-**As a writing pass: passes the §6 checklist on 9 of 11 items, with two partial passes (items 3 and 7). As a submission: major revision.**
+1. BIC now clearly favours the rating-scale model (M1) over the scoring model (GRM), by 149.4.
+2. The two raters just above the 15-ratings cut-off (R37 with 21 ratings, R38 with 17) are among the least precisely estimated. R37 also contributes the largest share of panel information. That share feeds the full-panel reliability and the projection that gives "four".
+3. Agreement between the raw mean and the GRM score no longer changes in a consistent direction with the number of ratings. The CONFIRM passages that try to rescue an interpretation of this overreach.
 
-The Route-B reframing works. The Introduction now leads with consensus versus precision, acknowledges the nonverbal and football precedents before stating the gap, and carries no priority claims. The numbers in the rewritten sections match the Results everywhere I checked (see Consistency check). The qualifications on "four" are consistent.
+The abstract also states a conditionality on the model that the paper explicitly says it has not examined.
 
-Three things would draw a referee's fire:
+## 2. Status of the 23 Nov review
 
-1. The paper's organising claim, that dynamic action products need their own calibration, is motivated but never tested, and the abstract's last sentence says the findings "suggest" it. The body is honest about this; the abstract is not.
-2. The Forthmann comparison stops one step short. The manuscript says the criteria differ and that "four" is not a replication, but does not say what the present data give under Forthmann's criterion. Any referee can read that off the manuscript's own projection, and the answer changes the story (Major 2).
-3. Length. The Discussion and Conclusion are about 5,100 words, nearly twice the Introduction and well above the Results they discuss. About 1,200 words can go without losing a claim (Major 4).
-
-Beyond this pass, the open Method markers (rater backgrounds, action selection, ethics, allocation) remain submission blockers, and two of them bear directly on the Route-B argument (Major 5).
-
-## §6 checklist
-
-| # | Item | Verdict | Evidence and remaining gap |
+| Item | Status | Where now | What remains |
 |---|---|---|---|
-| 1 | Intro leads with situated action products and consensus versus precision | Pass | l. 49–51 open on evaluation of outcomes; l. 51 ends on consensus versus single-product precision. JRT first appears at l. 55 as one of four quantities. |
-| 2 | Visual, music, dance, football precedents acknowledged; rating-design gap survives | Pass | l. 67 (precedents, ends "thus not new, in sport or elsewhere"); l. 69 and l. 71 (gap). One slip: l. 71 "The football studies named above already rate actions" cites `roca2018`, which l. 67 describes as verbal responses to video scenes (Minor 3). |
-| 3 | Forthmann and Pellegrino treated accurately | Partial | Forthmann (l. 61, l. 253): accurate against the PDF, see Major 2 and Decision 1. Pellegrino (l. 79, l. 277): qualitative only, two VERIFY flags open; cannot pass until the full text is checked. |
-| 4 | No transfer of verbal ratings-per-response to action scores | Pass | l. 71 last sentence, l. 253 "not a threshold that the two studies jointly establish", l. 297 point 6, l. 326. |
-| 5 | "Four" always tied to model, simulation, sample, criterion, scale, pool | Pass | l. 245, 255, 285, 293, 326 are fully qualified. Weakest instances: abstract l. 22 ("In model-based simulations", no rater pool) and l. 249 first sentence ("in the simulations four ratings per action were needed"). Both acceptable in context. |
-| 6 | Time pressure describes action production only; no causal claim | Pass | l. 69 ("The time constraint belongs to the production of the action, not to its rating"; "not established causes"), l. 304. |
-| 7 | Numbers and uncertainty statements match, including the 18-rater alpha caveat | Partial | All study numbers match (Consistency check). Caveat present at l. 22, 249, 292, 316, 326. Fails on one literature statement that is internally contradictory (l. 59, `long2022`; Major 3) and on one new overstatement (l. 287; Major 6). |
-| 8 | Why model complexity may or may not matter, with LR/AIC versus BIC and score stability | Pass | l. 269–277. Clear four-way distinction. Too long (Major 4). |
-| 9 | Placeholders remain placeholders; no G-study | Pass | Five markers at l. 255, 277, 287, 300, 314. No values invented. |
-| 10 | References and cross-references compile | Pass | Per coordinator render. Two citation-form defects that render without warning (Minor 1). |
-| 11 | Discussion and Conclusion address a creativity-measurement audience | Pass, with reservation | The opening (l. 245) and Implications (l. 279–289) do. The Conclusion (l. 326) is a numeric recap, not a statement for that audience (Major 4, cut 9). |
+| Major 1: abstract vs Discussion | Partly | L22 | Opening is still a question. The new last sentence ("therefore conditional on the rater pool, scale, model …") claims a model dependence that L307 says was not examined. See §4. |
+| Major 2: Forthmann like-for-like | Resolved for this round | L277 (sentence plus ANALYSIS PENDING) | The analysis itself (pending #1). |
+| Major 3: long2022 contradiction | Resolved | L67 | "Median 11, mean 47" matches Long & Wang (2022, p. 1414). New mismatch in the same paragraph: see Major 5. |
+| Major 4: length | Open, now critical | whole text | Most of the proposed Discussion cuts were made, but the total grew. See §5. |
+| Major 5: validity scope, Method markers | Partly | L113, L342 done | FI-2, FI-21 and FI-31 are still open (author). Technical/aesthetic overlap is Decision 5. |
+| Major 6: football panels overreach | Resolved | L307 | — |
+| Major 7: "gap belongs to the design" | Partly | L273, L358 | The Conclusion is now hedged ("Under the fitted model"). L273's "not of the raters" needs the R37 qualification (Major 2). |
+| Major 8: two taxonomies | Resolved | L63 | — |
+| Minor 1: narrative citations | Resolved | L99, L303 | — |
+| Minor 2: Zahno ICC | Obsolete | L81 | Figure removed. "Five experts each rated every action" is confirmed (zahno2023, p. 211). |
+| Minor 3: "already rate actions" | Resolved | L81 | — |
+| Minor 4: zahno2024 clause | Partly | L77 | Integrated into the list, but mis-described (Major 5). |
+| Minor 5: forward reference to the criterion | Resolved | L69 | — |
+| Minor 6: Primi ranges | Resolved | L285 | Numbers removed and caveat kept. |
+| Minor 7: citation stacks | Resolved | L79, L81 | — |
+| Minor 8: JRT paragraph | Resolved | L93–99 | PISA and shin2025 are gone. |
+| Minor 9: callout | Open | L309–316 | Convert (minor 6). |
+| Minor 10: numerals | Resolved | — | APA-consistent. |
+| Minor 11: "large panel" | Resolved | L269 | — |
+| Minor 12: change-log counts | Obsolete | — | Process record, not manuscript. |
+| Decision 1: ".64" clause | Resolved | L69 | Derivation and page given. |
+| Decision 2: Discussion opening length | Resolved | L269 (~156 words) | First and last sentences: minor 8 and Major 4. |
+| Decision 3: abstract amended | Partly | L22 | "CAT-style" added. New specification in §4. |
+| Decision 4: spelling | Decided (British) | — | Residual items in §6. |
+| Decision 5: PISA | Resolved | L57 only, spelled out | — |
+| Decision 6: sixth pending marker | Resolved | L277 | — |
+| Decision 7: ladder or callout | Resolved | L309 | Callout kept. |
+| Decision 8: literature table | Open | L67 | Now Decision 3 below. |
+| Decision 9: validity sentence; technical/aesthetic overlap | Partly | L113, L342 | Overlap question is Decision 5 below. |
 
-## Major issues
+§6 checklist of the brief: items 3 (Pellegrino, two VERIFY flags) and 7 (literature statements, Major 5) are still partial. All other items pass.
 
-### 1. The abstract claims what the Discussion disclaims
+## 3. Issues to fix in this round
 
-**Problem.** Abstract, last sentence (l. 22): the findings "suggest that creativity ratings of dynamic, embodied actions require design-specific calibration rather than uncritical transfer of benchmarks from other product domains." The Discussion says the opposite about what the data can show: l. 245 "they do not show that the dynamic nature of the actions produced these figures", l. 285 the figure "cannot be attributed to any one of domain, rater pool, scale, target or object", l. 304 first limitation. There is no comparative arm, and the one external number available (Forthmann's four) happens to coincide.
+### Major
 
-**Why it matters.** The abstract is what a JCB editor reads. A referee will set this sentence against Limitation 1 and call it overinterpretation. The first abstract sentence ("How reliably can creativity be judged when the product is a dynamic action rather than a verbal idea or static artifact?") sets up a contrast the study cannot answer either.
+**1. The scoring model is now chosen against a clear BIC preference, and the text still argues from fit.**
+- **Where:** L165, L251, L297, L346, L358; abstract.
+- **Problem:** L165 justifies the GRM partly by its lowest AIC and SABIC ("It also had …"). On BIC the GRM is 149.4 behind M1, which by any convention is decisive. L297 then says BIC "did not" reject the constraints. In fact BIC *preferred* the constrained model at each step for which a difference is printed: M1 over M2 by 161.3, and M1 over the GRM by 149.4. A referee will ask why every headline number (.706, .978, "four") comes from a model the more conservative criterion rejects.
+- **Fix:**
+  - (a) L165: present the GRM as an a priori choice. Give the reasons: the JRT standard for creativity ratings; ordered thresholds by construction; a cumulative link for a unipolar scale; rater-specific discrimination is what RQ2 is about. Move the information criteria into a separate sentence that states the disagreement neutrally: lowest AIC and SABIC, but 149.4 above M1 on BIC.
+  - (b) L297: replace "whereas BIC did not" with "whereas BIC preferred the constrained models". Keep the ordering sentence.
+  - (c) RQ1 Discussion (L279, design paragraph): add one clause that "four" is specific to the GRM. The empirical reliability of the obtained scores was lower under M1 (.672; L263), and k under the constrained models has not been simulated (pending #4). This also justifies the existing marker at L307.
+  - (d) FI-36: the printed log-likelihoods, parameter counts and BIC values of M1 (sirt) and the GRM (mirt) look consistent with the same penalty n, the number of products. Confirm this in the notebook. If the two packages used different n, the cross-package ΔBIC is not interpretable and L251/L297 must say so.
 
-**Fix.** Replace the last sentence with a claim the data carry, for example: "The required number of ratings is therefore conditional on the rater pool, scale, model and reliability criterion, and benchmarks from other product domains cannot be assumed to transfer." Recast the first sentence as a question about this product class only, for example "How reliably can the creativity of individual football actions be judged, and how many ratings does each action need?" This departs from the 03 abstract, so it is the author's call (Decision 3).
+**2. The raters just above the cut-off drive the panel-level figures, and the text does not say so.**
+- **Where:** L151, L177, L185, L241, L245, L273, L285, L287, L313, L348.
+- **Problem:**
+  - R37 has 21 ratings, the highest discrimination (7.63, SE 5.69) and the largest information share (.143 [.020, .306]). R38 (17 ratings) has thresholds with SEs up to 1.63.
+  - The full-panel reliability (.978) aggregates R37's information.
+  - The projection draws raters with equal probability and treats their point estimates as known (L185). So R37 enters one in 34 draws with a = 7.63, and R26, the second least precise, enters as often.
+  - L177 reports 170 rejected parameter draws (53 before the update). That signals a poor normal approximation for some rater parameters, very plausibly these raters. The author must check which raters caused the rejections before saying so.
+  - Meanwhile L151 justifies the cut-off by saying fewer than 15 ratings "cannot be estimated reliably". L287 cites Reise and Yu (1990) for "several hundred responses per item", and by that standard most raters are underpowered.
+  - The refit with the excluded raters (L207, L348) tests adding raters below the cut-off. It says nothing about the influence of the raters just above it.
+- **Fix:**
+  - (a) L151: rephrase the cut-off as a minimum for estimability, not for precision ("were not estimated, because …"). Add "parameters of retained raters near the cut-off are imprecise (see Limitations)".
+  - (b) Limitation 5 (L348): add two or three sentences. Name R38 and R37 with their rating counts. Say that R37 has the largest discrimination and information share, each with very wide uncertainty. Say that the full-panel reliability and the projection use these point estimates as known, so that if R37's discrimination is overestimated, as its interval allows, both figures are overstated. Say that their influence was not examined (no refit or projection without them). Add R38 to the list of imprecise raters.
+  - (c) L177: after "170 draws were rejected", add that the number of rejections indicates that the normal approximation is poor for some rater parameters, so the intervals are truncated as well as approximate. If the notebook shows which raters caused the rejections, name them.
+  - (d) L273: qualify "not of the raters". The full-panel figure also depends on the estimated parameters of a few imprecisely estimated raters.
+  - (e) L285: replace "Read literally, one rating by the most informative rater …" with a sentence that names R37 and its 21 ratings. The point is that the most informative rater on paper is the one with the fewest ratings but one, which is exactly why the shares are not a quality ranking.
 
-### 2. The Forthmann comparison is accurate but incomplete, and the missing step is the interesting one
+**3. The raw-mean versus model comparisons are over-read.**
+- **Where:** L257 (last sentence), L301, L303, L314.
+- **Problem:**
+  - (i) The CONFIRM sentences now make claims about how agreement varies with the number of ratings: "lowest with one rating by τ_b only", and "not only where actions had few ratings: … .802 against .813". The three groups differ in tie structure (seven possible raw means with one rating, many more with three or more) and in composition (3+ pools products with 3 to 14 ratings). A τ_b difference of .011, or a reversed-pair share of .092 against .068, cannot be read as a departure that grows or shrinks with the number of ratings. Neither trend is monotone anyway.
+  - (ii) "The choice among the four models mattered little and … less than the choice between the GRM and the raw mean" (L301; callout point 5) compares Spearman's ρ over all products with τ_b within groups. τ_b is systematically lower than ρ on the same data. The text acknowledges this ("indicative"), but the contrast may be largely an artefact of the statistic, and it is repeated three times as a finding.
+- **Fix:**
+  - L257: delete the last two sentences ("Kendall's τ_b thus rose …" plus its CONFIRM). The table carries the values.
+  - L301: delete the sentence starting "by τ_b, agreement with the raw mean was lowest with one rating" and its CONFIRM. Recast the paragraph's first sentence: the four models agreed closely (ρ .978–.996); raw means and GRM scores agreed at τ_b .772–.813 within groups; the two statistics are not comparable, so the size of the model-choice effect cannot be set against the raw-mean effect from these data.
+  - L303: delete "and not only where actions had few ratings: …" and its CONFIRM. Keep "the constrained and flexible rater models ordered the actions very similarly".
+  - Callout point 5: drop the comparative sentence. Keep "report how far its ordering departs from the raw mean" and "does not show that model-based scores are more accurate".
+  - Whether to compute a like-for-like statistic is Decision 4.
 
-**Problem.** I checked the PDF (p. 7): "reliability refers to the estimated squared correlation between the estimated latent creative quality ... and true latent creative quality. The square-root of this estimate is also known as factor determinacy index (FDI)"; target "FDI of .80". So l. 61 is right: their target corresponds to a reliability of .64, and the manuscript's criterion is the stricter one. But the manuscript then stops at "not a replication under the same estimand" (l. 61, l. 253). It never says how the present data fare under Forthmann's criterion.
+**4. Conditionality the study did not test is stated as a result.**
+- **Where:** L22 (last sentence), L99, L269, L358.
+- **Problem:**
+  - Abstract: "The required number of ratings is *therefore* conditional on the rater pool, scale, model and reliability criterion." The study used one pool and one scale, and model dependence of k is pending (L307 says so). Only the dependence on the criterion is shown.
+  - L99 asks how much model assumptions change "the number of ratings recommended". The paper does not answer this.
+  - L269 ends "the findings show why the design … should be calibrated".
+  - L358 says requirements "had not been worked out", which is a stronger priority claim than L307's "We are not aware".
+- **Fix:**
+  - Abstract: see §4.
+  - L99: delete "and the number of ratings recommended".
+  - L269: delete the last sentence, or change "show why" to "illustrate why".
+  - L358: change "had not been worked out" to "had not, to our knowledge, been calibrated".
 
-The manuscript's own projection (l. 195) gives simulated reliability .526 at one rating and .702 at two. If simulated reliability is read as a squared true-estimated correlation, a reliability of .64 is passed at two ratings here, against four in Forthmann's data. That is my reading of the manuscript's figures, not a computed result: the simulated reliability is an empirical-reliability estimate, and its equality with the squared correlation of true and estimated scores should be confirmed in the simulation, where the true values are known.
+**5. Literature statements that do not match their sources, plus the stale rater count.**
+- **Where:** L67, L77, L105.
+- **Problems and fixes:**
+  - **L67, long2015.** "On two science tasks dependability was acceptable only with about 10 raters." Long & Pang (2015, Table 3) report that coefficients reached about .70 with 5 raters on the earth task and only with about 10 on the water task. Restate the sentence with the two tasks distinguished.
+  - **L67, first REVIEW marker (poems).** Kaufman et al. (2008, p. 174) give alpha = .832 for the 10 expert poets. Add "against .83 for 10 expert poets" after ".58". Note that their own Spearman–Brown value for experts is .804; use the raw .83 for 10 experts. Then remove the marker.
+  - **L67, second REVIEW marker (.56).** Take the correlation out of the alpha series: "…against .93 for 10 expert writers and .86 for 15 professional engineers; 10-novice panels also correlated only .56 with the experts on stories [@kaufman2013]". Then remove the marker.
+  - **L67, last sentence.** "Reported panels run from two to 134 [@cseh2019]" sits next to Long & Wang, whose range is 2 to 850 (p. 1414). Either cite Long & Wang's range or delete the clause.
+  - **L77, zahno2024.** Zahno (2024) rated on-field actions in representative game situations within club training (CAT), not "competition footage and match play". Move `@zahno2024` to the "on-field game situation" clause with zahno2023, and pluralise. Optionally add it to the L81 list of panel studies: its finding of no correlation between divergent thinking and on-field creativity supports L81's argument.
+  - **L105.** Change "25 raters" to "34 raters" and remove the UPDATE marker.
 
-**Why it matters.** As written, the reader is told twice that "four equals four" is a coincidence and is left to wonder what the like-for-like comparison is. A referee who knows Forthmann's paper will do the arithmetic. The result is also the closest thing the paper has to cross-domain evidence, so it serves Route B, provided it is hedged (different raters, scale, model, product).
+**6. Length.** See §5. Without the cuts, the manuscript is returned at screening.
 
-**Fix.** Two steps. (a) In this pass: add one sentence at l. 253 stating that the like-for-like comparison has not been made, so the reader sees the gap is known. (b) In the analysis pass: add to `02_additional_analyses_plan.md` a one-line computation, the correlation of true and estimated scores per k in the existing projection, and report the smallest k at which it exceeds .80. Add a sixth marker, for example `**[ANALYSIS PENDING: projection under Forthmann's FDI criterion]**`. Do not insert the two-ratings figure by hand.
+**7. Verdicts on the CONFIRM markers** (the author still has to confirm each one; these are the reviewer's recommendations).
 
-### 3. One literature sentence contradicts itself (l. 59, `long2022`)
+| Line | Verdict |
+|---|---|
+| L165 | Keep the numbers; restructure the justification per Major 1. |
+| L207 | Accept. |
+| L219 | Accept. |
+| L251 | Accept. |
+| L257 | Cut the summary sentence (Major 3). |
+| L275 | Accept, but shorten to "from three ratings on, the observed means lay mostly at or below the simulated range (see Results)". The exception list belongs in the Results. |
+| L285 and L313 | Reword. The ordering skips R35 (91 ratings, SE 0.77), which lies between R27 (0.81) and R30 (0.67), so "ahead of raters with 47 ratings (R27, 0.81; R30, 0.67)" misrepresents the order. Drop R30. The SE of a also grows with a itself: R26's large SE goes with the second-highest a (4.74), so it is not only a matter of rating count. Say "precision depended on the size of the discrimination and on the rater's links, not only on the number of ratings". In the callout, keep only the instruction and "these data give no minimum number of ratings per rater". |
+| L297 | Reword (Major 1b). |
+| L299 | Cut the rater-by-rater pairing. "Two of three" and "one of two" from cherry-picked cut points is anecdote. Keep two sentences: the flexible models parameterise differences that Rasch-family models register only as misfit (M3 a spanned 0.302 to 6.343); the M1 fit values give only partial support (tables). |
+| L301, L303 | Cut (Major 3). |
+| L348 | Accept, and add R38 and the Major 2 sentences. |
 
-**Problem.** "half of the studies used fewer than 10 raters, although the median across all studies was 11". If half used fewer than 10, the median cannot be 11. The project's own evidence file (`07_rater_number_evidence.md`, row `long2022`) says "Most reviewed studies had fewer than 10 raters; mean and median about 5", which disagrees with both halves. The "fewer than 10" wording was already in the baseline; the change log says "about five on average" was dropped in this pass and that `long2022` was not checked against the local PDF.
+### Minor
 
-**Why it matters.** It is the umbrella review that the estimand argument leans on, and the error is visible without consulting the source.
+1. **Spacing.** L59: space before the full stop after the citation. L67: " [@vanhooijdonk2022] ," has a stray space. L73 starts with a space.
+2. **L173, "about 90%" (AUTHOR marker).** Replace with "most cells (the matrix fill was .083; see Data preparation and final data)". This avoids a hard-coded figure; then remove the marker.
+3. **FI-4 appears five times** (L145, L215, L275, L312, L344). Keep it in the Method (L145) and delete the duplicates in L275 and L344. L215 and L312 can point back to the Method.
+4. **L346.** Delete "with R02 in three of the 10 pairs listed" and the sentence restating the model comparison ("The model comparison is not clear-cut either …"), which duplicates L297. Keep the reference to the approximate M1–M2 test.
+5. **L255: unordered steps.** Thirteen (M2) and 14 (M3) raters had unordered steps, and this is not discussed anywhere. Add one clause to Limitation 4: unordered steps in adjacent-category models are frequent when upper categories are rarely used (category 7 received 181 ratings), and they bear on the scale, which is not analysed. Mark it for author confirmation.
+6. **Callout (L309–316).** Convert to a numbered list under a run-in heading, for docx submission. Strip the numbers from points 1, 2 and 4 (each is stated two or three times elsewhere) and point to the tables. Delete point 6, which repeats L307 and Limitation 1.
+7. **L352.** The list of planned analyses omits the Forthmann-criterion analysis (pending #1). Either list all five briefly or write "among the planned analyses are …".
+8. **L269, first sentence.** It still sets up a contrast with "a verbal idea or a static artefact" that the study cannot answer (Limitation 1). Reword to what the study examined: the reliability of creativity ratings of football actions in a sparse design.
+9. **L289 (Hickey/Clements).** The paragraph rests on two unverified sources and gives no values. Reduce it to one sentence appended to L287, keeping the VERIFY marker. The final clause, "they do not show that football experts would rate more reliably", can go: Limitation 2 covers it.
+10. **L291.** "Rater expertise was not analysed" is the third occurrence (also L113 and L342). Delete it here.
+11. **L285.** The comparison with Primi et al. compares logit spans across models with different latent variances (M1's was estimated at 1.025). Keep the existing caveat; do not add numbers.
+12. **R26.** Optional, for the author: R26 combines the second-highest discrimination, the lowest GRM infit (0.278) and membership of two of the three most extreme flagged Q3 pairs (with R02 and R04). One clause in Limitation 4 could note that its high discrimination may partly reflect local dependence. This is interpretive and must be marked for confirmation.
 
-**Fix.** Check `found_pdfs/long2022` and restate. Until then, cut to the qualitative half ("domains, raters and reliability conventions varied widely") and add a VERIFY flag.
+## 4. Abstract
 
-### 4. Length: about 1,200 words of the Discussion duplicate the Results or each other
+**Verdict on L22.** Not acceptable as it stands:
+- It opens with a question.
+- Its last sentence claims a dependence on model, pool and scale that was not tested (Major 4).
+- "These findings distinguish agreement, aggregate consistency, and the precision …" is a meta-sentence.
+- The numbers match the Results.
+- Spelling is already British except "judgments" (see §6).
+- At 229 words it is long. JCB uses unstructured abstracts. Confirm the limit in the author guidelines; aim for 200–220 words.
 
-**Problem.** Discussion plus Conclusion is 5,141 words against an Introduction of 2,766 and a Results section that is shorter than its own discussion. Much of the growth is restatement. Confirm JCB's word limit before deciding how far to cut; the cuts below are worth making regardless.
+**Specification for the new abstract.** One paragraph, British spelling, no question, no citations. Make these claims in this order:
 
-**Fix.** Concrete cuts, with rough savings:
+1. **Problem (one sentence, declarative).** The creativity of football actions is routinely judged by expert panels, but how many ratings each action needs, and what rater differences do to scores when different raters rate different actions, has not been calibrated.
+2. **Data (one sentence).** 10,856 CAT-style creativity ratings of 3,843 actions by 34 raters on a 7-point scale, in a sparse but connected design (median of two ratings per action).
+3. **Approach (one sentence).** Single-rating agreement and aggregate consistency compared with the reliability of judge response theory (JRT) scores from a graded response model; rater parameters estimated; constrained (Rasch-family) rater models compared.
+4. **Indices (two sentences).** Krippendorff's ordinal α = .386. Pairwise Cronbach's α = .963 (19 raters; approximate). Empirical reliability of the scores actually obtained = .706, against .978 for a hypothetical full panel.
+5. **Number of ratings (one sentence).** In simulations from the fitted model, with parameters treated as known, reliability rose from .516 with one rating to .829 with four, the smallest number reaching .80.
+6. **Raters (one sentence).** Raters differed in severity, category use and discrimination, and several rater parameters were imprecise, especially for raters with few ratings.
+7. **Models (one sentence).** Likelihood-ratio tests and AIC favoured the more flexible models, BIC the rating-scale model, and all rater models ordered the actions very similarly.
+8. **Implication (one or two sentences).** Studies should report the reliability of the scores actually used alongside agreement and consistency. In sparse designs, the planning decision is the number of ratings per action and the linking of raters, not panel size. The figure of four holds for this rater pool, scale, model and criterion, and whether it transfers to other action products or rater pools is untested.
 
-| # | Where | Cut | Words |
+**Drop:**
+- the opening question;
+- "remain insufficiently calibrated" (replaced by claim 1);
+- "These findings distinguish …";
+- "is therefore conditional on … model";
+- "benchmarks from other product domains cannot be assumed to transfer". Claim 8's last clause replaces it without implying a tested cross-domain difference.
+
+## 5. Cut list
+
+**Target.** About 12,200 words of main text plus about 3,500 of references is roughly 15,700. To land at or below 12,000 including references, cut about 3,300 words from the main text (to about 8,900) and prune the reference list to about 90 entries (about 600 words). Getting below 10,000 would additionally require moving most of the Method's technical detail to the Supporting Information (Decision 2). "Safe" means a duplicate whose content survives elsewhere. "Loses" means the content is removed or moved to the supplement.
+
+| # | Lines | Cut | ~Words | Type |
+|---|---|---|---|---|
+| **Discussion** (target about −1,300 net) | | | | |
+| D1 | L269 | Shorter first sentence (minor 8); delete last sentence | 30 | Safe |
+| D2 | L273 | Delete from "Single ratings agreed at …" to "[@cseh2019]"; keep the final clause on which figure matters | 60 | Safe (L211, callout) |
+| D3 | L275 | Reduce "Several readings …" to one sentence; delete FI-4; delete the last sentence (prior and precision differences, duplicated at L179 and L215) | 110 | Safe |
+| D4 | L277 | Replace the material/scale/raters/model sentence with one clause; delete the football-panels sentence (duplicated at L81) | 90 | Safe |
+| D5 | L279 | Replace the list of simulation assumptions with "under the simulation assumptions (see Method)" and re-point L344's back-reference; shorten the ".80 is pragmatic" passage to one clause | 90 | Safe |
+| D6 | L287 | Delete "@primi2019 left such … research"; trim the Engelhard/Myford sentence | 50 | Loses little |
+| D7 | L289 | Reduce to one sentence (minor 9) | 100 | Loses precedent detail |
+| D8 | L291 | Reduce to two sentences: raters not interchangeable; no selection rule follows | 80 | Safe |
+| D9 | L295–297 | Merge; delete the "Four things …" scaffolding | 40 | Safe |
+| D10 | L299 | Reduce to two sentences (Major 7) | 100 | Loses weak detail |
+| D11 | L301 | Major 3 deletions; delete the duplicated caveat on link function and τ_b | 150 | Safe/loses overclaim |
+| D12 | L303 | Delete the CONFIRM clause; shorten the Pellegrino sentence | 70 | Safe |
+| D13 | L307 | Delete the Cseh "open questions" clause (duplicated at L73) | 20 | Safe |
+| D14 | Callout | Minor 6 | 140 | Safe |
+| D15 | L326 | Trim to the calibration-set point and the marker | 40 | Loses little |
+| D16 | L342 | Delete "Together with the definition … CAT-style throughout" (duplicated at L105 and L125) | 50 | Safe |
+| D17 | L344 | Delete the random-allocation sentence (duplicated at L145) and FI-4 | 50 | Safe |
+| D18 | L346 | Minor 4 | 60 | Safe |
+| — | L273, L279, L348 | Additions for Majors 1 and 2 | −130 | — |
+| **Method** (about −900; moved to the supplement where marked) | | | | |
+| Me1 | L153 | Replace the category-by-rater enumeration with "Thirteen raters left at least one category unused (tbl-category-usage); R27 has an internal gap; thresholds are estimated only between used categories" | 110 | Safe (table) |
+| Me2 | L159 | IRT background down to one sentence | 80 | Loses textbook content |
+| Me3 | L163 | Trim software attributions (they stay at L199) | 40 | Safe |
+| Me4 | L169 | df explanation to the note of tbl-lr-tests | 70 | Moved |
+| Me5 | L173 | Keep the infit/outfit rule and one sentence each on S-X² and Q3; move the rest to the supplement | 130 | Moved |
+| Me6 | L185–187 | Simulations: cut repetition between projection and top-up (seed, replications, "treated as known" twice; validation logic once) | 130 | Safe |
+| Me7 | L141, L149, L177–181, L191, L195 | Trim justifications and repeated cross-references | 250 | Mostly safe |
+| **Results** (about −420) | | | | |
+| R1 | L207 | Drop the Q3 pair names (in the table) | 50 | Safe |
+| R2 | L229 | Keep the ranges; drop the second-place raters and the category counts | 70 | Safe |
+| R3 | L233 | Shorten the R14 example to one clause | 50 | Safe |
+| R4 | L237, L241 | Drop the spacing examples and the second-tier discriminations | 70 | Safe (table) |
+| R5 | L245 | Drop the θ-region detail beyond R06 | 60 | Safe (table) |
+| R6 | L255 | Replace the M1 fit enumeration with the count and the extremes | 70 | Safe (table) |
+| R7 | L257 | Major 3 deletion | 50 | Safe |
+| **Introduction** (about −670) | | | | |
+| I1 | L57, L59 | Trim WEF/OECD/sport triad and the Rhodes/Batey/Paca taxonomy to one sentence each | 90 | Loses framing |
+| I2 | L67 | Compress to about 200 words (Decision 3) | 220 | Moved or lost |
+| I3 | L79, L81 | Cut the second statement of the time-constraint point; compress the process-measures sentence | 130 | Safe |
+| I4 | L93–99 | Cut the resampling/G-theory recap (already in L67) and one of the two JRT definitions | 140 | Safe |
+| I5 | L107, L113 | Merge the gap sentence and the contributions sentence | 90 | Safe |
+
+**References.** Pruning follows from the cuts. Likely candidates: wef2025, oecd2024, santos2016, batey2012, paca2019, acar2023/2024, lord1980, embretson2013, ayala2022, rasch1960, bond2020, preston2000, lozano2008, engelhard1994, myford2003, leckie2011, myford2009, patz2002, uto2020, storme2014 and saidmetwaly2017b. Check each against the cuts actually made.
+
+## 6. British English
+
+The abstract and body are already British (-ise forms, "analysed", "favoured", "behaviour", "artefact", "Programme"). Remaining items:
+
+- **"judgment(s)"** at L22, L73, L77, L269, L307 and L342. Change to "judgement(s)" for consistency with the -ise house style. Leave quotations and titles unchanged.
+- **"percent"** at L177 and L181 ("Ninety-five percent intervals"). Change to "Ninety-five per cent", or recast as "The 95% intervals …". Leave "percentile" unchanged.
+- **"generalized"** (L69, L95, L99, L159, L163, L277, L350) and **"generalizability"** (L63, L67, L73, L93, L183, L279). Keep them as they are, as established technical names (generalized partial credit model, generalizability theory). Apply this consistently.
+- **"soccer"** in the definition (L375) is a verbatim quotation. Keep it.
+
+## 7. Decisions only the author can take
+
+1. **Primary scoring model.** Recommendation: keep the GRM, justified a priori, and report the BIC preference for M1 openly (Major 1). *Consequence:* no numbers change, but "four" and .706 become explicitly GRM-specific. Switching to M1 would change every headline figure and require a re-run.
+2. **Moving technical Method detail to the Supporting Information** (Me4, Me5 and further). Recommendation: yes. *Consequence:* the main text reaches the limit, and the Method relies on the supplement for diagnostics.
+3. **L67 literature catalogue.** Recommendation: compress to about 200 words in the text and move the study-by-study figures into a supplementary table (study, object, criterion, figure). *Consequence:* about 220 words saved, and the non-comparability is visible, without adding a main-text display item.
+4. **Two cheap additions to the pending list:** (a) refit and projection without R37 and R38 (could join pending #4b); (b) a like-for-like ordering statistic for raw mean against models (for example τ_b within groups for M1 against GRM, or ρ over all products for raw mean against GRM). Recommendation: add both. *Consequence:* two more ANALYSIS PENDING markers (L348 and L301) and an honest route to restore the claims cut under Majors 2 and 3.
+5. **Technical correctness and aesthetic appeal** (collected, not analysed). Recommendation: keep them out of this paper, and state in L141 or L330 that discriminant analysis is reserved for a separate report. *Consequence:* JCB referees will likely still ask for it; the sentence pre-empts but does not answer the request.
+6. **Title.** "How many ratings, and from whom" promises a "from whom" answer that L291 says is given "only in part". Recommendation: shorten, for example "How many ratings does a creative football action need? Reliability and rater differences in sparse creativity ratings". *Consequence:* the framing matches what the data deliver, and the title is about ten words shorter.
+
+## 8. What this round cannot fix
+
+- **Author facts (FILL IN):**
+  - FI-1: larger project, ethics, consent, first pool;
+  - FI-2: action selection, clips, matches;
+  - FI-4: allocation, overlap, how k arose;
+  - FI-6: software versions;
+  - FI-9: pairwise-alpha raters and crossed-block raters;
+  - FI-15: preregistration and data statement;
+  - FI-21/FI-31: rater pools and expertise;
+  - FI-22: non-recognition by rater;
+  - FI-23: rationale for 15;
+  - FI-32/FI-34: collection period and sessions;
+  - FI-35: relative-rating instruction;
+  - FI-36: BIC n;
+  - AUTHOR markers: pool membership of R22 and R31–R38; the "90%" figure (minor 2 offers a wording);
+  - ORCID of the second author.
+- **Literature:** VERIFY flags for Hickey, Dollinger and Clements (L77, L289), Goecke (L97) and Pellegrino (L99, L303). No local full texts.
+- **Analyses:** the five pending analyses (Forthmann criterion; matched classical/JRT by k; predictive raw mean vs JRT; k under model constraints and parameter uncertainty; anchor design), plus the two in Decision 4 if adopted.
+- **Open science (JCB, required since 2026):** deposit of the data (pseudonymised) and the R pipeline with licence and codebook, with the links in the manuscript.
+- **Statements:** data availability, funding, ethics approval and consent, conflict of interest, and a detailed AI-use disclosure (tool, version, dates, purpose, sections, how outputs were checked). None exists in the file yet.
+- **Final word count:** count after rendering with references, and confirm the abstract limit in the current guidelines.
+
+## 9. Verification of the revision (30 Nov)
+
+Basis: `manuscript/_review_work/final_state_v2.qmd` (all changes accepted). In this section, "L<n>" refers to that file. Writer's notes: `_review_work/updates.md`, `@@ NOTES`. The author declined Decision 5, so it is not treated as open here.
+
+### 9.1 Status of §3, §4 and §6
+
+| Item | Status | Line now | Still missing |
 |---|---|---|---|
-| 1 | l. 245 opening | Delete the last sentence ("Because no other product class was rated ..."); it is Limitation 1 verbatim in substance. Brings the opening to about 152. | 20 |
-| 2 | l. 249 RQ1 ¶1 | Remove the subset and bootstrap detail for the conventional indices (25 raters, 2,984 products; 18 of 25 raters, 1,948 products; 513 of 1,000). It is in Results l. 187, Method l. 157, callout point 1, Limitation 7 and the Conclusion. Keep ".402 against .959, which rests on 18 raters". | 70 |
-| 3 | l. 253 RQ1 ¶3 | Replace the Silvia / Kaufman / Barth / Terai catalogue with one back-reference to the Introduction (l. 59), which gives the same figures. Keep Forthmann and the football-panel sentence. | 90 |
-| 4 | l. 255 RQ1 ¶4 | Drop the second recital of .526 → .702, .785 → .832 and .928 (already at l. 249 and l. 195). Keep the cost figures, which are the new content. | 50 |
-| 5 | l. 259 RQ2 ¶1 | Remove the rater-by-rater detail (R09, R06, R25, R12, R26, R27, R30 with counts and standard errors); it repeats l. 217 and l. 221. Keep the two inferences: the spread in discrimination is not mainly noise, and rating count did not guarantee precision. | 110 |
-| 6 | l. 253, 263, 265, 287, 306, 322 | "Expertise was not analysed / raters cannot be selected from these data" is said six times. Keep l. 265 and l. 306; delete the clause at l. 253 (end), l. 263 (last sentence, shorten), l. 287 (last sentence). | 80 |
-| 7 | l. 271 RQ3 fit ¶ | Compress to three sentences: LR and AIC reject both constraints, BIC does not, GRM and M1 tie on BIC; the answer depends on the criterion. Parameter counts and the explanation of the BIC penalty are in Method l. 145 and Results l. 227. | 70 |
-| 8 | l. 273 RQ3 misfit ¶ | The R30 / R11 exceptions and the unordered-steps sentence are supplement-level detail. Keep the first two sentences and "the account is illustrative". | 80 |
-| 9 | l. 275 RQ3 ordering ¶ | τ_b = .773 and .076 appear twice in the same paragraph; delete the second occurrence. Merge the two caveat sentences on quintile changes and on τ_b versus ρ. | 60 |
-| 10 | l. 281–300 Implications | The ladder and the callout say the same things: "For measurement" = point 1; "For design" = points 2 and 3; "For modelling" = point 5; l. 285 first half = point 6. Keep one. Recommended: keep the callout (it is what readers will cite), reduce the ladder to one paragraph that holds only what the callout lacks (the theory point at l. 283 and the sentence that the decision is ratings per action and linking, not panel size). | 280 |
-| 11 | l. 304–322 Limitations | Nine numbered limitations plus a future-work list. Merge Fourth into a clause of l. 255, which already lists the simulation assumptions; merge Sixth into Fifth; fold Eighth into Seventh. The future-work paragraph (l. 322) repeats each limitation as a wish; cut to the three analyses that are planned. | 200 |
-| 12 | l. 326 Conclusion | About 290 words and twelve numbers, all stated before. Cut to about 130: contribution, the conditional four, the design lesson. At most .695, .970 and four. | 150 |
+| Major 1: GRM against BIC | Partly | L165, L251, L279, L293 | (a)–(c) done. (d) is open: FI-36 (L169) is unanswered, and L251/L293 need a caveat if sirt and mirt used different n. |
+| Major 2: R37/R38 | Fixed | L151, L177, L273, L285, L343 | Which raters caused the 170 rejections (AUTHOR, L177). |
+| Major 3: raw mean over-read | Fixed | L257, L297, L299, L311 | — |
+| Major 4: untested conditionality | Fixed | L22, L99, L269, L353 | — |
+| Major 5: literature, rater count | Fixed | L67, L77, L105, table L376–391 | — |
+| Major 6: length | Partly | whole text | Still about 1,400–1,900 words over (§9.4). |
+| Major 7: CONFIRM verdicts | Fixed | all 13 resolved | The new CONFIRMs (L273, L285, L341 ×2, L343) await the author. |
+| Minor 1: spacing | Fixed | L59, L67, L73 | Deletions left new stray spaces (§9.2, item 6). |
+| Minor 2: "90%" | Fixed | L173 | — |
+| Minor 3: FI-4 | Fixed | L145 only | — |
+| Minor 4: duplicates in Limitation 4 | Fixed | L341 | — |
+| Minor 5: unordered steps | Fixed | L341 | CONFIRM. |
+| Minor 6: callout | Fixed | L305–311 | — |
+| Minor 7: planned analyses | Fixed | L347 | "Among" covers the two new pending analyses. |
+| Minor 8: Discussion opening | Fixed | L269 | — |
+| Minor 9: Hickey/Clements | Fixed | L287 | VERIFY kept. |
+| Minor 10: expertise ×3 | Fixed | L113, L337 | — |
+| Minor 11: Primi | Fixed | L285 | — |
+| Minor 12: R26 | Fixed | L341 | CONFIRM (optional). |
+| §4: abstract | Fixed | L22 (219 words) | Optional: after a two-part subject, "has not been calibrated" reads better as "have"; "graded-response judge response theory (JRT) scores" is heavy (use "JRT scores from a graded response model"). |
+| §6: judgement | Fixed | L73, L77, L303, L337 | — |
+| §6: per cent | Fixed | L177, L181 ("95%") | — |
+| §6: generalized/generalizability | Kept as agreed | — | — |
+| §6: "soccer" | Kept (quotation) | L370 | — |
 
-Total about 1,250 words, leaving the Discussion and Conclusion near 3,900.
+Counts: 22 fixed or kept as agreed, 2 partly (Major 1d, Major 6), 0 not fixed.
 
-Introduction, smaller savings (about 300 words): l. 51, the last two sentences make the same point twice, keep one; l. 59, the brief asked for "a compact comparative paragraph or small table", and a five-row table (study, object, criterion, figure) would replace about 230 words and make the non-comparability visible; l. 91 and l. 93 restate the RQs twice more (mapping paragraph, then four contributions), so cut l. 91 to its last sentence and state the contributions in two sentences.
+### 9.2 Newly broken or newly inconsistent
 
-### 5. Two open Method markers undermine the Route-B argument, not just the Method
+1. **L269, last sentence.** "More qualified than the fit tests alone suggest" assumes that the fit tests favour flexibility. L251 and L293 now say that the criteria disagree and that BIC favours the constrained models. Write "than the LR tests and AIC alone suggest", or delete the clause.
+2. **L279 against L297.** L279 argues that "four" is GRM-specific because reliability was "lower under M1 (.672)". L297 calls the same values "similar across them (.672 to .706)". Use one neutral wording in both places, for example "ranged from .672 (M1) to .706 (GRM); the differences were not tested".
+3. **L93.** The merge produced "Resampling and generalizability approaches (see How many raters are enough is conditional) …". That section never describes resampling. The merge also lost the resampling citations (kaufman2013, barth2021, terai2026) and the information about which approach is pool-specific and which treats raters as interchangeable. Restore that attribution in one sentence, or drop the cross-reference.
+4. **L353, Conclusion.** "A gap that we attribute mainly to the sparse design" lacks the R37 qualification that L273 now carries (under a CONFIRM). Add "and in part to the estimated parameters of a few imprecisely estimated raters", or follow whatever the author decides at L273.
+5. **L67 against table row L381 (hass2018).** The text puts Hass et al. under "where the person-by-task variance is large … more tasks are needed". The row reports large rater main effects (severity). That is a different variance component, and it does not show that more tasks were needed. The mismatch was already latent in the old L67, but text and table now sit side by side. Neither was checked against the PDF, so the author should check both and align them.
+6. **Stray multiple spaces left by deletions.** They collapse in rendering, so this is cosmetic only: L65, L141, L151, L207, L219, L273 (three), L285 (two), L287 (two).
+7. **Supplement numbering.** The first table cited in the text (L67) is now a supplementary one. Quarto numbers tables in the order they are defined, so the numbering does not break, but JCB will expect supplementary objects to be labelled separately (Table S1 …). This was already true of all supplement objects and should be fixed before submission.
 
-**Problem.** Route B presents football actions as a substantive product class judged by raters who know the domain. Two things the argument needs are still FILL IN: how the actions were selected (FI-2, l. 109) and who the raters were (FI-21, FI-31, l. 105). The Introduction itself cites the evidence that makes this bite: l. 57, novices reached an alpha of .94 while correlating .22 with experts. A referee will turn that sentence on the present study: a pairwise alpha of .959 from student raters says nothing about convergence with football experts. Limitation 2 (l. 306) says expertise was not assessed but does not draw this consequence. Technical correctness and aesthetic appeal were collected and not analysed (l. 117, l. 304), so discriminant validity, the first thing a JCB referee asks of a new rating domain, is also absent.
+**Checked and clean:**
+- Every main-text embed (7 tables, 6 figures) and every supplementary embed is cited in the text.
+- Nothing refers to the old callout or to removed passages: "recommendation 3" at L321 matches the new list.
+- No CONFIRM, AUTHOR or FILL IN marker is obsolete. FI-21 now appears three times (L129, L303, L337), which is redundant but not wrong.
+- No citation-syntax errors, and no American spellings apart from the agreed "generalized/generalizability".
+- The numbers newly added in L251, L255, L341 and L343 match `03_findings.md`: BIC differences 161.3 and 149.4; threshold SEs of R18 and R38, 2.88 and 1.63; 181 ratings in category 7. "Twelve raters never used category 7" (L287) and "thirteen left at least one category unused" (L153) are consistent with each other.
 
-**Why it matters.** For a creativity journal the question "is what these raters agree on creativity?" precedes "how many ratings". The paper answers only the second. That is a defensible scope, but it has to be stated as a scope.
+### 9.3 Supplement
 
-**Fix.** (a) Resolve FI-2 and FI-21 before submission; they are not cosmetic. (b) In Limitation 2, add one sentence applying the Kaufman et al. result to this study: reliability here is consistency within this rater pool, and convergence with expert judgment is unknown. (c) Add a sentence to the Introduction's scope statement (l. 91) that the study concerns precision, not validity. (d) Consider whether the creativity–technical–aesthetic correlations, which exist in the data, belong in this paper; that is an analysis decision for the author.
+The moved material reads properly. L415 (estimation and fit) and L471 (degrees of freedom in the ladder; 33 × 5 = 165 checks out) stand on their own and match the Method pointers at L169 and L173. One small duplication: the reason "each product's score is estimated from the very ratings being checked" appears at both L173 and L415, so keep it in one place. The supplement introduction (L364) lists the new content correctly.
 
-### 6. One new sentence overreaches against the football literature (l. 287)
+The literature table (L376–391) matches L67 and the old text word for word. Checked against the sources I read:
+- long2022: median 11, mean 47, range 2–850 (p. 1414). Correct.
+- kaufman2008a: .83 for 10 expert poets (p. 174). The .58 is their Spearman–Brown projection for novices and is labelled correctly.
+- long2015: about five raters on the earth task, about 10 on the water task (Table 3). Correct.
 
-**Problem.** "in such a pool, panels of three or four raters without a rater model would carry unquantified rater effects." Two defects. First, the Introduction now says "three to five" (l. 71) and the Discussion "three to five" (l. 253); "three or four" is a leftover from the baseline. Second, the football studies it alludes to used fully crossed panels (l. 71: "five experts each rated every action"). In a crossed design every action is rated by the same raters, so severity differences do not confound the ordering of actions; they matter when different raters rate different actions, as the manuscript itself says at l. 75 and l. 259.
+Not re-checked this round: silvia2008, kaufman2007, hass2018, vanhooijdonk2022, kaufman2013, barth2021 and kaufman2008 rest on the old text. The writer confirmed terai2026 from the abstract only.
 
-**Why it matters.** It reads as a criticism of Kempe, Memmert, Zahno and others that does not hold for their designs, and those authors are likely referees.
+Two optional points:
+- The Criterion column for hass2018 does not say whether the coefficient is relative or absolute. That matters, because the same row reports rater main effects.
+- forthmann2025, the closest precedent, could get its own row (response level, GPCM simulation, r = .80 ≈ reliability .64, four ratings). Then the table would cover every benchmark the Discussion compares with.
 
-**Fix.** Restrict the sentence to sparse designs: "where different actions are rated by different small subsets of such a pool, raw means would carry unquantified rater effects." Drop the panel-size figure.
+### 9.4 Length
 
-### 7. "The gap belongs to the design and not to the raters" is stated more firmly in the Conclusion than the evidence allows
+The main text is about 10,400 words and the references about 3,000–3,500, so the total is about 13,400–13,900 (more if JCB counts the abstract). That leaves 1,400–1,900 words to cut. The eight entries that are no longer cited (NOTES d) drop out of the rendered reference list automatically, so take the reference count from the rendered PDF.
 
-**Problem.** l. 249 says "We read this gap as a property of the design, not of the raters", then correctly adds that the simulation values "are implied by the fitted model ... and are not independent evidence for it". The Conclusion (l. 326) drops both hedges: "the gap between them belongs to the design and not to the raters". The sentence also covers Krippendorff's alpha (.402), whose distance from the other indices is a matter of estimand and of the raters, not of sparsity.
+The most effective further cuts:
 
-**Fix.** In the Conclusion, limit the statement to the .695 versus .970 contrast and keep "under the fitted model". At l. 249, the paragraph argues the point three times (Spearman–Brown, full-panel definition, simulation); once is enough.
+| # | Lines | Cut | ~Words |
+|---|---|---|---|
+| C1 | L341 | Shorten Limitation 4 to about 180 words. Delete "Of the reliability and agreement figures …", the M1–M2 sentence (already in the Method) and the last two sentences, including the duplicate predictive ANALYSIS PENDING (already at L299). | 170 |
+| C2 | L273, L279 | In L273, delete "With the same raters … (projection)" and "These values are implied … evidence for it". The .703/.833 values already appear at L223 and L279. Compress "not an absolute requirement … another target" (L279) to one clause. | 150 |
+| C3 | L297, L321 | In L297, delete the third statement that severity confounds raw means ("Unweighted means … @myszkowski2019"). Delete L321, which repeats recommendation 3, and move its ANALYSIS PENDING marker to L309. | 150 |
+| C4 | L79, L81 | In L79, merge the three motor-action citations into one clause and drop the choreography sentence. In L81, delete "The football studies named above already rate football behaviour" and the last sentence, which restates L107. | 150 |
+| C5 | L159–161, L229–237, L255 | Move the IRT background (L159) and the definition of step parameters to the supplement. In the Results, reduce the enumerations of response styles, thresholds and M1 fit to ranges plus a pointer to the tables. | 250 |
+| C6 | References | Remove citations used only for framing: wef2025, oecd2024, santos2016, batey2012, paca2019, acar2023, acar2024, preston2000, lozano2008, leckie2011, myford2009, patz2002, uto2020, and two of orth2017/vaughan2019/rasmussen2019 (about 30 words per entry). | 450 |
 
-### 8. Two taxonomies of "four quantities" that do not map onto each other
-
-**Problem.** The Introduction (l. 55) defines four quantities: single-rating agreement, aggregate consistency, person-level reliability, latent product-score precision. The second contribution (l. 93) and the Results (l. 187) set four indices side by side: single-rating agreement, aggregate consistency, empirical reliability of the obtained scores, model-based full-panel reliability. Person-level reliability is in the first list and not in the study; the split of the fourth quantity into "obtained" and "full panel", which is the paper's central contrast, is not in the first list. rel_post and simulated reliability add two more.
-
-**Why it matters.** The estimand distinction is the paper's main intellectual contribution for JCB. A reader who learns one four-part scheme and is then given another will lose the thread.
-
-**Fix.** At l. 55, say that the third quantity is included because the literature reports it and is not estimated here, and split the fourth explicitly into precision of the scores obtained under the realised design and precision under a hypothetical complete panel. Then l. 93 follows without a second scheme.
-
-## Minor issues
-
-1. **Narrative citations in the wrong form.** l. 79 and l. 277: "Pellegrino et al. reported ... [@pellegrino2025]" renders as "Pellegrino et al. reported ... (Pellegrino et al., 2025)". Use `@pellegrino2025 reported`. The project rule is that citation formatting is mechanical, so this is a key-syntax fix, not a hand edit.
-2. **Zahno ICC (l. 71).** ".63 for creativity" is given without the ICC form. A single-rater and an average-rater ICC are different estimands, which is this paper's own point. State the form from the PDF or drop the figure. Both Zahno figures are new to the manuscript and need author confirmation.
-3. **"Already rate actions" (l. 71).** The citation list includes `roca2018` (verbal responses to video scenes, l. 67) and `memmert2010` (game-test situations). Either narrow the list to the studies that rate performed actions or write "rate football behaviour".
-4. **Trailing clause (l. 67).** "further ratings of actions observed in competition exist [@zahno2024]" is vague and unverified per the change log. Integrate it into the list or cut it.
-5. **Forward reference (l. 61).** "That criterion is not the one used in the present study, a reliability of .80" introduces the study's criterion before the study. Move the comparison of criteria to the Discussion (l. 253), where it is repeated anyway, and leave in the Introduction only what Forthmann et al. did and how they define their target.
-6. **Primi severity ranges (l. 259).** "−1.18 to .64 logits in their first study and 0.90 in their second" mixes a pair of endpoints with a span and mixes ".64" with "0.90". Give both as spans or both as endpoints, with one leading-zero convention. Baseline content, but it sits next to the manuscript's own span of 2.388 and invites comparison.
-7. **Citation stacks (l. 69, l. 71).** Five keys for "performer and environment" and eight for divergent thinking in sport. Trim to two or three each; a creativity journal referee will not check ecological-dynamics sources, and the stack slows the paragraph Route B depends on.
-8. **JRT paragraph (l. 77).** One paragraph of about 330 words that runs from MFRM through JRT, four applications, PISA tree models and a questionnaire study. The JRT section's share of the Introduction (about 22%) is within the brief's 20–25%, but split the paragraph after the definition of JRT. The `shin2025` clause can go.
-9. **Callout (l. 291).** A Quarto callout may not survive journal typesetting. Plan to submit it as a numbered list or a table.
-10. **Numerals.** "7 to 15 non-experts" (l. 253) against "seven or more" (l. 59); "7-point" and "seven-point" both occur (l. 113, 117, 253, 255). Pick one per APA.
-11. **"Large panel" (l. 245).** "a consistency coefficient for a large panel was high": no action was rated by the 18 raters. "for a notional panel of 18 raters" is more exact and costs nothing.
-12. **Change log versus coordinator counts.** The log estimates 2,650 and 5,000 words; the counted values are 2,766 and 5,141. Correct the log so the record is right.
-
-## Consistency check
-
-Checked against the manuscript's own Method and Results text. No mismatch found in any study number.
-
-- Abstract (l. 22): 9,831; 3,841; 25; .402; .959 (18 raters); .695; .970; .526 → .832; four. All match l. 129, 187, 195.
-- Discussion opening (l. 245): 3,841; four; matches.
-- RQ1 (l. 249–255): .695, .970, .691, .837, .928, .402 (25 raters, 2,984 products), .959 (18 raters, 1,948 products, 513 of 1,000), .526, .703, .815 (93 products), 7,098, 3,157, 16,929, .526 → .702, .785 → .832. All match l. 187–199. Arithmetic holds: 3,841 − 857 = 2,984; 857 + 2,227 + 73 = 3,157; 857 × 3 + 2,227 × 2 + 73 = 7,098; 9,831 + 7,098 = 16,929. The statement that observed means lay at or below the simulated range from three ratings on, except at nine, matches l. 195.
-- RQ2 (l. 259–265): 2.388 (= 1.383 + 1.005); R09 0.95 (SE 0.15); R06 3.15 (SE 0.45); rating counts 520, 138, 264, 136, 47; 3.96 [0.66, 8.40]; 0.13; eight raters without the top category (l. 129: six plus R17 and R27). All match.
-- RQ3 (l. 271–277): 0.416; 165, 141, 31; 0.298 to 3.056; 10.254; .980 to .997; .663 to .695; .978; .188 and .040; .073 and .016; .773 to .861; .065 to .076; 2.129. All match l. 227–239.
-- Callout and Limitations: .695, .959, .970, .402, .526, .703; 36 pairs, R02 in five of 10; 487 = 1,000 − 513; R26 136 ratings. All match.
-- Conclusion (l. 326): all match.
-
-Not verifiable from the text alone (table-level; baseline content, unchanged): l. 273, that R18, R09 and R17 have the three lowest M3 discriminations and that R26 and R12 have the two lowest M1 infit values.
-
-Literature statements:
-- Forthmann et al. (2025): 3,236 responses, 209 participants, three raters, five-point scale, GPCM, FDI target of .80, reliability defined as the squared correlation. Confirmed against the PDF, pp. 7 and 10–11. The "four exceeded, three did not" result is on later pages that I did not read; the change log reports it as checked.
-- `long2022` (l. 59): internally contradictory and inconsistent with `07_rater_number_evidence.md` (Major 3).
-- Five VERIFY flags open (l. 67, 77, 79, 263, 277); none carries a number.
-- New and unconfirmed: Zahno and Hossner's five experts and ICC of .63 (l. 71).
-
-Estimands kept apart: yes throughout. The one place where two are run together is the Conclusion sentence on "the gap" (Major 7).
-
-## Decisions for the author
-
-1. **The ".64" clause (l. 61): keep, in a form that shows the derivation.** The arithmetic is right and the source supports it: Forthmann et al. define reliability as the squared correlation and name its square root the FDI (PDF p. 7). Without the figure, "the less strict of the two" is an unsupported assertion. Against keeping it: the project rule that no number is reconstructed outside the interpreter. Recommended wording: "their target of FDI = .80 corresponds, by their own definition, to a reliability of .80² = .64", with the page reference. The alternative is to cut the number and keep only "less strict, because they define reliability as the square of this correlation". Either is defensible; the current wording, which presents .64 without showing where it comes from, is the weakest of the three. Whatever is chosen, see Major 2: the clause invites the like-for-like question.
-
-2. **Discussion opening, 173 words against a target of 100–160.** Cut the last sentence (the writer's own suggestion). It lands at about 152, and the caveat is the first limitation. If Major 1 is not adopted and the abstract keeps its last sentence, keep the caveat here instead and trim "Together, the findings show why ..." to stay in range.
-
-3. **Abstract: verbatim 03 text, or amended.** I recommend amending the first and last sentences (Major 1) and adding "CAT-style" once: "We analyzed 9,831 CAT-style creativity ratings ...". The brief's own §2 asks for the qualification to be prominent in the abstract, and the keyword list carries "consensual assessment technique" without it. Also confirm JCB's abstract word limit; the current abstract is roughly 220 words by my estimate.
-
-4. **American or British spelling.** The body is British throughout (about 13,000 words); the abstract is American (about 220). JCB is a US-edited Wiley journal and publishes in American English as far as I know; confirm in the author guidelines. If American is required, convert the body in one mechanical pass at the end, after the cuts. Until then, make the abstract British so the file is consistent. Do not leave it mixed for submission.
-
-5. **PISA (l. 77).** The clause on item response tree models for the PISA creative-thinking tasks is peripheral to the argument. Cut it (preferred, and it shortens the paragraph in Minor 8), or spell out "Programme for International Student Assessment (PISA)" at this first use.
-
-6. **A sixth ANALYSIS PENDING marker** for the projection under Forthmann's criterion (Major 2). It is a one-line addition to the existing simulation and gives the paper its only like-for-like cross-study comparison.
-
-7. **Ladder or callout in Implications** (Major 4, cut 10). Keeping both is the largest single source of duplication. I recommend the callout.
-
-8. **Literature table in the Introduction** (Major 4, Introduction savings). The brief permits "a compact comparative paragraph or small table". A table would add a display item; the brief also says tables are not changed without approval.
-
-9. **Scope sentence on validity** (Major 5c) and whether the creativity–technical–aesthetic overlap belongs in this paper (Major 5d).
+C1–C6 together save about 1,300 words. To be safe at the upper estimate, also delete the last three sentences of Limitation 5 (L343; they repeat L181, L191 and L153; about 90 words) and merge L113 into L107 (about 70 words).
