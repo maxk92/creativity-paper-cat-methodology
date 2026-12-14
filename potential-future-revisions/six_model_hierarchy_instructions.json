@@ -1,0 +1,326 @@
+{
+  "title": "Optional six-model JRT hierarchy: isolated experiment and conditional manuscript integration",
+  "version": "1.0",
+  "created": "2026-12-08",
+  "status": "Deferred optional extension; not part of the current approved four-model manuscript.",
+  "execution_control": {
+    "default": "Do nothing until the user explicitly requests one of the work steps. Reading this JSON is not authorisation to execute either step.",
+    "step_1_trigger_example": "Run work step 1 of the six-model hierarchy experiment only.",
+    "step_2_trigger_example": "Run work step 2 and integrate the six-model hierarchy into the main analysis and manuscript.",
+    "separation": "Work step 1 is an isolated experiment and must never implicitly trigger step 2, even if results are favourable. Step 2 requires separate explicit user authorisation and a validated step-1 report on the current data freeze. If absent or stale, stop and request a decision about rerunning step 1. Do not silently run both.",
+    "current_decision": "Retain the existing four-model main workflow and manuscript until the author elects to integrate the extension. No change to scientific conclusions is currently authorised."
+  },
+  "project_context": {
+    "analysis_root_relative_to_project_root": "data-analysis/creativity-ratings-psychometrics/",
+    "path_convention": "All R/, data/, notebooks/ and experiments/ paths below are relative to the analysis root. Resolve paths from project root explicitly. Find the current authoritative manuscript from the author or project documentation; do not use the coauthor branch.",
+    "inspected_baseline": "manuscript_methods_finalized.qmd and jrt(1).zip (revised 8 December 2026 analysis). Names below are grounded in that snapshot; check current paths because the local integration/cleanup may have moved verification scripts.",
+    "baseline_inputs": {
+      "rating_matrix": "data/ratings_wide.csv (resolve via DIRS$data in R/jrt_functions.R if location differs)",
+      "expected_2026_12_08": {
+        "products": 3843,
+        "raters": 40,
+        "ratings": 11837,
+        "original_categories": "1–7; internal matrix 0–6",
+        "common_support_raters": 28,
+        "common_support_products": 3493,
+        "common_support_ratings": 8684
+      },
+      "rule": "Use the actual current approved frozen matrix, not a new export. If counts differ, record freeze and reason, recompute all six on that same freeze, and do not compare absolute ICs across freezes."
+    },
+    "existing_code": [
+      "R/jrt_functions.R (fit_mirt, convergence_row, eap_scores, score_ordering, DIRS and settings)",
+      "R/01_grm.R (current primary GRM)",
+      "R/02_comparison.R (M1/M2/M3, model_fit, lr_tests, score_ordering_common)",
+      "R/03_simulations.R (primary-model simulations; do not change in step 1)",
+      "notebooks/02_jrt_results.ipynb",
+      "notebooks/03_jrt_supplement.ipynb",
+      "Former code-revision-08-12/verification/04_common_support_sensitivity.R or its permanent successor (common support, mirt/sirt RSM equivalence)"
+    ],
+    "existing_reporting_ids": [
+      "tbl-method-model-constraints",
+      "tbl-model-fit",
+      "tbl-model-fit-full",
+      "tbl-lr-tests",
+      "tbl-common-support-fit",
+      "tbl-score-ordering-common",
+      "tbl-score-ordering-common-full",
+      "tbl-score-agreement"
+    ]
+  },
+  "scientific_rationale": [
+    {
+      "claim": "Two parallel hierarchies distinguish rater-specific category structure from rater-specific discrimination, and permit comparisons of response functions at comparable levels of parameter constraints. The cumulative rating-scale model is established; equal discrimination is an extra restriction.",
+      "citations": [
+        "muraki1990",
+        "lubbe2019"
+      ]
+    },
+    {
+      "claim": "Cumulative and adjacent-category formulations embody different probability structures and cannot generally be nested across families. Neither has a universally preferable response mechanism.",
+      "citations": [
+        "andrich1995",
+        "maydeuolivares1994"
+      ]
+    },
+    {
+      "claim": "Equally parameterised GRM and GPCM can have similar empirical fitting behaviour and configural complexity; do not infer universal superiority or actual cognitive response mechanisms from the model with the lowest IC.",
+      "citations": [
+        "maydeuolivares1994",
+        "suh2025"
+      ]
+    }
+  ],
+  "model_specification": {
+    "notation": "Y_ij is the original ordinal rating (0,...,K-1 in the analysis matrix), theta_i is product creativity, j indexes raters, k=1,...,K-1 indexes transitions or cumulative boundaries. Use a single normally distributed latent dimension, mean zero, conditional independence and positive discriminations. For common-slope models use a_j=1 and estimate sigma_theta^2 (or common positive a with latent variance 1); for variable slopes fix sigma_theta^2=1. These are scale-equivalent identification conventions; do not fix both the common slope and latent variance. Center shared threshold offsets or rater locations with one identifying constraint. Common category structure means shared spacing up to rater-specific shifts, not equal distance between consecutive boundaries.",
+    "adjacent_category_equation": "log[P(Y_ij=k|theta_i)/P(Y_ij=k-1|theta_i)] = a_j*(theta_i - b_jk); probabilities obtained by normalization over all categories.",
+    "cumulative_equation": "logit P(Y_ij>=k|theta_i) = a_j*(theta_i-b_jk); category probabilities are differences of successive cumulative probabilities, with endpoints 1 and 0. Require strictly ordered finite thresholds for interior regular fits; report boundary/degenerate solutions.",
+    "models": [
+      {
+        "id": "M1_RSM",
+        "family": "adjacent-category",
+        "level": 1,
+        "name": "Rating scale model (many-facet Rasch formulation)",
+        "constraints": "a_j=1; b_jk=beta_j+tau_k",
+        "implementation": "Reuse verified sirt::rm.facets full-support model; mirt rsm may be used for common-support subset and verified equivalent implementations."
+      },
+      {
+        "id": "M2_PCM",
+        "family": "adjacent-category",
+        "level": 2,
+        "name": "Partial credit model",
+        "constraints": "a_j=1; b_jk rater-specific",
+        "implementation": "Existing mirt Rasch itemtype; retain current category recoding in baseline replication."
+      },
+      {
+        "id": "M3_GPCM",
+        "family": "adjacent-category",
+        "level": 3,
+        "name": "Generalized partial credit model",
+        "constraints": "a_j>0 rater-specific; b_jk rater-specific",
+        "implementation": "Existing mirt gpcm itemtype."
+      },
+      {
+        "id": "C1_GRSM_equal",
+        "family": "cumulative",
+        "level": 1,
+        "name": "Equal-discrimination graded rating scale model",
+        "constraints": "a_j=1; b_jk=beta_j+tau_k; ordered tau_k",
+        "implementation": "Explore mirt grsm with explicit equality/fixed slope and correct variance identification, verifying probabilities and parameter table. grsm by itself must NOT be assumed to impose equal discrimination. If package cannot preserve seven original categories with unused categories, use an explicit marginal maximum-likelihood logistic GRSM with ordered shared boundaries and severity shifts (e.g. quadrature and stable log probabilities). Validate on common-support subset and toy data. Do not replace missing category gaps with equal recoded positions."
+      },
+      {
+        "id": "C2_GRM_equal",
+        "family": "cumulative",
+        "level": 2,
+        "name": "Equal-discrimination graded response model",
+        "constraints": "a_j=1; b_jk rater-specific, ordered",
+        "implementation": "mirt graded with model equality constraint over a1 (e.g. mirt.model with CONSTRAIN=(1-J,a1) using actual J), unit latent variance and common estimated slope, or fixed unit slopes/free latent variance. Verify exact syntax in installed version, actual estimated/free parameters, variance, and equality of all slopes."
+      },
+      {
+        "id": "GRM",
+        "family": "cumulative",
+        "level": 3,
+        "name": "Graded response model",
+        "constraints": "a_j>0 rater-specific; b_jk rater-specific, ordered",
+        "implementation": "Existing mirt graded primary model; retain legacy identifier GRM."
+      }
+    ],
+    "full_support_parameter_count_checks": {
+      "level1": "(J-1)+(K-1)+1 = J+K-1",
+      "level2": "J*(K-1)+1",
+      "level3": "J*(K-1)+J",
+      "level1_to_level2_df": "(J-1)*(K-2)",
+      "level2_to_level3_df": "J-1",
+      "note": "For J=40,K=7: 46,241,280 (differences 195,39). For J=28,K=7: 34,169,196 (differences 135,27). These are theoretical full-support counts, not expected counts under recoding; derive actual free parameter counts and use differences only when nested. With rater-specific recoded support, level2 count=sum_j(K_j-1)+1 and level3 count=sum_j(K_j-1)+J."
+    },
+    "software_reference": {
+      "url": "https://philchalmers.github.io/mirt/reference/mirt.html",
+      "note": "Consult installed version documentation and parameter tables for graded, grsm, rsm, Rasch and gpcm. The reference is implementation guidance, not a new manuscript citation requirement."
+    }
+  },
+  "comparison_rules": {
+    "category_support": "The current M1 retains all 7 original categories; mirt recodes each rater to consecutive observed categories (some raters omit endpoints and at least one internal category). This affects parameter counts and nesting. Do not silently recode a shared-threshold scale by each rater’s observed category order. A full seven-category model can include unobserved categories, but unconstrained models may have boundary solutions (e.g. equal adjacent cumulative thresholds or extreme thresholds). A shared-threshold GRSM may still be finite because shared thresholds borrow information across raters.",
+    "datasets": [
+      "Full frozen dataset: fit all six models on identical observed original ratings and NA mask. Replicate M1/M2/M3/GRM baseline first. Use full original support for C1 and the existing observed-category convention for C2/GRM where necessary; report that the resulting grid is not fully support-matched. Explicitly label support for each fit. If feasible, attempt full-support versions of the flexible models with identical original category mapping; flag boundary/nonidentification or failed convergence, do not claim regular fits or silently replace them with penalized fits. Do not drop observations to make individual models converge.",
+      "Common-support subset: use the same raters who endorsed every original category, retain products with >=1 observed rating from this subset; fit ALL SIX on that exact matrix with common mapping. This is the preferred clean comparison of family and constraints and a sensitivity analysis, not an independent replication or substitute for the full dataset. Check connectedness and record sample sizes. If the current freeze has changed, derive subset anew.",
+      "If support-matched full-data estimation is not feasible, do not make unsupported factorial claims from the full-data grid; distinguish full-sample descriptive comparisons and clean common-support comparisons. No arbitrary pooling, priors, pseudocounts or changing the sample without explicit author approval."
+    ],
+    "lrt": {
+      "formula": "D=2*(logLik_general-logLik_restricted), df=p_general-p_restricted",
+      "primary_edges": [
+        "M1_RSM -> M2_PCM",
+        "M2_PCM -> M3_GPCM",
+        "C1_GRSM_equal -> C2_GRM_equal",
+        "C2_GRM_equal -> GRM"
+      ],
+      "rule": "Only report chi-square p-values for demonstrably nested same-data same-support models with appropriate identification, positive df, valid interior estimates and regularity conditions. In full sample first-step contrasts may not be regular because of support mismatch, as established for M1/M2. For those report descriptive deviance and nominal df, p=null/NA, reason. If full-support estimates are at boundaries, no ordinary chi-square. Optional direct level1-to-level3 contrasts are redundant; keep out of main report unless specifically requested. Do not calculate ordinary LRTs across families; these are non-nested. Check restricted probabilities can be reproduced by general model at embedded parameter values and likelihood does not decrease beyond numerical tolerance."
+    },
+    "information_criteria": "Report marginal log-likelihood, actual free parameter count, AIC=-2*ll+2*p, BIC=-2*ll+p*log(N_products), SABIC=-2*ll+p*log((N_products+2)/24), delta AIC/BIC/SABIC within each dataset. Verify software likelihoods contain same terms/constants and numerical integration accurately approximates same normal marginal likelihood. Do not compare IC across samples or likelihoods based on different observation mappings without caveats. Mark full-sample support mismatch explicitly. For each matching level report AIC(C)-AIC(M), BIC(C)-BIC(M), and optional logLik difference; negative IC difference favours cumulative. These are relative fit/penalty contrasts, not tests of a factorial main effect or interaction. Inspect patterns across levels and any AIC/BIC disagreement; do not use naive cross-family p-values.",
+    "numerical_validation": [
+      "Reuse current MML-EM settings and integration checks (sirt 321 grid points over [-8,8]; mirt 61 quadrature points, tolerance 1e-4, max 2000 cycles in baseline; check installed code). For new models increase quadrature/precision as needed and demonstrate stable log-likelihoods. Use consistent standardized latent-scale integrations or verify equivalence on free-variance scales.",
+      "Check optimizer convergence, repeated starts or constrained initialization, finite parameters, positive slopes, threshold ordering (only required for cumulative family), positive probability and row sums, Hessian/information matrix where available, correct free parameter counts and product/rater ordering. Unordered adjacent steps are not automatically invalid.",
+      "Test C1 and C2 using a small artificial example with known parameter restrictions, test internal missing categories, compare independently integrated likelihood against software outputs, check nesting by evaluating general model at restricted parameter values; report failures. No fabricated estimates for failed models.",
+      "Verify previous four-model fit results on the unchanged data freeze within declared tolerance; if changed, investigate rather than overwriting. Record versions, settings, seeds, input SHA-256, runtime, convergence and output provenance."
+    ]
+  },
+  "work_step_1": {
+    "name": "Isolated side experiment — six-model fitting and comparison",
+    "authorisation": "Run only on explicit request for step 1. No manuscript changes or main pipeline changes.",
+    "working_directory": "experiments/six_model_hierarchy/ (create under analysis root, use a dated run subdirectory if rerunning)",
+    "procedure": [
+      "Inspect existing project instructions and code. Copy/fork R/01_grm.R, relevant fitting/model-comparison portions of R/02_comparison.R, and helpers from R/jrt_functions.R into the experiment, recording upstream paths and hashes. Do not rerun unrelated reliability bootstraps or simulations. Audit helpers for side effects: override output paths BEFORE any directory creation/write or isolate copied helpers, and ensure all writes stay in experiment directory. Read canonical data/model objects read-only. Do not copy unnecessary participant data.",
+      "Record freeze, matrix hash, support audit, missingness and software versions. Retain all current outputs untouched; optionally snapshot git status and hash protected files before and after.",
+      "Implement C1/C2 and reuse or refit the other four using the same data and likelihood definitions. Follow model specification and comparison rules. Fit both full and common-support matrices; use current verified common-support sensitivity code as starting point if available. Save failed fits with diagnostic status rather than inventing results.",
+      "Extract fit statistics and LRT edges, separate descriptive contrasts from valid tests, and calculate paired family IC differences at each level. No cross-family chi-square. Assess if both ladders give comparable substantive conclusions, and whether the cumulative family advantage is consistent over all three levels. Identify whether any difference could reflect support, convergence or numeric precision.",
+      "Generate a one-page PDF report from actual exported results. Include the six-model grid, main fit results (ll, p, AIC, BIC, preferably delta IC), four within-family contrast results or descriptive status; present the common-support fit table or compact summary with actual values, and 2–3 key conclusions plus caveats. Clearly label full vs subset; use an efficient compact layout, move detailed diagnostics/SABIC to CSVs, verify PDF is one page and legible. Include short source citations as space permits. Report must not claim validity or response-process identification. If a fit fails, describe it.",
+      "Return the PDF and a short note describing results, unresolved issues and whether step 2 is worth considering. Stop. Do not integrate regardless of the outcome."
+    ],
+    "deliverables": [
+      "experiments/six_model_hierarchy/README.md (reproduction command, freeze, methods, sources)",
+      "experiments/six_model_hierarchy/ copied/forked R code and tests",
+      "experiments/six_model_hierarchy/results/model_fit_six.csv (dataset, model, family, level, support, counts, logLik, npar, AIC, BIC, SABIC, delta values, software, convergence, warnings)",
+      "experiments/six_model_hierarchy/results/lrt_six.csv (dataset, restricted, general, deviance, nominal df, p or NA, validity status and rationale)",
+      "experiments/six_model_hierarchy/results/family_contrasts.csv (dataset, level, IC differences, support caveat)",
+      "experiments/six_model_hierarchy/results/diagnostics and model objects, log, manifest with input/code/output hashes",
+      "experiments/six_model_hierarchy/results/six_model_hierarchy_report.pdf (exactly one page)"
+    ],
+    "acceptance": "Every model × dataset has a result row (including failure if necessary); all valid fit and LRT results traceable to code; original analysis and manuscript files unchanged; PDF one page."
+  },
+  "work_step_2": {
+    "name": "Optional integration of full six-model hierarchy into paper and production analysis",
+    "authorisation": "Execute only after a separate explicit request for step 2 and validated side-experiment results on the approved current data freeze. Never automatically activate this step.",
+    "preconditions": [
+      "Author has reviewed step-1 evidence, decided which support convention to use and authorised integration. If full-data C1 fails or support mismatch precludes intended conclusions, propose using the common-support six-model analysis as supplementary sensitivity, or defer; do not imply a full validated grid without author approval.",
+      "Confirm whether GRM remains the primary scoring and simulation model. Do not automatically switch on the basis of AIC/BIC, nor obscure the exploratory chronology. If a different primary model is desired, first agree a new analysis specification and rerun all dependent score, uncertainty, information, diagnostic and simulation analyses consistently."
+    ],
+    "implementation": [
+      "Promote only validated experiment functions and tests into permanent analysis code, retaining previous four-model functionality (e.g. explicit configuration or reusable archived legacy comparison). Keep old outputs until new run validated; preserve original models and input freeze. Add C1/C2 to R/02_comparison.R or a dedicated called module, update run pipeline and README; avoid refitting unrelated models if hash-identical fitted objects are valid.",
+      "Generate revised main model-fit table with six rows, actual logLik, free parameters, AIC, BIC, delta values as space permits; use concise notes for category support. Supplement: all ICs, the four within-family edge comparisons with p-values only when defensible, matched-level family contrasts, common-support fit and LRT results, convergence and identification checks. Do not imply six models are one nested ladder.",
+      "Extend existing product_scores_by_model and score_ordering_common to include C1 and C2 on same products; preserve raw mean and existing four-model outputs. Use EAP and Kendall tau-b, strict reversal proportion, denominator and reference ties by 1,2,3+ ratings and overall; compare against retained primary GRM unless author explicitly changes it. Optional paired family comparisons at matched flexibility in supplement. If model-specific reliability is retained in supplement, add C1/C2 using prior-variance-normalised formula (do not assume unit prior variance for fixed-slope fits). Do not introduce redundant new main-text diagnostics.",
+      "Modify notebook output cells in notebooks/02_jrt_results.ipynb and notebooks/03_jrt_supplement.ipynb; keep existing identifiers (tbl-model-fit, tbl-model-fit-full, tbl-lr-tests, tbl-common-support-fit, tbl-score-ordering-common and full supplement) wherever possible, add unique IDs for new supplementary outputs. Audit existing embeds, captions and references; preserve legacy analyses but remove outdated reporting. Rebuild only necessary outputs; render the full authoritative manuscript.",
+      "Update Abstract, Introduction, Method, Results, Discussion, Limitations, Conclusion and Supplementary Material for consistency where affected. Do not alter unrelated data-collection text or primary RQ1/RQ2 results unless the reference model/data actually change. Replace existing four-model language and old asymmetrical hierarchy, do not stack redundant prose. Integrate exact current estimates from validated CSVs, no invented findings. Retain established British English, JCB creativity-assessment focus and exploratory framing. Avoid suggesting that the six models were specified before data collection or before the original comparison; clearly note later extension. Keep citations, cross-references, .mark spans and math outside CriticMarkup blocks if tracking is requested; default to clean revisions only when authorised.",
+      "Add bibliography references only when used, match existing DOI to existing key first, remap proposed citations if different, never duplicate or overwrite established keys. Use the actual bibliography path in YAML. Check rendered bibliography and all citations; no unresolved placeholders except explicitly retained author queries.",
+      "Validate main and supplement renders, exact numerical agreement, reference resolution and no changes to legacy computation; record final data freeze, implementation and any methodological limits in permanent documentation. Remove only experiment artifacts explicitly approved for cleanup after archiving essential code and evidence."
+    ],
+    "draft_manuscript_text": [
+      {
+        "location": "Introduction > Rating design and rater differences, paragraph beginning Psychometric models for analysing ratings; replace the passage from The rating-scale formulation through the sentence contrasting GRM and adjacent categories. Retain preceding JRT definition and following precision motivation.",
+        "text": "Within adjacent-category models, the rating-scale formulation [@andrich1978] assumes a common category structure apart from rater severity, the partial credit model [@masters1982] allows category structure to vary across raters, and the generalized partial credit model [@muraki1992] additionally allows rater-specific discrimination. An analogous hierarchy can be constructed within cumulative models by imposing corresponding constraints on the graded response model [@samejima1969; @muraki1990; @lubbe2019]. The two families differ in how they model ordered responses, not simply in their number of parameters [@andrich1995]. Previous comparisons suggest that neither response function is uniformly preferable for ordinal ratings [@maydeuolivares1994; @suh2025]. Comparing the two parallel hierarchies therefore allows us to examine the empirical relevance of both rater-specific parameters and the response function."
+      },
+      {
+        "location": "Introduction > Rating design and rater differences, next paragraph; adapt existing sentence Comparing these progressively less constrained models ...",
+        "text": "Comparing models that differ in their constraints on rater behaviour and their response function can help establish whether greater flexibility improves fit and whether these modelling choices have practical consequences for the resulting scores [@myszkowski2021]."
+      },
+      {
+        "location": "Introduction > The present study, RQ3 (optional concise replacement if needed; retain RQ1/RQ2).",
+        "text": "How well are different assumptions about rater behaviour and the response function supported by the data, and to what extent do estimated scores, rankings and reliability depend on the scoring model?"
+      },
+      {
+        "location": "Method > Statistical analyses > Measurement models; replace opening four-model description after JRT assumptions, update tbl-method-model-constraints to a 3 x 2 grid. Retain GRM probability equation if primary; add adjacent-category log-odds equation and identification constraints here or in supplement.",
+        "text": "We compared six unidimensional models forming two parallel hierarchies (@tbl-method-model-constraints). Within each response family, the most constrained model allowed rater-specific severity but assumed a common category structure and equal discrimination; the intermediate model allowed rater-specific category structure, and the least constrained model additionally allowed rater-specific discrimination. For the cumulative hierarchy, the first two models were an equal-discrimination graded rating-scale model and an equal-discrimination graded response model, respectively [@muraki1990; @lubbe2019]. Across the two hierarchies, models differed in whether they represented the relative probabilities of adjacent categories or the cumulative probabilities of crossing category boundaries [@andrich1995; @samejima1969]."
+      },
+      {
+        "location": "Method > Measurement models, after response equations; tailor to actual verified parameterisation.",
+        "text": "For models with common category structure, the step or threshold parameters were expressed as a rater-specific location plus a shared category parameter. Models with common discrimination were identified by fixing all slopes to one and estimating the latent variance (or, equivalently, estimating a common slope at unit latent variance). Models with rater-specific discrimination were identified by fixing the latent variance to one. The latent mean was fixed to zero throughout. Cumulative thresholds were constrained to be ordered."
+      },
+      {
+        "location": "Method > Measurement models, model selection chronology, replace previous four-model selection sentence; use only if GRM retained.",
+        "text": "The GRM was selected as the primary scoring and simulation model following the initial four-model comparison. The cumulative hierarchy was subsequently extended by fitting two more constrained models to examine whether the preference for either response family depended on the degree of parameter flexibility. [AUTHOR: state the final reason for retaining the GRM in light of the six-model results.]"
+      },
+      {
+        "location": "Method > RQ3 > Model comparison; replace old M1–M2/GRM asymmetrical description. Adapt exact support statement to verified fit strategy.",
+        "text": "Within each response family, successive relaxations of parameter constraints were evaluated using likelihood-ratio contrasts. Chi-square reference distributions were used only where models were demonstrably nested and shared the same observed data and category support and regularity conditions were defensible; other contrasts were interpreted descriptively. Comparisons across response families were based on AIC and BIC rather than likelihood-ratio tests because the models were not nested. To examine the influence of unused response categories, we additionally fitted all six models to the same subset of raters who had used all seven categories. This enabled comparisons on common category support."
+      },
+      {
+        "location": "Results > RQ3; replace opening fit paragraph using actual generated numbers.",
+        "text": "Within the adjacent-category and cumulative hierarchies, [REPORT VALID WITHIN-FAMILY CONTRASTS AND FIT CHANGES]. At matched levels of parameter flexibility, [REPORT IC PATTERN FOR RESPONSE FAMILY; IDENTIFY ANY AIC/BIC DISAGREEMENT]. The common-support sensitivity [REPORT WHETHER PATTERN PERSISTED]. The resulting product orderings [REPORT NEW KENDALL AND REVERSAL RESULTS]."
+      },
+      {
+        "location": "Discussion > RQ3, opening fit interpretation; adapt to findings.",
+        "text": "The parallel model comparisons distinguish the empirical contribution of rater-specific category structure and discrimination from that of the response function. [REPORT PATTERN SUPPORTED BY THE DATA]. However, differences in fit and product ordering do not identify the cognitive process by which raters select response categories, nor do they establish which model yields more valid creativity scores [@andrich1995; @maydeuolivares1994; @suh2025]."
+      },
+      {
+        "location": "Limitations and future research, model comparison paragraph; if support difference persists.",
+        "text": "Differences in the treatment of unused response categories limit the interpretation of some full-sample model comparisons. The common-support analysis reduces this complication but pertains to a subset of the rater pool and is not an independent replication."
+      }
+    ],
+    "acceptance": "Six model fits, valid comparisons, matching score outputs and all manuscript references verified against same freeze; exact final model-selection rationale explicit; no unresolved citations/cross-references, no stale four-model descriptions unless describing history; current primary reliability results unchanged if reference model and data unchanged. No unrelated code removed."
+  },
+  "reference_export_instructions": "References below include the four explicitly listed in the prior answer plus the 2025 Psychometrika fitting-propensity study mentioned there. All DOI and publication details checked against publisher or indexed records. Use bibtex strings for export to actual project .bib after deduplication by DOI; proposed citekeys may need remapping. Existing keys such as andrich1978, masters1982, muraki1992, samejima1969, myszkowski2021 are already used in the manuscript; do not fabricate new entries for them.",
+  "references": [
+    {
+      "citekey": "muraki1990",
+      "entry_type": "article",
+      "author": "Muraki, Eiji",
+      "title": "Fitting a Polytomous Item Response Model to Likert-Type Data",
+      "journal": "Applied Psychological Measurement",
+      "year": "1990",
+      "volume": "14",
+      "number": "1",
+      "pages": "59--71",
+      "doi": "10.1177/014662169001400106",
+      "url": "https://doi.org/10.1177/014662169001400106",
+      "relevance": "Rating-scale extension of the GRM; the equal-discrimination restriction is an additional constraint in our proposed C1.",
+      "bibtex": "@article{muraki1990,\n  author = {Muraki, Eiji},\n  title = {Fitting a Polytomous Item Response Model to Likert-Type Data},\n  journal = {Applied Psychological Measurement},\n  year = {1990},\n  volume = {14},\n  number = {1},\n  pages = {59--71},\n  doi = {10.1177/014662169001400106}\n}"
+    },
+    {
+      "citekey": "lubbe2019",
+      "entry_type": "article",
+      "author": "Lubbe, Dirk and Schuster, Christof",
+      "title": "A Graded Response Model Framework for Questionnaires With Uniform Response Formats",
+      "journal": "Applied Psychological Measurement",
+      "year": "2019",
+      "volume": "43",
+      "number": "4",
+      "pages": "290--302",
+      "doi": "10.1177/0146621618789394",
+      "url": "https://doi.org/10.1177/0146621618789394",
+      "relevance": "Uniform threshold structure with rater/item location shifts and systematic constraints; different slope/scale parametrisations are not generally equivalent when discrimination varies. Our logistic common-slope ladder is a specific choice, not a reproduction of their entire framework.",
+      "bibtex": "@article{lubbe2019,\n  author = {Lubbe, Dirk and Schuster, Christof},\n  title = {A Graded Response Model Framework for Questionnaires With Uniform Response Formats},\n  journal = {Applied Psychological Measurement},\n  year = {2019},\n  volume = {43},\n  number = {4},\n  pages = {290--302},\n  doi = {10.1177/0146621618789394}\n}"
+    },
+    {
+      "citekey": "andrich1995",
+      "entry_type": "article",
+      "author": "Andrich, David",
+      "title": "Distinctive and Incompatible Properties of Two Common Classes of {IRT} Models for Graded Responses",
+      "journal": "Applied Psychological Measurement",
+      "year": "1995",
+      "volume": "19",
+      "number": "1",
+      "pages": "101--119",
+      "doi": "10.1177/014662169501900111",
+      "url": "https://doi.org/10.1177/014662169501900111",
+      "relevance": "The response-model families have different mathematical properties and substantive interpretations; neither is simply a more flexible version of the other.",
+      "bibtex": "@article{andrich1995,\n  author = {Andrich, David},\n  title = {Distinctive and Incompatible Properties of Two Common Classes of {IRT} Models for Graded Responses},\n  journal = {Applied Psychological Measurement},\n  year = {1995},\n  volume = {19},\n  number = {1},\n  pages = {101--119},\n  doi = {10.1177/014662169501900111}\n}"
+    },
+    {
+      "citekey": "maydeuolivares1994",
+      "entry_type": "article",
+      "author": "Maydeu-Olivares, Albert and Drasgow, Fritz and Mead, Alan D.",
+      "title": "Distinguishing Among Parametric Item Response Models for Polychotomous Ordered Data",
+      "journal": "Applied Psychological Measurement",
+      "year": "1994",
+      "volume": "18",
+      "number": "3",
+      "pages": "245--256",
+      "doi": "10.1177/014662169401800305",
+      "url": "https://doi.org/10.1177/014662169401800305",
+      "relevance": "Comparison of equally parameterised difference and divide-by-total models for ordered data; supports empirical comparison rather than universal superiority.",
+      "bibtex": "@article{maydeuolivares1994,\n  author = {Maydeu-Olivares, Albert and Drasgow, Fritz and Mead, Alan D.},\n  title = {Distinguishing Among Parametric Item Response Models for Polychotomous Ordered Data},\n  journal = {Applied Psychological Measurement},\n  year = {1994},\n  volume = {18},\n  number = {3},\n  pages = {245--256},\n  doi = {10.1177/014662169401800305}\n}"
+    },
+    {
+      "citekey": "suh2025",
+      "entry_type": "article",
+      "author": "Suh, Yon Soo and Bonifay, Wes and Cai, Li",
+      "title": "Random Item Response Data Generation Using a Limited-Information Approach: Applications to Assessing Model Complexity",
+      "journal": "Psychometrika",
+      "year": "2025",
+      "volume": "90",
+      "number": "3",
+      "pages": "1039--1066",
+      "doi": "10.1017/psy.2025.10017",
+      "url": "https://doi.org/10.1017/psy.2025.10017",
+      "relevance": "Fitting-propensity investigation found similar degrees of configural complexity for the GRM and GPCM under the studied setting; not evidence of identical fits on our data.",
+      "bibtex": "@article{suh2025,\n  author = {Suh, Yon Soo and Bonifay, Wes and Cai, Li},\n  title = {Random Item Response Data Generation Using a Limited-Information Approach: Applications to Assessing Model Complexity},\n  journal = {Psychometrika},\n  year = {2025},\n  volume = {90},\n  number = {3},\n  pages = {1039--1066},\n  doi = {10.1017/psy.2025.10017}\n}"
+    }
+  ]
+}

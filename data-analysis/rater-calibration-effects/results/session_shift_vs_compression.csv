@@ -1,0 +1,13 @@
+k,n_first,quantity,label,difference,p,n_permutations
+5,502,resid_low_predicted,"Residual, weakest third of actions",-0.1645841568817527,0.03499300139972006,5000
+5,502,resid_mid_predicted,"Residual, middle third",-0.02691813875424188,0.7720455908818237,5000
+5,502,resid_high_predicted,"Residual, strongest third of actions",-0.2530733873478453,0.009998000399920015,5000
+5,502,share_rating_1,Share of rating 1,0.00970830100102233,0.6016796640671865,5000
+5,502,share_rating_1_2,Share of ratings 1-2,0.05386345300633116,0.009998000399920015,5000
+5,502,share_rating_5_7,Share of ratings 5-7,-0.03388494498169882,0.04019196160767846,5000
+10,1004,resid_low_predicted,"Residual, weakest third of actions",-0.0701842970338625,0.20915816836632672,5000
+10,1004,resid_mid_predicted,"Residual, middle third",-0.015543182847640197,0.8194361127774445,5000
+10,1004,resid_high_predicted,"Residual, strongest third of actions",-0.20325851287824723,0.005598880223955209,5000
+10,1004,share_rating_1,Share of rating 1,-0.009913827780184039,0.46330733853229356,5000
+10,1004,share_rating_1_2,Share of ratings 1-2,0.03355992684004253,0.03139372125574885,5000
+10,1004,share_rating_5_7,Share of ratings 5-7,-0.01932484006501557,0.10757848430313938,5000

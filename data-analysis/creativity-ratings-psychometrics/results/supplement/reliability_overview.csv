@@ -1,11 +1,11 @@
 index,refers_to,value,ci_or_note
-Krippendorff's alpha (ordinal),consensus of single ratings,0.3856167113527583,"95% bootstrap CI [0.361, 0.407], 1,000 replications"
-Cronbach's alpha (pairwise covariances),consistency of the unweighted rater mean,0.9626093931476883,"95% CI [0.937, 0.972] (bootstrap, 508 of 1,000 replications computable, approximate); 19 raters; removed: R37;R38;R26;R35;R36;R33;R34;R31;R22;R12;R19;R14;R02;R27;R17"
-Cronbach's alpha (fully crossed block),consistency of the unweighted rater mean (crossed subset),0.7851541142700931,"95% CI [0.736, 0.823] (bootstrap, 1,000 replications); 3 raters, 270 products"
-GRM: empirical marginal reliability,actual theta_hat (primary),0.7055995172519702,"95% CI [0.686, 0.719] (200 parameter draws); Var(theta)/(Var(theta)+mean(PSD^2))"
-GRM: model-based marginal reliability,hypothetical full panel,0.9782007177589926,"95% CI [0.975, 0.981] (200 parameter draws); mirt::marginal_rxx, all raters"
-GRM: median rel_post,precision per product,0.7242115561174916,"first quartile 0.613, third quartile 0.814"
-GRM: IQR rel_post,precision per product,0.20104971875384017,
-M1 (rating-scale MFRM): marginal reliability,comparison,0.9686432861607183,
-M2 (partial-credit MFRM): marginal reliability,comparison,0.9679493697503282,
-M3 (GPCM): marginal reliability,comparison,0.9741718404315661,
+Krippendorff's alpha (ordinal),consensus of single ratings,0.38515418865220985,no bootstrap in this run
+Cronbach's alpha (pairwise covariances),consistency of the unweighted rater mean,0.9309100831955359,"95% CI [0.906, 0.933] (bootstrap, 78 of 1,000 replications computable, approximate); 17 raters; removed: R44;R27;R17;R18;R30;R15;R37;R23;R24;R32;R16;R36;R35;R38;R11;R02;R14;R19;R25;R26;R04;R07;R13;R41"
+Cronbach's alpha (fully crossed block),consistency of the unweighted rater mean (crossed subset),0.7851541142700931,"95% CI [0.735, 0.823] (bootstrap, 1,000 replications); 3 raters, 270 products"
+GRM: empirical marginal reliability,actual theta_hat (primary),0.7310685215868392,"95% CI [0.714, 0.745] (200 parameter draws); Var(theta)/(Var(theta)+mean(PSD^2))"
+GRM: model-based marginal reliability,hypothetical full panel,0.9798384936858842,"95% CI [0.978, 0.982] (200 parameter draws); mirt::marginal_rxx, all raters"
+GRM: median rel_post,precision per product,0.7624732148545865,"first quartile 0.658, third quartile 0.839"
+GRM: IQR rel_post,precision per product,0.18065895206166985,
+M1 (rating-scale MFRM): marginal reliability,comparison,0.974504474016565,
+M2 (partial-credit MFRM): marginal reliability,comparison,0.9742093291693161,
+M3 (GPCM): marginal reliability,comparison,0.9769756050118222,

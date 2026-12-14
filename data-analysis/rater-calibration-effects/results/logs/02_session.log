@@ -1,0 +1,128 @@
+02 burn-in: full data 10253 ratings, 34 raters; k = 5,10,20; 100 control replicates; 13 cores
+  k = 0: empirical reliability 0.704245, 181 EM cycles, 9 s
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+  wrote results/burnin_fits_session.csv
+  wrote results/burnin_raters_session.csv
+Warning: There was 1 warning in `summarise()`.
+ℹ In argument: `mean_log_a_ratio = mean(log(a/a0))`.
+ℹ In group 303: `type = "random"`, `k = 20`, `rep = 100`.
+Caused by warning in `log()`:
+! NaNs produced
+  wrote results/burnin_summary_session.csv
+  wrote results/burnin_fits_with_rater_summaries_session.csv
+  wrote results/burnin_common_raters_session.csv
+02 burn-in: 304 fits, 0 failed, all converged: FALSE; median fit time 125 s

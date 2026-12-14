@@ -1,0 +1,76 @@
+  wrote results/data/rating_positions_sim_null.csv
+03 method check: sim_null / 01_position_effects.R
+01 position: no fitted model at /home/max/drive/projects/2-Creativity/11-paper-CAT-methodology/data-analysis/rater-calibration-effects/results/models/none.rds - fitting the GRM
+"R27" re-mapped to ensure all categories have a distance of 1
+01 position: 10856 ratings, 34 raters, 3843 products; empirical reliability 0.7029
+  wrote results/data/rating_residuals_sim_null.csv
+  10054 of 10856 ratings have a leave-one-rater-out prediction (product rated by >= 2 raters)
+  wrote results/position_bins_sim_null.csv
+  wrote results/position_bins_vs_late_sim_null.csv
+  wrote results/position_first_k_sim_null.csv
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+  wrote results/position_model_sim_null.csv
+  wrote results/position_by_rater_sim_null.csv
+01 position: done
+03 method check: sim_null / 02_burnin_refits.R
+02 burn-in: full data 10856 ratings, 34 raters; k = 10,20,40; 30 control replicates; 13 cores
+  k = 0: empirical reliability 0.702937, 332 EM cycles, 8 s
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+  wrote results/burnin_fits_sim_null.csv
+  wrote results/burnin_raters_sim_null.csv
+Warning: There were 5 warnings in `summarise()`.
+The first warning was:
+ℹ In argument: `mean_log_a_ratio = mean(log(a/a0))`.
+ℹ In group 68: `type = "random"`, `k = 40`, `rep = 5`.
+Caused by warning in `log()`:
+! NaNs produced
+ℹ Run `dplyr::last_dplyr_warnings()` to see the 4 remaining warnings.
+  wrote results/burnin_summary_sim_null.csv
+  wrote results/burnin_fits_with_rater_summaries_sim_null.csv
+  wrote results/burnin_common_raters_sim_null.csv
+02 burn-in: 94 fits, 0 failed, all converged: FALSE; median fit time 34 s
+  wrote results/data/rating_positions_sim_planted.csv
+03 method check: sim_planted / 01_position_effects.R
+01 position: no fitted model at /home/max/drive/projects/2-Creativity/11-paper-CAT-methodology/data-analysis/rater-calibration-effects/results/models/none.rds - fitting the GRM
+"R27" re-mapped to ensure all categories have a distance of 1
+01 position: 10856 ratings, 34 raters, 3843 products; empirical reliability 0.6890
+  wrote results/data/rating_residuals_sim_planted.csv
+  10054 of 10856 ratings have a leave-one-rater-out prediction (product rated by >= 2 raters)
+  wrote results/position_bins_sim_planted.csv
+  wrote results/position_bins_vs_late_sim_planted.csv
+  wrote results/position_first_k_sim_planted.csv
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+  wrote results/position_model_sim_planted.csv
+  wrote results/position_by_rater_sim_planted.csv
+01 position: done
+03 method check: sim_planted / 02_burnin_refits.R
+02 burn-in: full data 10856 ratings, 34 raters; k = 10,20,40; 30 control replicates; 13 cores
+  k = 0: empirical reliability 0.688999, 258 EM cycles, 7 s
+Warning: Could not invert information matrix; model may not be (empirically) identified.
+Warning: Could not invert information matrix; model may not be (empirically) identified.
+  wrote results/burnin_fits_sim_planted.csv
+  wrote results/burnin_raters_sim_planted.csv
+Warning: There were 15 warnings in `summarise()`.
+The first warning was:
+ℹ In argument: `mean_log_a_ratio = mean(log(a/a0))`.
+ℹ In group 36: `type = "random"`, `k = 20`, `rep = 3`.
+Caused by warning in `log()`:
+! NaNs produced
+ℹ Run `dplyr::last_dplyr_warnings()` to see the 14 remaining warnings.
+  wrote results/burnin_summary_sim_planted.csv
+  wrote results/burnin_fits_with_rater_summaries_sim_planted.csv
+  wrote results/burnin_common_raters_sim_planted.csv
+02 burn-in: 94 fits, 0 failed, all converged: TRUE; median fit time 21 s
+03 method check: done

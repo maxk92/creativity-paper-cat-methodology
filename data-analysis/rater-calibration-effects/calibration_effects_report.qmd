@@ -1,0 +1,186 @@
+---
+title: "Investigating Calibration Effects in Rater Behavior"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+    code-fold: true
+  pdf:
+    toc: false
+    echo: false
+    geometry: margin=2.5cm
+    fig-pos: "H"
+execute:
+  warning: false
+  message: false
+---
+
+```{r setup}
+#| include: false
+suppressPackageStartupMessages({library(readr); library(dplyr); library(tidyr); library(ggplot2); library(knitr)})
+rd <- function(name) read_csv(file.path("results", paste0(name, ".csv")), show_col_types = FALSE)
+f <- function(x, d = 2) formatC(x, format = "f", digits = d)
+fp <- function(p) if (p < 0.001) "< .001" else paste("=", sub("^0", "", sprintf("%.3f", p)))
+fk <- rd("position_first_k"); sk <- rd("session_first_k")
+val <- function(d, smp, st, kk, col = "difference") d[[col]][d$sample == smp & d$statistic == st & d$k == kk]
+A <- function(st, kk, d = 2) f(val(fk, "all_raters", st, kk), d)      # whole sequence
+Ap <- function(st) fp(val(fk, "all_raters", st, 5, "p_adjusted_over_k"))
+S <- function(st, kk, d = 2) f(val(sk, "all_sessions", st, kk), d)    # within session
+Sp <- function(st) fp(val(sk, "all_sessions", st, 5, "p_adjusted_over_k"))
+
+fits <- rd("burnin_fits"); full <- fits[fits$type == "full", ]
+s_fits <- rd("burnin_fits_session"); s_full <- s_fits[s_fits$type == "full", ]
+summ <- rd("burnin_summary"); s_summ <- rd("burnin_summary_session")
+sess <- rd("session_summary"); sv <- function(q) sess$value[sess$quantity == q]
+mc_fk <- rd("position_first_k_sim_planted"); mc_s <- rd("burnin_summary_sim_planted")
+mc_null <- rd("position_first_k_sim_null")
+sc <- rd("session_shift_vs_compression"); dist <- rd("rating_distribution")
+SC <- function(q, kk, col = "difference") sc[[col]][sc$quantity == q & sc$k == kk]
+SCt <- function(q, kk) sprintf("%s, *p* %s", f(SC(q, kk)), fp(SC(q, kk, "p")))
+pct <- function(r) sprintf("%.0f%%", 100 * dist$share[dist$rating == r])
+rel <- function(d, kk, col) d[[col]][d$metric == "empirical_reliability" & d$k == kk]
+```
+
+## Background
+
+The calibration effect (Unkelbach & Memmert, 2008, 2014; Unkelbach et al., 2012; Fasold et al.,
+2012) says that judges at the start of a series avoid the extreme categories, to keep room for
+what is still to come. Early ratings are then compressed toward the middle and depend more on the
+stimulus seen just before. Our raters saw only two familiarisation actions before they started.
+If the effect is present, should we drop each rater's first ratings as a burn-in?
+
+## What I did
+
+- **Order of the ratings.** I ordered each rater's ratings by timestamp and counted the position
+  in two ways:
+  - in the rater's whole sequence (`r format(full$n_ratings, big.mark = ",")` ratings, `r full$n_raters` raters);
+  - within the rating session, where a new session starts after more than one hour without a
+    rating. For this, I removed `r sv("Batch ratings removed (tied timestamps)")` batch-uploaded
+    ratings (three raters) with identical timestamps. Offline ratings stay in, because their files
+    were written one per action at the time of rating. This leaves `r sv("Sessions of these raters")`
+    sessions (median `r sub(".*, (.*),.*", "\\1", sv("Ratings per session: minimum, median, maximum"))`
+    ratings per session).
+- **Step 1: do early ratings look different?** I compared every rating with what our GRM predicts
+  for that rater from the *other* raters' ratings of the same action. Then I compared each rater's
+  first *k* ratings with the same rater's later ratings on six signatures: overall shift, use of the
+  top categories, extremity, compression toward the middle, noise, and dependence on the previous
+  rating. *p*-values come from shuffling the order within raters and are adjusted over the values
+  of *k*.
+- **Step 2: does dropping them help?** I refitted the GRM without the first *k* ratings of each
+  rater, or of each session. Dropping any ratings lowers reliability, so I compared each refit with
+  100 refits that drop the same number of *random* ratings from the same raters.
+- **Method check.** I simulated data from our model with a planted calibration effect (first 20
+  ratings with half the discrimination) and without one. Steps 1 and 2 found the planted effect
+  (compression `r f(val(mc_fk, "all_raters", "compression", 20))`, adjusted
+  *p* `r fp(val(mc_fk, "all_raters", "compression", 20, "p_adjusted_over_k"))`; reliability
+  `r f(rel(mc_s, 20, "difference"), 3)` above random removal). In the data without an effect they
+  found nothing (adjusted *p* for compression `r fp(val(mc_null, "all_raters", "compression", 5, "p_adjusted_over_k"))`).
+- **Shift or compression?** Ratings are right-skewed (`r pct(1)` are 1s, `r pct(2)` 2s, only
+  `r pct(7)` 7s), so "lower" does not mean "compressed": a downward shift moves most ratings toward
+  the bottom end. I therefore split each rater's actions into thirds by predicted rating. Calibration
+  predicts that early ratings are lower for strong actions and *higher* for weak ones. A pure shift
+  lowers both.
+- **Rule set in advance.** A burn-in is justified only if early ratings differ (step 1) **and**
+  dropping them improves the model more than dropping random ratings (step 2).
+
+## Results
+
+```{r}
+#| label: fig-first-k
+#| fig-cap: "How the first k ratings deviate from the model, compared with how the same raters' later ratings deviate from it, over the whole sequence (left) and within sessions (right). Each point is (mean deviation in the first k ratings) minus (mean deviation in the later ratings). Deviations: shift = observed minus predicted rating (scale points); top-category use = rating in the rater's top 10% of categories (1/0) minus its predicted probability (proportion; 0.03 = 3 percentage points); extremity = distance from the rater's median minus its predicted distance (scale points); dependence on previous = slope of the deviation on the previous rating (scale points per scale point). 0 = first ratings deviate from the model as much as later ones. Grey: range expected without any order effect (central 95% of shuffled orders)."
+#| fig-width: 7.5
+#| fig-height: 6
+lab <- c(shift = "Shift\n(scale points)", top_share = "Top-category use\n(proportion)",
+         extremity = "Extremity\n(scale points)", contrast = "Dependence on\nprevious (slope)")
+d <- bind_rows(fk %>% filter(sample == "all_raters") %>% mutate(level = "Whole sequence"),
+               sk %>% filter(sample == "all_sessions") %>% mutate(level = "Within session")) %>%
+  filter(statistic %in% names(lab)) %>%
+  mutate(statistic = factor(lab[statistic], lab), level = factor(level, c("Whole sequence", "Within session")),
+         k = factor(k, sort(unique(k))))
+ggplot(d, aes(k, difference, group = 1)) +
+  geom_ribbon(aes(ymin = null_q025, ymax = null_q975), fill = "grey85") +
+  geom_hline(yintercept = 0, linetype = 2, colour = "grey50") +
+  geom_line(colour = "#2E6E9E") + geom_point(colour = "#2E6E9E", size = 1.6) +
+  facet_grid(statistic ~ level, scales = "free") +
+  labs(x = "k (first k ratings vs. later ratings)", y = "First k minus later ratings") +
+  theme_bw(base_size = 10) + theme(panel.grid.minor = element_blank())
+```
+
+**Whole sequence.** The first 5 ratings of a rater are slightly lower than the same
+rater's later ratings (`r A("shift", 5)` scale points, adjusted *p* `r Ap("shift")`) and depend more on the previous
+rating (`r A("contrast", 5)`, *p* `r Ap("contrast")`). Beyond that, the predicted pattern does not
+appear: up to about rating 50, ratings are slightly *more* extreme than later ones
+(`r A("extremity", 30)` at *k* = 30, *p* `r Ap("extremity")`), not compressed.
+
+**Within sessions.** Here there is a short-lived effect. In the first 5 to 10 ratings of a
+session, raters rate lower than the same raters' later ratings (`r S("shift", 5)` scale points,
+*p* `r Sp("shift")`). They use the top categories less (`r S("top_share", 10)`, *p* `r Sp("top_share")`)
+and depend more on the previous rating (`r S("contrast", 5)`, *p* `r Sp("contrast")`). Extremity is
+lower as well (`r S("extremity", 10)`, *p* `r Sp("extremity")`), but since raters' medians lie
+around 2 to 3, this mostly reflects fewer high ratings, not ratings pulled toward the middle. The
+compression slope, the one measure that a shift does not affect, is not reliably different
+(`r S("compression", 5)`, *p* `r Sp("compression")`). The pattern also holds in later sessions alone.
+After about 20 to 30 ratings of a session, no difference remains. Noise (unexplained variation) is
+not higher at the start.
+
+```{r}
+#| label: tbl-shift
+#| tbl-cap: "First k ratings of a session minus later ratings of the same raters (p from 5,000 shuffles of the order within raters). Residual rows: mean of (observed minus predicted rating) in the first k ratings minus the same mean in later ratings, in scale points, separately for thirds of each rater's actions sorted by predicted rating. Share rows: raw share of the categories in the first k ratings minus the share in later ratings (no model involved; 0.05 = 5 percentage points)."
+sc %>% mutate(cell = sprintf("%s (%s)", f(difference), sub("^0", "", f(p, 3))), k = paste0("First ", k)) %>%
+  select(label, k, cell) %>% pivot_wider(names_from = k, values_from = cell) %>%
+  rename(` ` = label) %>% kable(align = "lrr")
+```
+
+**It is a shift, not compression.** In the first 5 ratings of a session, weak and strong actions
+are both rated lower (weakest third: `r SCt("resid_low_predicted", 5)`; strongest third:
+`r SCt("resid_high_predicted", 5)`). Over the first 10 ratings, the lowering is concentrated in the
+strong actions (strongest third: `r SCt("resid_high_predicted", 10)`; weakest third: `r SCt("resid_low_predicted", 10)`).
+Ratings of 1–2 become more frequent (first 5: `r SCt("share_rating_1_2", 5)`) and ratings of
+5–7 less frequent (`r SCt("share_rating_5_7", 5)`), while the share of 1s does not change
+(`r SCt("share_rating_1", 5)`). Weak actions are never rated *higher* early, as calibration would
+predict. So at the start of a session raters are somewhat harsher and hold back on high ratings,
+but they do not compress toward the middle.
+
+```{r}
+#| label: tbl-refits
+#| tbl-cap: "Empirical reliability after dropping the first k ratings versus dropping the same number of random ratings (mean of 100 refits). p: share of random refits at least as extreme (two-sided)."
+row <- function(s, lev, ks) s %>% filter(metric == "empirical_reliability", k %in% ks) %>%
+  transmute(`Dropped` = lev, k, `Ratings removed` = format(ratings_removed, big.mark = ","),
+            `Raters left` = n_raters, `First k dropped` = f(first, 3), `Random dropped` = f(random_mean, 3),
+            p = sub("^0", "", f(p_rank, 3)))
+kable(bind_rows(row(summ, "first k per rater", c(5, 10, 20, 50, 100)),
+                row(s_summ, "first k per session", c(5, 10, 20))), align = "llrrrrr")
+```
+
+**Dropping the first ratings does not help.** With all ratings, reliability is
+`r f(full$empirical_reliability, 3)` (`r f(s_full$empirical_reliability, 3)` without the batch
+ratings). Dropping the first *k* ratings is never clearly better than dropping random ratings
+(@tbl-refits; all *p* > .05), neither per rater nor per session. It only costs data: a burn-in of 50
+ratings per rater would remove `r format(summ$ratings_removed[summ$k == 50][1], big.mark = ",")`
+ratings and `r full$n_raters - summ$n_raters[summ$k == 50][1]` raters. The session-start shift is
+real (the dropped first 5 ratings of a session are on average
+`r f(-s_summ$difference[s_summ$metric == "common_oos_shift" & s_summ$k == 5], 2)` scale points
+lower than dropped random ratings), but it is too small to matter for the scores.
+
+## Implications
+
+- **No burn-in for this paper.** By the rule set in advance, neither dropping the first ratings of a
+  rater nor of a session is justified. We keep all ratings, and I would report the analysis briefly
+  as a robustness check (Method or Supplement).
+- **What the paper could say.** For about 5 to 10 ratings at the start of each session, raters are
+  somewhat harsher and hold back on high ratings. This is only partly what the calibration literature
+  describes: there is no compression toward the middle, because weak actions are not rated higher.
+  Either way, it does not affect reliability or the action scores.
+- **For future studies.** The effect is tied to the start of a *session*, not to the start of the
+  study, so two familiarisation actions at the very beginning do not address it. A few warm-up actions
+  at the start of every session (not scored), or a random action order per rater so that no action is
+  systematically rated at session starts, would be the cheap fix.
+- **Limits.** The analysis ran on the data before R37 was excluded (`r format(full$n_ratings, big.mark = ",")`
+  ratings, `r full$n_raters` raters); I did not rerun it on the current data. Sessions rest on a one-hour
+  gap, and there are only about a hundred session starts.
+  There was no method check at session level. Part of the random refits for large *k* stopped at the
+  iteration limit; restricting the comparison to converged refits gives the same result.
+
+To discuss: is the robustness check worth a sentence in the Method section, or does it belong only
+in the Supplement? Should we add per-session warm-up actions to the protocol for the next data collection?

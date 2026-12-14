@@ -1,0 +1,15 @@
+01 position: 10856 ratings, 34 raters, 3843 products; empirical reliability 0.7056
+  wrote results/data/rating_residuals.csv
+  10054 of 10856 ratings have a leave-one-rater-out prediction (product rated by >= 2 raters)
+  wrote results/position_bins.csv
+  wrote results/position_bins_vs_late.csv
+  wrote results/position_first_k.csv
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+  wrote results/position_model.csv
+  wrote results/position_by_rater.csv
+01 position: done

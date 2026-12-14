@@ -1,0 +1,37 @@
+group_var,group,variable,n,mean,sd,median,min,max
+Gender,Female,Age (years),5,28.4,5.176871642217914,27.0,23.0,37.0
+Gender,Female,Soccer player (years),5,14.2,8.613942186943213,16.0,0.0,23.0
+Gender,Female,Soccer coach (years),5,4.0,4.06201920231798,3.0,0.0,10.0
+Gender,Female,Watching soccer (years),5,15.2,8.983317872590284,18.0,0.0,23.0
+Gender,Female,"Player, other sports (years)",4,10.0,15.556349186104045,3.5,0.0,33.0
+Gender,Female,"Coach, other sports (years)",4,4.75,7.088723439378913,2.0,0.0,15.0
+Gender,Male,Age (years),34,28.735294117647058,9.113123482530188,27.0,21.0,69.0
+Gender,Male,Soccer player (years),34,15.911764705882353,8.125409629054323,16.0,0.0,30.0
+Gender,Male,Soccer coach (years),34,3.5,5.235369223759764,2.0,0.0,28.0
+Gender,Male,Watching soccer (years),34,17.794117647058822,10.34196925086029,17.0,1.0,60.0
+Gender,Male,"Player, other sports (years)",22,3.8181818181818183,6.514718600335585,0.0,0.0,19.0
+Gender,Male,"Coach, other sports (years)",22,0.7727272727272727,2.543559900945321,0.0,0.0,10.0
+Coaching licence,C,Age (years),6,29.0,7.92464510246358,28.0,22.0,44.0
+Coaching licence,C,Soccer player (years),6,15.333333333333334,7.2571803523590805,15.0,5.0,26.0
+Coaching licence,C,Soccer coach (years),6,2.3333333333333335,1.632993161855452,2.5,0.0,4.0
+Coaching licence,C,Watching soccer (years),6,14.5,7.00713921654194,15.5,1.0,20.0
+Coaching licence,C,"Player, other sports (years)",6,1.6666666666666667,4.0824829046386295,0.0,0.0,10.0
+Coaching licence,C,"Coach, other sports (years)",6,0.0,0.0,0.0,0.0,0.0
+Coaching licence,B,Age (years),14,26.928571428571427,4.632066920505786,27.0,21.0,38.0
+Coaching licence,B,Soccer player (years),14,16.5,8.680216232684174,16.0,0.0,30.0
+Coaching licence,B,Soccer coach (years),14,4.071428571428571,2.05554730553075,4.0,1.0,7.0
+Coaching licence,B,Watching soccer (years),14,17.5,7.920275830472651,18.0,5.0,30.0
+Coaching licence,B,"Player, other sports (years)",7,0.14285714285714285,0.3779644730092273,0.0,0.0,1.0
+Coaching licence,B,"Coach, other sports (years)",7,0.0,0.0,0.0,0.0,0.0
+Coaching licence,A,Age (years),2,51.0,25.45584412271571,51.0,33.0,69.0
+Coaching licence,A,Soccer player (years),2,20.5,12.020815280171307,20.5,12.0,29.0
+Coaching licence,A,Soccer coach (years),2,19.0,12.727922061357855,19.0,10.0,28.0
+Coaching licence,A,Watching soccer (years),2,42.5,24.748737341529164,42.5,25.0,60.0
+Coaching licence,A,"Player, other sports (years)",2,5.0,7.0710678118654755,5.0,0.0,10.0
+Coaching licence,A,"Coach, other sports (years)",2,0.0,0.0,0.0,0.0,0.0
+Coaching licence,(missing),Age (years),17,27.41176470588235,5.810107825262494,27.0,22.0,44.0
+Coaching licence,(missing),Soccer player (years),17,14.588235294117647,8.000459545624643,16.0,0.0,26.0
+Coaching licence,(missing),Soccer coach (years),17,1.7647058823529411,3.509441048171095,0.0,0.0,11.0
+Coaching licence,(missing),Watching soccer (years),17,15.529411764705882,7.238073354308654,17.0,0.0,30.0
+Coaching licence,(missing),"Player, other sports (years)",11,9.363636363636363,10.828413801409026,6.0,0.0,33.0
+Coaching licence,(missing),"Coach, other sports (years)",11,3.272727272727273,5.217104735212992,0.0,0.0,15.0

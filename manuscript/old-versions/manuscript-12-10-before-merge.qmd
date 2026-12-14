@@ -1,0 +1,706 @@
+---
+title: "How many ratings does a creative football action need? Reliability and rater differences in sparse creativity ratings"
+shorttitle: "Ratings needed for creative football actions"
+author:
+  - name: "Maximilian Klemp"
+    orcid: 0000-0003-4466-8136
+    email: maxklemp92@gmail.com
+    corresponding: true
+    affiliations:
+      - ref: dshs
+  - name: "Daniel Memmert"
+    orcid: 0000-0002-3406-9175
+    affiliations:
+      - ref: dshs
+affiliations:
+  - id: dshs
+    name: "German Sport University Cologne"
+    department: "Institute of Exercise Training and Sport Informatics"
+    city: "Cologne"
+    country: "Germany"
+abstract: |
+  How many ratings are needed to obtain reliable creativity scores for situated football actions, and how do rater differences affect scores when raters assess different actions? We analysed 11,600 CAT-style ratings of 3,666 actions by 41 raters on a 7-point scale in a sparse, connected design (median three ratings per action). We examined agreement between individual ratings, the reliability of scores from a graded response model, rater parameters and the consequences of alternative scoring models. Krippendorff's ordinal α was .385 (95% bootstrap CI pending); the empirical reliability of the obtained scores was .731, compared with .980 for a hypothetical complete panel. In simulations under the fitted model (parameters treated as known), mean reliability rose from .505 for one rating to .818 for four, the smallest number reaching .80. Raters differed in severity, category use and discrimination, with considerable uncertainty in some parameter estimates. AIC favoured the graded response model, BIC the rating-scale model; rank agreement with the GRM was highest for the generalized partial credit model (Kendall’s τ-b = .951–.973 across rating-count groups), but lower for more constrained models and raw means. These findings underscore the distinction between the reliability of the scores actually used and agreement or consistency in a panel. Four ratings constitute a conditional benchmark for this rater pool, scale, model and criterion, rather than a universal requirement.
+
+keywords: [creative actions, consensual assessment technique, judge response theory, creativity assessment, rater heterogeneity, reliability, sparse ratings, football]
+format:
+  #wordcount-pdf: default
+  #docx:
+  #  number-sections: false
+  pdf:
+    keep-tex: true  # .tex (+ _files/ figures) kept for submission as an editable file
+    documentclass: article
+    number-sections: false
+    mainfont: "Linux Libertine O"  # has Greek glyphs (tau, theta, chi in table headers)
+    include-in-header:
+      text: |
+        \usepackage{xcolor}
+        \usepackage{soul}
+        \sethlcolor{yellow}
+        \usepackage[normalem]{ulem}
+        \AtBeginDocument{%
+          \renewcommand{\criticmarkupadd}[1]{{\color{blue}\uline{#1}}}%
+          \renewcommand{\criticmarkuprm}[1]{{\color{red}\sout{#1}}}%
+        }
+filters:
+  - critic-markup
+  - mark-highlight.lua
+  - quarto  # cross-references are resolved before citeproc runs
+  - narrative-and.lua  # runs citeproc itself, then "and" in narrative citations (APA)
+citeproc: false
+bibliography:
+  - /home/max/drive/phd_library.bib
+csl: /home/max/drive/utils/csl/apa-7th-edition.csl
+jupyter: python3
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+#| include: false
+# Result values for the running text. Every inline expression `{python} name` in this
+# manuscript is defined here and read from the result files of the analysis pipeline, so the
+# text follows the results at each render. `quarto render manuscript.qmd` uses the project
+# environment: _environment (next to _quarto.yml) sets QUARTO_PYTHON to ../.venv/bin/python.
+# Not covered: the abstract (YAML is not executed), values inside math, and design constants.
+from pathlib import Path
+import pandas as pd
+
+RES = Path("../data-analysis/creativity-ratings-psychometrics/results")
+
+def kv(path):  # two-column quantity/value file -> dict
+    d = pd.read_csv(RES / path, dtype=str)
+    return dict(zip(d.iloc[:, 0], d.iloc[:, 1]))
+
+MINUS = "−"
+def num(x):  # integer with thousands separator
+    return f"{int(round(float(x))):,}"
+def dec(x, d):  # fixed decimals, leading zero kept
+    return f"{float(x):,.{d}f}".replace("-", MINUS)
+def val(x, d=3):  # fixed decimals, no leading zero below one (.731, −.199)
+    t = f"{abs(float(x)):,.{d}f}"
+    t = t[1:] if t.startswith("0.") else t
+    return (MINUS if float(x) < 0 and float(t.replace(",", "") or 0) != 0 else "") + t
+def pct(x, d=1):  # proportion -> percentage
+    return f"{100 * float(x):.{d}f}%"
+def rng(a, b, d=3):
+    return f"{val(a, d)}–{val(b, d)}"
+WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
+         "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
+def word(n, cap=False):  # number word up to twenty, digits above
+    n = int(float(n))
+    w = WORDS[n] if 0 <= n <= 20 else f"{n:,}"
+    return w.capitalize() if cap else w
+def day(iso):  # 2026-12-09 -> 9 December 2026
+    t = pd.Timestamp(iso)
+    return f"{t.day} {t.month_name()} {t.year}"
+
+# --- design and data preparation ---------------------------------------------------------
+ds = kv("main/design_summary.csv")
+nrs = kv("supplement/nonrecognition_summary.csv")
+cl = pd.read_csv(RES / "tables/cleaning_log.csv").set_index("step")
+n_ratings, n_products, n_raters = num(ds["n_ratings"]), num(ds["n_products"]), num(ds["n_raters"])
+n_matches = num(nrs["matches_in_analysis_sample"])
+per_rater_min, per_rater_max = num(ds["ratings_per_rater_min"]), num(ds["ratings_per_rater_max"])
+per_product_mean = dec(ds["ratings_per_product_mean"], 3)
+per_product_median = num(ds["ratings_per_product_median"])
+per_product_range = f"{num(ds['ratings_per_product_min'])}–{num(ds['ratings_per_product_max'])}"
+per_product_harmonic = dec(ds["ratings_per_product_harmonic_mean"], 3)
+n_single = num(ds["products_with_1_rating"])
+matrix_fill = val(ds["matrix_fill"])
+pairs_total, pairs_no_overlap = num(ds["rater_pairs_total"]), num(ds["rater_pairs_without_overlap"])
+overlap_median_word = word(ds["rater_pairs_overlap_median"])
+gaps_word = word(ds["raters_with_category_gaps"], cap=True)
+n_excluded_raters = len(ds["raters_excluded"].split(";"))
+excluded_raters_word = word(n_excluded_raters, cap=True)
+ratings_excluded = num(ds["ratings_excluded"])
+n_raters_cleaned = num(int(ds["n_raters"]) + n_excluded_raters)
+n_severities = num(int(ds["n_raters"]) - 1)
+dup_pairs = num(ds["duplicate_pairs_resolved_in_00"])
+dup_entries = num(cl.loc["resolve_duplicates", "n_rows_affected"])
+exported_rows, submitted_rows = num(nrs["exported_rows"]), num(nrs["submitted_rows"])
+rows_excluded_types = num(nrs["rows_excluded_event_types"])
+actions_submitted, matches_submitted = num(nrs["actions_submitted"]), num(nrs["matches_submitted"])
+flags = num(nrs["flags"])
+flags_share = pct(int(nrs["flags"]) / int(nrs["submitted_rows"]))
+n_cleaned = num(cl.loc["resolve_duplicates", "n_rows_after"])
+first_submission, last_submission = day(nrs["first_submission_date"]), day(nrs["last_submission_date"])
+only_flagged, only_flagged_2 = num(nrs["actions_only_flagged"]), num(nrs["actions_only_flagged_at_least_2_rows"])
+match_flag_median = pct(nrs["match_proportion_median"])
+matches_20, matches_20_high = num(nrs["matches_at_least_20_rows"]), num(nrs["matches_at_least_20_rows_more_than_25pct_flagged"])
+match_flag_max = pct(nrs["match_proportion_max_at_least_20_rows"])
+match_max_flags, match_max_rows = num(nrs["match_max_flags"]), num(nrs["match_max_submitted_rows"])
+rater_flag_median = pct(nrs["retained_rater_proportion_median"])
+rater_flag_min = f"{100 * float(nrs['retained_rater_proportion_min']):.1f}".removesuffix(".0")
+rater_flag_max = pct(nrs["retained_rater_proportion_max"])
+
+# --- action sample -----------------------------------------------------------------------
+zone = pd.read_csv(RES / "tables/action_sample_provenance_type_by_zone.csv").set_index("type")
+lay = pd.read_csv(RES / "tables/action_sample_provenance_layers.csv").set_index("layer")
+eet = pd.read_csv(RES / "tables/excluded_event_types_summary.csv")
+pilot = lay.index.str.startswith("A:")
+n_pilot = num(lay.loc[pilot, "products"].sum())
+n_stratified = num(lay.loc[~pilot & (lay.index != "All"), "products"].sum())
+n_type = {t: num(zone.loc[t, "products"]) for t in zone.index}
+n_final_third = num(zone.loc["All", "final third"])
+share_final_third = f"{zone.loc['All', '% in final third']:.1f}%"
+excluded_type_actions, excluded_type_rows = num(eet["actions"].sum()), num(eet["submitted_rows"].sum())
+
+# --- GRM: fit, reliability, precision ----------------------------------------------------
+conv = pd.read_csv(RES / "supplement/convergence.csv").iloc[0]
+grm_iterations = num(conv["iterations"])
+fr = pd.read_csv(RES / "supplement/fit_model_reference_summary.csv").set_index("diagnostic")
+fit_flag_obs = num(fr.loc["raters_flagged_infit_or_outfit", "observed"])
+fit_flag_mean = dec(fr.loc["raters_flagged_infit_or_outfit", "simulated_mean"], 1)
+fit_flag_range = f"{num(fr.loc['raters_flagged_infit_or_outfit', 'simulated_q025'])}–{num(fr.loc['raters_flagged_infit_or_outfit', 'simulated_q975'])}"
+q3_obs, q3_mean = val(fr.loc["mean_q3", "observed"]), val(fr.loc["mean_q3", "simulated_mean"])
+q3_low, q3_high = val(fr.loc["mean_q3", "simulated_q025"]), val(fr.loc["mean_q3", "simulated_q975"])
+q3_pairs_obs = num(fr.loc["q3_pairs_flagged", "observed"])
+q3_pairs_mean = dec(fr.loc["q3_pairs_flagged", "simulated_mean"], 1)
+q3_pairs_range = f"{num(fr.loc['q3_pairs_flagged', 'simulated_q025'])}–{num(fr.loc['q3_pairs_flagged', 'simulated_q975'])}"
+sens = pd.read_csv(RES / "supplement/sensitivity_rater_exclusion.csv", dtype=str).set_index("quantity")["all_raters"]
+sens_raters, sens_ratings, sens_products = num(sens["n_raters"]), num(sens["n_ratings"]), num(sens["n_products"])
+ro = pd.read_csv(RES / "supplement/reliability_overview.csv").set_index("index")
+rel_empirical = val(ro.loc["GRM: empirical marginal reliability", "value"])
+rel_full_panel = val(ro.loc["GRM: model-based marginal reliability", "value"])
+ka = pd.read_csv(RES / "supplement/krippendorff_alpha.csv").iloc[0]
+kripp_alpha, kripp_units = val(ka["alpha"]), num(ka["n_pairable_units"])
+pdd = kv("supplement/parameter_draw_diagnostics.csv")
+draws_accepted, draws_rejected = num(pdd["draws_accepted"]), num(pdd["draws_rejected"])
+draws_rejected_share = pct(pdd["share_rejected"])
+proj = pd.read_csv(RES / "main/reliability_projection.csv").set_index("k")
+rel_k = {k: val(proj.loc[k, "empirical"]) for k in proj.index}
+rel_k4_low, rel_k4_high = val(proj.loc[4, "empirical_q025"]), val(proj.loc[4, "empirical_q975"])
+mr = pd.read_csv(RES / "supplement/reliability_min_ratings.csv").set_index("design")
+rel_topup, rel_actual = val(mr.loc["min_4", "empirical"]), val(mr.loc["actual", "empirical"])
+ratings_added = num(mr.loc["min_4", "n_ratings_added"])
+rp_all = pd.read_csv(RES / "supplement/product_scores.csv")["rel_post"]
+rel_post_median = val(rp_all.median())
+rel_post_q1, rel_post_q3 = val(rp_all.quantile(.25)), val(rp_all.quantile(.75))
+rbn = pd.read_csv(RES / "main/reliability_by_n_ratings.csv").set_index("n_ratings")
+psd_n1, psd_n4 = val(rbn.loc[1, "psd_mean"]), val(rbn.loc[4, "psd_mean"])
+
+# --- raters ------------------------------------------------------------------------------
+rpm = pd.read_csv(RES / "supplement/rater_parameters_by_model.csv")
+sev = rpm[(rpm["model"] == "M1_RSM") & (rpm["parameter"] == "b_rater")].set_index("rater_id")["estimate"]
+sev_min, sev_max = val(sev.min()), val(sev.max())
+sev_min_id, sev_max_id = sev.idxmin(), sev.idxmax()
+sev_span = val(sev.max() - sev.min())
+rp = pd.read_csv(RES / "main/rater_parameters.csv").set_index("rater_id")
+a_min_id, a_max_id, a_se_max_id = rp["a"].idxmin(), rp["a"].idxmax(), rp["a_se"].idxmax()
+a_min, a_min_se = val(rp.loc[a_min_id, "a"]), val(rp.loc[a_min_id, "a_se"])
+a_max, a_max_se = val(rp.loc[a_max_id, "a"]), val(rp.loc[a_max_id, "a_se"])
+a_se_max = val(rp["a_se"].max(), 2)
+ric = pd.read_csv(RES / "main/rater_information_ci.csv").set_index("rater_id")
+i_min_id, i_max_id = ric["info_weighted_area"].idxmin(), ric["info_weighted_area"].idxmax()
+i_min, i_min_low, i_min_high = (val(ric.loc[i_min_id, c]) for c in ["info_weighted_area", "info_ci_low", "info_ci_high"])
+i_max, i_max_low, i_max_high = (val(ric.loc[i_max_id, c]) for c in ["info_weighted_area", "info_ci_low", "info_ci_high"])
+tdi = pd.read_csv(RES / "supplement/transformed_draw_information_sensitivity.csv")["width_ratio_transformed_to_accepted"]
+width_ratio_median, width_ratio_range = val(tdi.median(), 2), rng(tdi.min(), tdi.max(), 2)
+share_imputed = pct(pd.read_csv(RES / "supplement/rater_fit.csv")["share_cells_imputed"].iloc[0])
+ca = pd.read_csv(RES / "supplement/cronbach_alpha.csv").iloc[0]  # pairwise-covariance variant
+pairwise_removed = num(len(ca["raters_removed"].split(";")))
+pairwise_boot_failed = num(ca["n_boot_failed"])
+
+# --- model comparison and score ordering -------------------------------------------------
+mf = pd.read_csv(RES / "main/model_fit.csv").set_index("model")
+bic_grm_m1 = dec(mf.loc["GRM", "BIC"] - mf.loc["M1_RSM", "BIC"], 1)
+bic_grm_m2 = dec(mf.loc["GRM", "BIC"] - mf.loc["M2_PCM", "BIC"], 1)
+lr = pd.read_csv(RES / "supplement/lr_tests.csv")
+lr_m1m2, lr_m2m3 = lr.iloc[0], lr.iloc[1]
+lr_m1m2_x2, lr_m1m2_df, lr_m2m3_df = dec(lr_m1m2["X2"], 2), num(lr_m1m2["df"]), num(lr_m2m3["df"])
+so = pd.read_csv(RES / "main/score_ordering_common.csv")
+so = so[so["n_ratings_group"] != "all"]
+def so_range(model, col):
+    x = so.loc[so["comparison"] == model, col]
+    return x.min(), x.max()
+tau = {m: rng(*so_range(m, "kendall_tau_b")) for m in so["comparison"].unique()}
+rev = {m: f"{val(so_range(m, 'share_strict_reversal')[0])} to {val(so_range(m, 'share_strict_reversal')[1])}"
+       for m in so["comparison"].unique()}
+rev_pct = {m: f"{100 * so_range(m, 'share_strict_reversal')[0]:.0f}–{100 * so_range(m, 'share_strict_reversal')[1]:.0f}%"
+           for m in so["comparison"].unique()}
+cs = pd.read_csv(RES / "supplement/common_support_model_fit.csv").iloc[0]
+cs_raters, cs_ratings, cs_products = num(cs["n_raters"]), num(cs["n_ratings"]), num(cs["n_products"])
+csm = pd.read_csv(RES / "supplement/common_support_m1_software.csv")
+cs_ll_sirt, cs_ll_mirt = dec(csm.loc[0, "logLik"], 3), dec(csm.loc[1, "logLik"], 3)
+cs_ll_diff = val(abs(csm.loc[1, "logLik_minus_sirt"]))
+```
+
+# Introduction
+
+When creativity researchers compare products, the conclusions they draw depend on how those products are assessed. Although creativity is commonly defined in terms of originality and effectiveness [@stein1953; @runco2012], a definition alone does not specify how to measure these qualities [@barbot2019]. One widely used approach to product assessment is to draw on the judgements of others [@paca2019]. The consensual assessment technique [CAT; @amabile1982; @hennessey2011; @kaufman2024] relies on independent judgements by raters familiar with the relevant domain, allowing creativity to be evaluated without prescribing an explicit scoring rubric. Yet even raters familiar with the same domain may assign different scores to the same products while broadly agreeing on their relative creativity. Combining their judgements can yield more consistent scores than relying on any single rater [@amabile1982]. This raises a fundamental question for the design of creativity assessments: how many judgements are needed to obtain sufficiently reliable scores?
+
+To address this question, we examine the assessment of situated motor actions, using individual football actions as a case. We investigate how many ratings are needed per action, how raters differ in their judgements and how these differences affect the scores obtained. In doing so, we aim to extend empirical guidance on the design of subjective creativity assessments to creative products that emerge through action in dynamic environments.
+
+## How many ratings are enough?
+
+The answer depends on more than the size of the rating panel. As @amabile1982 noted, the reliability of an aggregated rating depends on both the correspondence between individual raters and the number of raters contributing to the score. A large panel can thus yield a highly consistent aggregate despite considerable disagreement between individual raters. Cronbach's alpha, commonly used in CAT studies to quantify the consistency of aggregated ratings, reflects this dependence on panel size. Moreover, consistency does not establish the validity of the resulting scores: @kaufman2008a reported an alpha of .94 for a panel of 106 novices judging poems, although their aggregated judgements correlated only .22 with those of experts. The distinction between agreement, aggregate consistency and the precision of the scores used in subsequent analyses is therefore important when designing creativity assessments [@cseh2019; @stefanic2015; @barth2021].
+
+Empirical guidance on rating design varies considerably across assessment settings. While five to ten raters are commonly recommended for the CAT [@kaufman2008], a review of 84 studies of subjective creativity assessment found considerable variation in the domains, rater populations and scales employed, with panel sizes ranging from two to 850 [@long2022]. Generalizability studies have shown that relatively few raters may suffice when assessing individuals across divergent-thinking responses [@silvia2008] or captions [@kaufman2007], but the number of tasks [@hass2018; @vanhooijdonk2022] and the nature of those tasks [@long2015] also influence the reliability of person-level scores. Studies concerned with the assessment of individual products have reported different requirements, depending on the products and raters: panels of ten novices did not achieve the consistency of expert panels for poems [@kaufman2008a] or for short stories and engineering designs [@kaufman2013], while studies of non-expert judgements suggested seven or more raters for fashion outfits [@barth2021] and ten to fifteen for design products [@terai2026].
+
+More recently, @forthmann2025 used a model-based simulation to investigate the number of ratings needed to score individual alternate-uses responses in incomplete rating designs. Four ratings per response were sufficient, on average, to exceed a correlation of .80 between estimated and simulated true scores. This criterion corresponds to a squared correlation of .64, which the authors define as reliability, rather than a reliability of .80 [@forthmann2025, p. 7]. As these studies illustrate, published recommendations concern different objects of measurement, rater populations and reliability criteria (see @tbl-rater-number-literature in the supplement). In particular, evidence on the reliability of person-level scores aggregated across several responses cannot be transferred directly to scores for individual products. Evidence on the number of ratings needed must therefore be relevant to the products and rating procedures under investigation [@cseh2019; @vanhooijdonk2022].
+
+## Assessing situated creative actions
+
+Much of the available evidence on rating design concerns verbal products, including divergent-thinking responses [@silvia2008; @forthmann2025], poems [@kaufman2008a], short stories [@kaufman2013] and captions [@kaufman2007], or relatively static nonverbal products, including collages [@amabile1982], engineering designs [@kaufman2013] and fashion outfits [@barth2021]. Creativity assessment beyond verbal and static products is nevertheless well established. The CAT and related procedures have been applied to musical compositions [@hickey2001; @stefanic2015] and group musical performances [@stefanic2015], drawings [@dollinger2005] and video-recorded choreographies [@clements2018]. What remains less well understood is how to design reliable assessments of individual creative actions produced in response to changing constraints in dynamic, time-constrained environments. Football provides a particularly relevant setting in which to investigate this problem.
+
+Unlike a verbal idea or a static artefact, a football action is an embodied solution to a situated problem. Creative motor actions emerge from the interaction of performers with their environment [@orth2017; @vaughan2019; @rasmussen2019]. In competitive football, this environment is constantly changing: players generate and select action options under time constraints and must process substantial amounts of information within a short period [@raab2007; @memmert2011b]. An action's originality and effectiveness must consequently be interpreted in relation to the situation in which it was performed, including the positions and behaviour of teammates and opponents and the alternatives available to the player. When judging video footage, raters interpret the action in light of the context visible in the clip; the time pressure characterises the production of the action, not necessarily its assessment. Football actions thus combine characteristics that distinguish them from many of the products for which psychometric design recommendations have been established. Whether recommendations from those settings are transferable to such actions remains an empirical question.
+
+The distinction between generating an idea and realising it in action also matters for what creativity assessments measure. Taxonomies of creativity assessment distinguish between the creative process (how creative outcomes are generated) and the creative product (the outcomes themselves) [@rhodes1961; @batey2012]. Divergent-thinking tasks typically assess creative potential by eliciting multiple ideas in response to a prompt [@reiterpalmon2019]. Although the ideas generated can themselves be evaluated as creative products, they do not necessarily tell us how creatively a person acts in a real situation. In sport, much research has operationalised creativity through divergent thinking [@safardilha2019], for example by asking players to generate solutions to video-based game situations [@memmert2013; @roca2018] or by assessing behaviour across controlled game tests [@memmert2010]. In a field experiment, @zahno2023 found that improvements in football-specific divergent thinking did not translate into more creative on-field actions, whereas motor-skill training yielded greater improvements in the creativity of executed actions. Independent judgements of actual behaviour therefore provide a way to investigate an aspect of creativity that cannot be assumed to be captured by idea-generation measures alone.
+
+Existing studies have used subjective ratings to assess creative football behaviour in match footage and competitive play [@kempe2018; @joode2023], as well as in controlled game situations [@memmert2010; @zahno2023; @zahno2024]. Several of these studies relied on small panels of coaches or trained raters and reported reliability for the particular panel employed [@kempe2018; @memmert2010; @joode2023; @zahno2023]. To our knowledge, however, empirical evidence on the number of ratings required to obtain sufficiently precise scores for individual football actions is still lacking. Establishing such evidence would extend the psychometric basis of creativity assessment to a class of dynamic, embodied and situated creative products that has already been studied substantively but for which rating-design requirements remain poorly understood.
+
+## Rating design and rater differences
+
+Assessing creative actions at scale makes this measurement problem particularly consequential. With thousands of actions to evaluate, having every rater judge every action may be impractical. In a sparse rating design, a pool of raters instead evaluates overlapping subsets of products, reducing individual workloads [for related approaches, see @primi2019; @forthmann2025; @goecke2024]. Under such a design, the size of the overall rater pool is no longer equivalent to the number of ratings contributing to each product score. Even a highly consistent panel, if considered as a whole, need not yield reliable scores for actions evaluated by only a few of its members. Consequently, agreement between individual ratings, aggregate consistency, reliability of the scores actually obtained and reliability under a hypothetical complete-panel design answer distinct questions.
+
+Sparse designs also make differences between raters particularly relevant. If raters differ in how leniently they judge creativity, actions rated by different subsets may receive different scores partly because of who evaluated them rather than because of differences in the underlying creativity of the actions [@primi2019; @myszkowski2019]. Raters may also differ in how they use the response categories and in how sharply their judgements differentiate between products of different creativity levels. The assessment-design question thus extends beyond how many ratings are collected to whether differences among the contributing raters should be accounted for when scoring products.
+
+Psychometric models for analysing ratings and accounting for rater differences are well established. These models differ in how flexibly they represent rater behaviour. Judge response theory [JRT; @myszkowski2019; @myszkowski2021] provides a framework for applying item response theory (IRT) to creativity judgements by treating raters as items and products as persons. Within the Rasch family, many-facet models allow rater severity to vary and can accommodate incomplete but connected rating designs [@linacre1989; @eckes2015]. The rating-scale formulation [@andrich1978] assumes a common category structure, whereas the partial credit formulation [@masters1982] allows raters to differ in how they use response categories. Both formulations nevertheless assume that raters discriminate equally between products of different creativity levels. The generalized partial credit model [@muraki1992] relaxes this further constraint by allowing discrimination to vary across raters. An alternative with comparable flexibility is the graded response model [@samejima1969], which models cumulative response probabilities rather than the relative probabilities of adjacent categories. Under this framework, the precision of a product score depends not only on the number of ratings but also on the measurement properties of the contributing raters. JRT has been applied to several creativity assessment settings [e.g., @barbot2023; @pellegrino2025; @myszkowski2025], including the planning of sparse rating designs [@forthmann2025; @goecke2024].
+
+Importantly, accounting for rater differences in a more flexible model does not necessarily yield substantially different product scores. For example, @pellegrino2025 found that conventional and rater-adjusted scores were highly similar in a divergent-thinking assessment with high rater agreement. Comparing these progressively less constrained models can help establish whether relaxing the assumptions improves model fit and whether greater flexibility has practical consequences for the resulting scores [@myszkowski2021]. These are complementary questions when developing rating-design recommendations for creative actions: the measurement properties of the individual ratings matter insofar as they affect the scores on which substantive creativity research depends.
+
+## The present study
+
+The present exploratory study investigates the measurement requirements of creativity ratings of individual football actions using `{python} n_ratings` ratings of `{python} n_products` actions by `{python} n_raters` raters in an incomplete but connected rating design. We use the term CAT-style ratings because the procedure was informed by the CAT but departed from some of its conventions and the raters' domain familiarity was not established (see Method). Our primary aim is to establish a conditional benchmark for the number of ratings needed to obtain reliable scores of individual actions. To contextualise this benchmark, we examine differences among raters and the consequences of alternative scoring models. The observed scores are examined alongside conventional agreement and consistency indices, and simulations are used to investigate the implications of alternative rating assignments. Three research questions guide the study:
+
+**RQ1 (number of ratings and reliability).** How reliable are the creativity scores obtained, and how many ratings per action are needed to achieve a target reliability under the fitted model?
+
+**RQ2 (rater differences).** How do raters differ in severity, category use, discrimination and measurement information, and how precisely can these differences be estimated?
+
+**RQ3 (model assumptions and consequences for scoring).** How well are different assumptions about rater behaviour supported by the data, and to what extent do estimated scores, rankings and reliability depend on the scoring model?
+
+By investigating these questions, the study contributes empirical guidance for the design of subjective creativity assessments of situated motor actions. More broadly, it illustrates why recommendations about rating design should be grounded in the reliability of the product scores that researchers actually use, rather than in the consistency or size of the overall rating panel alone. The focus is on measurement precision within the investigated rating setting, rather than on the validity of the creativity judgements themselves.
+
+# Method
+
+## Overview
+
+The present study analyses creativity ratings of individual football actions. In order to investigate reliability and rater effects when judging time-constrained nonverbal creative products, the Judge Response Theory (JRT) framework was adopted in an exploratory research design. Therefore, no confirmatory hypotheses were formulated. <!-- FI-15: If the study is subsequently registered, provide the repository, registration date and persistent identifier, and specify which data had already been collected or inspected and which analyses had already been conducted at registration. Distinguish retrospective registration from prospective registration of any remaining analyses. -->
+
+Raters independently judged video clips of football actions in a randomised order. We refer to these judgements as CAT-style ratings rather than conventional consensual assessment technique (CAT) ratings [@amabile1982; @hennessey2011] because raters were given a definition of creativity, the rating design was incomplete, and the domain familiarity required by the CAT was not established.
+
+The study was approved by the Ethics Committee of the German Sport University Cologne (248/2025). Raters were provided with a participant information sheet in PDF format within the rating application and gave informed consent by ticking a checkbox before submitting ratings.
+
+## Raters
+
+Raters were recruited on an ongoing basis over a period of more than one year through personal communication, social media advertisements, and announcements at university events and lectures. Recruitment was not restricted by predefined eligibility criteria, and no minimum level of football expertise was required. Raters received no financial compensation.
+
+Age, gender and self-reported sporting experience were recorded. As indicators of football-specific and broader sporting expertise, raters were asked about their experience watching, playing and coaching football and other sports, as well as their coaching qualifications. Recruitment was deliberately open to raters with varying levels of expertise to permit subsequent investigation of the relationship between expertise and rating behaviour. Previous experience with creativity assessment was not assessed. All raters received the same application-based familiarisation and definition of creativity (see Rating procedure), with no additional training. The present analyses examine rater differences but do not investigate expertise as an explanatory variable. The characteristics of the retained raters are reported in the Results.
+
+Raters who met the analytical inclusion criterion described below (Data preparation and final data) were retained for analysis. The retained raters contributed between `{python} per_rater_min` and `{python} per_rater_max` ratings each (@tbl-design-summary).
+
+## Products and stimulus material
+
+Each rated product was an individual football action corresponding to an event in the publicly available StatsBomb event data [@statsbomb2024]. We use *product* when referring to the unit of analysis and *action* when referring to the football content. Actions came from `{python} n_matches` matches of the men's and women's World Cups and European Championships, the men's Africa Cup of Nations and the men's Copa América (tournament editions 2020 to 2025). Eligible event types were passes, dribbles, shots, crosses, miscontrols and throw-ins.
+
+The stimulus pool was assembled in two phases. In a pilot phase (9–18 October 2025), actions were drawn at random without stratification. Inspection of the pilot ratings showed that actions judged as creative were very rare, and the pilot actions were mostly passes outside the attacking third. All further actions were therefore drawn by stratified random sampling, with the aim of including a broader range of potentially creative actions; creativity itself was not known at the time of selection. Actions were stratified first by event type, then by pitch zone (final third versus the rest of the pitch, in equal numbers within each type where available) and then in equal numbers per team. Where a stratum held too few events, all of them were taken. The pool was topped up twice with the same procedure and additional matches when raters had exhausted the available actions; the last top-up was restricted to passes, dribbles, shots and crosses. Pilot actions remained in the pool.
+
+The analysed sample comprises `{python} n_products` actions, `{python} n_pilot` from the pilot phase and `{python} n_stratified` from the stratified phase: `{python} n_type["Pass"]` passes, `{python} n_type["Dribble"]` dribbles, `{python} n_type["Shot"]` shots, `{python} n_type["Cross"]` crosses, `{python} n_type["Miscontrol"]` miscontrols and `{python} n_type["throwin"]` throw-ins, of which `{python} n_final_third` (`{python} share_final_third`) started in the final third. During the pilot phase, clips of five further event types (clearances, fouls won, dispossessions, interceptions and errors) were also presented. These `{python} excluded_type_actions` actions (`{python} excluded_type_rows` submitted observations) were excluded from all analyses because they were not part of the stimulus pool thereafter.
+
+[\[FILL IN (FI-2): state how matches were selected within the competitions if a rule is to be reported (not verifiable from the sampling code).\]]{.mark}
+
+Full-match television broadcast footage was obtained from Wyscout. The temporal offset between the event-data timestamps and the corresponding footage was annotated manually for each match. Individual clips were then extracted automatically using a standardised time window before and after the synchronised StatsBomb event timestamp. Clips retained the broadcast perspective, including the surrounding play and, where visible, the outcome of the action. Outcomes were not masked, both to retain the situational context and because the point at which an outcome becomes apparent varies across actions. Raters were nevertheless instructed to judge the intention or idea and expected probability of success rather than the actual outcome (see Rating procedure).
+
+[\[FILL IN FROM CLIP-GENERATION CODE (FI-2): specify the exact pre- and post-event time windows and resulting clip duration; verify the timestamp reference and offset annotation procedure (including period-specific offsets, if applicable), the treatment of clips near match boundaries, and the linkage between clips and event identifiers. Confirm whether any actions or clips were screened or excluded before presentation.\]]{.mark}
+
+<!-- AUTHOR: If video rights permit, include an example stimulus or screenshot of the rating interface in the Supplementary Material. Consider illustrating the contextual cues available for judging a pass or another action. Confirm permissions before reproducing footage or screenshots. -->
+
+## Rating procedure
+
+Submitted observations in the analysed export span `{python} first_submission` to `{python} last_submission`; the analysis used the data freeze of 10 December 2026. Ratings were collected using a browser-based, open-source application written in Streamlit (github.com/maxk92/streamlit-creativity-rating-app). The interface displayed the video clip, which played in a loop, together with metadata and a pitch sketch identifying the action. The order of the clips was randomised, familiarisation clips preceded the rating, and progress was saved per participant. [\[FILL IN: confirm recruitment start/end dates if different from the observed submission period (FI-32); number and content of familiarisation clips, whether practice ratings or feedback were provided, number of sessions per rater, typical or prescribed session length and breaks, and language version used; avoid unsupported statements on individual raters' timing (FI-21, FI-34). Specify the metadata and pitch information shown, and any playback controls or restrictions on viewing time.\]]{.mark}
+
+Before the familiarisation clips, raters read a definition of creativity, in German or English, which follows the standard definition of creativity as originality and effectiveness [@stein1953; @runco2012]. A creative football action was described as one that deviates from the norm, appears surprising and is potentially advantageous for one's own team. Raters were instructed to consider the intention or idea and expected probability of success rather than the actual outcome. The definition remained available throughout the rating procedure; its full wording is reproduced in the Supplementary Material (Definition of creativity shown to the raters). Providing a definition departs from the CAT procedure of giving raters no explicit criteria [@hennessey2011] and resembles the procedure used in trained-rater studies in sport [@kempe2018; @memmert2010]. [\[FILL IN: whether raters were explicitly instructed to judge the actions relative to one another, as in the CAT, or were given another frame of reference or no such instruction (FI-35). Confirm whether any additional standardised instructions were provided.\]]{.mark}
+
+Creativity was rated on a unipolar 7-point scale with verbal labels at the endpoints only: 1 ("not creative") and 7 ("very creative"). Seven response categories fall within the range recommended in the rating-scale literature [@preston2000; @lozano2008]. A unipolar scale was used to represent the amount of creativity rather than valence around a neutral point. The interface also displayed 7-point scales for technical correctness and aesthetic appeal, allowing the separation of these dimensions from creativity to be examined in subsequent work, as recommended by @amabile1982 for new tasks. Neither dimension is analysed here. An "action not recognised" option allowed raters to indicate that they could not identify the action. [\[FILL IN: presentation order of the three scales, whether this order was fixed or randomised, whether all three responses were mandatory, whether any additional labels or instructions were given for the other scales, and how selecting the non-recognition option affected the submission of ratings.\]]{.mark}
+
+## Rating design
+
+The same allocation algorithm was used for all raters, irrespective of recruitment channel. Actions were selected at random from the eligible pool, excluding actions the respective rater had already rated. Initially, no rating-count threshold was imposed. As data collection progressed, eligibility was restricted stepwise to actions with fewer than a specified number of ratings, first to increase the coverage of the stimulus pool and subsequently to increase the number of ratings per action. After preliminary JRT analyses became available, the threshold was increased to prioritise actions with fewer than three or four ratings. The eventual operational target was to obtain at least four ratings per action where feasible. Consequently, assignment was random within the eligible pool rather than necessarily across the entire stimulus pool at every stage of data collection. Each rater assessed only a subset of the products, resulting in an incomplete rating design.
+
+[\[FILL IN FROM ALLOCATION CODE (FI-4, FI-31): verify the exact random sampling procedure, threshold logic (including whether non-recognition or duplicate submissions counted towards the threshold), the periods when the threshold was active and the exact sequence of threshold settings, handling when no eligible actions remained, intended workloads and any common/benchmark set or deliberately planned overlap. Clarify whether allocation was dynamic at each request or in batches, whether raters could skip actions, choose when to stop or request further actions, and whether uncompleted assignments were recorded.\]]{.mark}
+
+<!-- AUTHOR: The operational rating-count target evolved during data collection and was informed by preliminary JRT results. The four-rating top-up simulation was selected following the rating-count projection; these are not independent confirmations of the four-rating benchmark. -->
+
+The realised design was sparse but connected: all retained raters and products belonged to one connected component. This provides the linking structure for joint calibration of rater parameters and product scores [@eckes2015], subject to the model's identification constraints and the adequacy of the available data. The realised rating counts and overlap are reported below and in @fig-design-ratings-per-product, @fig-overview-degree-distributions and @fig-overview-rater-overlap in the Supplementary Material.
+
+For marginal maximum likelihood estimation, we assume that the mechanism generating missing ratings is ignorable for inference about the model parameters. Random selection within the eligible pool supports this assumption for design-induced missingness, provided that eligibility and assignment did not depend on unobserved ratings in a way that would render the missingness non-ignorable. The rating-count restriction and random assignment do not establish ignorability for assigned actions that were not completed or could not be recognised, nor do they imply that the realised number of ratings per product was randomly determined. [\[FILL IN: confirm whether it is possible to distinguish unassigned rater–product pairs from assigned but uncompleted or unrecognised actions in the available records; describe any non-random assignment or completion mechanisms.\]]{.mark}
+
+## Data preparation and final data
+
+The raw export contained `{python} exported_rows` submitted observations. We first removed the `{python} rows_excluded_types` observations relating to the five event types presented only during the pilot phase (see Products and stimulus material), leaving `{python} submitted_rows` submitted observations relating to `{python} actions_submitted` actions from `{python} matches_submitted` matches. Before pseudonymisation, accounts belonging to the same person were unified, without removing observations. We then excluded `{python} flags` observations marked "action not recognised" (`{python} flags_share` of the `{python} submitted_rows` observations), one out-of-range rating and `{python} dup_entries` duplicate entries from `{python} dup_pairs` rater–product pairs, retaining the entry with the latest timestamp. All timestamps were parseable and no duplicate pair had a tied latest timestamp. Potential reasons for non-recognition include inaccuracies in the manually annotated synchronisation offsets, broadcast close-ups or graphical overlays (e.g. substitution announcements) obscuring the action, and rapid sequences of play in which the target action is difficult to identify despite the contextual information displayed in the application. After these steps, `{python} n_cleaned` ratings from `{python} n_raters_cleaned` raters remained. We summarised the non-recognition flags descriptively on the `{python} submitted_rows` submitted rows before further exclusion or deduplication, by action, match, recorded event type and retained rater (after account reconciliation). These rates refer to submitted observations, not to all assignments (see Supplementary Material, Data, design and rater exclusion). Further details of the account reconciliation and exclusions are provided in the Supplementary Material (Data, design and rater exclusion).
+
+[\[FILL IN (FI-22): clarify whether unsubmitted assignments can be distinguished from unassigned pairs in application records; verify the mechanisms behind non-recognition if documentation is available. The submitted-row summaries do not identify their causes.\]]{.mark}
+
+Raters with fewer than 15 valid ratings after cleaning were excluded as an operational inclusion criterion intended to mitigate estimation difficulties arising from very sparse rater data, given that the more flexible models could require up to seven parameters per rater. [\[FILL IN: actual rationale or source for the 15-rating threshold, when the threshold was selected, and whether alternative thresholds were considered (FI-23).\]]{.mark} `{python} excluded_raters_word` raters contributing `{python} ratings_excluded` ratings were excluded (@tbl-excluded-raters). One product had no remaining ratings and was excluded. The sensitivity of the estimated product scores to this exclusion was examined by refitting the primary scoring model with the excluded raters where estimation was possible (see Model adequacy in the Results).
+
+The final data comprised `{python} n_ratings` ratings of `{python} n_products` products from `{python} n_matches` matches by `{python} n_raters` raters (@tbl-design-summary). Responses on the original 1–7 scale were coded as 0–6 for model estimation. Products received a mean of `{python} per_product_mean` ratings (median `{python} per_product_median`, range `{python} per_product_range`, harmonic mean `{python} per_product_harmonic`); `{python} n_single` products received a single rating. The proportion of observed cells was `{python} matrix_fill`. Of the `{python} pairs_total` rater pairs, `{python} pairs_no_overlap` shared no products, and the median pairwise overlap was `{python} overlap_median_word` products. The product–rater graph had one connected component. `{python} gaps_word` raters did not use all seven categories, including R27, who did not use categories 5 and 7 on the original scale (@tbl-category-usage).
+
+M1 retained the full response scale for every rater. In M2, M3 and the GRM, the software recoded each rater's observed categories to consecutive integers. Unused endpoint categories reduce the number of modelled thresholds or steps; an unused internal category changes the interpretation of transitions between adjacent observed categories. We therefore interpret thresholds with reference to the original categories they separate, rather than treating nominally identical threshold indices as equivalent across all raters. These differences in category support also qualify comparisons between M1 and the other models. The fitted GRM and its simulations allow only the categories used by each rater in the observed data. We verified that the simulated category coding and subsequent EAP scoring were consistent, including for raters with unused internal or endpoint categories (see Supplementary Material, Estimation and fit of the graded response model).
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#tbl-design-summary >}}
+
+## Statistical analyses
+
+### Measurement models
+
+Within the judge response theory (JRT) framework, football actions were treated as persons and raters as items [@myszkowski2019; @myszkowski2021]. A single latent creativity dimension $\theta$ was assumed, with ratings conditionally independent given $\theta$ and the rater parameters. Four unidimensional models differed in the constraints placed on rater behaviour (@tbl-method-model-constraints). The rating-scale many-facet Rasch model (M1) permits rater-specific severity but assumes common category structure and discrimination [@linacre1989; @eckes2015; @primi2019]. The partial credit model (M2) permits rater-specific category structure, and the generalized partial credit model (M3) additionally permits rater-specific discrimination. The graded response model (GRM) has comparable flexibility to M3 but uses cumulative rather than adjacent-category response probabilities [@samejima1969].
+
+| Model | Category structure | Discrimination | Response function |
+|:-----------------|:-----------------|:-----------------|:-----------------|
+| M1 (RSM) | Common steps, rater-specific severity | Fixed | Adjacent-category |
+| M2 (PCM) | Rater-specific steps | Fixed | Adjacent-category |
+| M3 (GPCM) | Rater-specific steps | Rater-specific | Adjacent-category |
+| GRM | Rater-specific thresholds | Rater-specific | Cumulative |
+
+: Measurement model constraints. In M2, M3 and the GRM, severity is represented implicitly by the locations of the step or threshold parameters.
+
+For the GRM, the cumulative probability of a response in modelled category $k$ or higher is
+
+$$
+\Pr(Y_{ij}\geq k\mid\theta_i)=\frac{1}{1+\exp[-a_j(\theta_i-b_{jk})]},
+$$
+
+where $a_j$ denotes rater discrimination and $b_{jk}$ denotes the threshold at which the cumulative probability equals .50. Probabilities of individual categories follow from differences between successive cumulative probabilities. The mapping from modelled to original categories depends on which categories each rater used (see Data preparation and final data).
+
+All models used a normal latent distribution with mean fixed at zero. The latent variance was estimated in M1 and M2, whose discriminations were fixed to one; in M3 and the GRM the variance was fixed at one. M1 was estimated with `sirt::rm.facets` on a 321-point integration grid over $[-8,8]$, with rater severities constrained to sum to zero and no rater-by-item interaction. The convergence criteria were a maximum parameter change of .001 and a relative deviance change of .1, with a maximum of 1,000 iterations. M2, M3 and the GRM were estimated in `mirt` (item types `Rasch`, `gpcm` and `graded`, respectively) using marginal maximum likelihood with the expectation–maximisation algorithm, 61 quadrature points, tolerance $10^{-4}$ and a maximum of 2,000 cycles. Standard errors for these models were obtained using Oakes' identity [@chalmers2018]. The GRM was initially considered a promising candidate because of its flexible representation of rater behaviour but was selected as the primary scoring and simulation model after comparing the four models, considering its lower AIC and the substantive interpretability of its parameters; BIC favoured M1.
+
+### Model adequacy
+
+We examined model convergence and information-matrix diagnostics separately from model fit. Rater-level fit was described using infit and outfit mean squares [@wright1982], evaluated at the EAP scores of the same products used to estimate the model. Local dependence was examined descriptively using centred Yen's Q3 [@yen1984; @christensen2017]. To assess how these diagnostics behave in the sparse design, we compared their observed values with a parametric reference obtained from 100 datasets simulated under the fitted GRM on the realised rating assignment, scoring with fixed model parameters. The reference is a calibration check of diagnostic behaviour, not a formal goodness-of-fit test or independent validation. The incomplete design prevented computation of C2 [@cai2014]. Exploratory imputed S-X² summaries [@orlando2000; @kang2008], diagnostic rules and reference results are provided in the Supplementary Material (Estimation and fit of the graded response model).
+
+### Reliability and rating design (RQ1)
+
+Product scores were expected a posteriori (EAP) estimates $\hat\theta_i$ obtained with `mirt::fscores` using 61 quadrature points on $[-6,6]$ and a standard normal prior for the GRM. The posterior standard deviation (PSD) quantified uncertainty conditional on the fitted model and the product's ratings. The primary index was empirical marginal reliability of the obtained GRM scores:
+
+$$
+\mathrm{Rel}_{\mathrm{emp}}=\frac{\mathrm{Var}(\hat\theta)}{\mathrm{Var}(\hat\theta)+\overline{\mathrm{PSD}^2}},
+$$
+
+where the variance uses the sample variance convention. For comparison, we computed a model-based marginal reliability reference [@green1984] for a hypothetical product rated by all raters. This reference averaged the information-based quantity $I_{\mathrm{panel}}(\theta)/(I_{\mathrm{panel}}(\theta)+1)$ over the standard normal distribution using a grid from −4 to 4 in steps of .05, with normal-density quadrature weights normalised to sum to one. The result was cross-checked against `mirt::marginal_rxx`. The hypothetical reference is not the reliability of the obtained scores.
+
+We also computed Krippendorff's ordinal alpha [@hayes2007] using `irr::kripp.alpha` on the original 1–7 ratings, with ordinal distances based on the marginal category frequencies. This index assesses agreement between individual ratings rather than the reliability of the model-based scores. Products with fewer than two ratings cannot contribute to pairwise agreement. As a secondary reference for aggregate consistency, Cronbach's alpha [@cronbach1951] was computed on a fully crossed subset of the data (see Supplementary Material, Reliability and conditional precision). Person-level reliability across multiple creative products, as in generalizability studies of divergent thinking, is a different measurement target and was not estimated here.
+
+#### Uncertainty quantification
+
+For the empirical and model-based marginal reliability estimates, we drew parameters from the asymptotic multivariate normal distribution in the slope–intercept parameterisation of `mirt` using `MASS::mvrnorm`, with means given by the fitted parameters and covariance given by the Oakes estimate. Draws with a non-positive slope or intercepts that were not strictly decreasing within a rater were rejected until 200 valid draws were obtained. For each accepted draw, EAP scores and PSDs were recomputed with parameters fixed at their drawn values; one bootstrap sample of products was drawn with replacement for empirical reliability. Full-panel reliability was recomputed on the information grid without product resampling. We report the 2.5th and 97.5th percentiles of the accepted-draw distributions. These intervals are conditional on admissible draws, not unconditional confidence intervals. The same draws were used for rater-information intervals. A supplementary sensitivity analysis used 200 draws on a transformed parameter scale that ensures valid slopes and ordered intercepts. For ordinal alpha, a 1,000-replication percentile bootstrap resampled products with replacement while retaining the rater panel. Bootstrap replications used an exact category-count implementation of Krippendorff's ordinal coefficient, verified against `irr` on all 1,000 replications in a separate run. All stochastic procedures in the primary pipeline used seed 20260713.
+
+#### Rating-count projection
+
+We simulated 50 replications of 2,000 products for each rating count $k=1,\ldots,10$. In each replication, latent creativity values were sampled from $N(0,1)$, responses generated from the fitted GRM, and each simulated product retained ratings from exactly $k$ distinct raters sampled uniformly without replacement from the panel. Simulated responses were scored by EAP with fitted parameters treated as known. Latent values and ratings were regenerated for each replication and rating count. As a supplementary check, we also computed the squared correlation of EAP scores with simulated latent values. For each $k$, we report the mean and the 2.5th and 97.5th percentiles of empirical marginal reliability across replications. The minimum $k$ at which mean simulated reliability reached .80 was identified. The numerical criterion was informed by generalizability studies [@silvia2008; @kaufman2007; @hass2018], although their measurement target differed. The ranges quantify variability across replications, not uncertainty in the fitted parameters. The projection therefore gives a conditional design benchmark for this rater pool and model.
+
+A supplementary minimum-rating (top-up) simulation compared the realised rating assignment with an augmented design in which each product received at least four ratings, the target identified by the projection. It retains assignments, but regenerates all responses under the model (see Supplementary Material, Simulated reliability by number of ratings).
+
+#### Conditional score precision
+
+As a descriptive complement to marginal reliability, we summarised PSD and the posterior variance-based precision index rel~post~ $=1-\mathrm{PSD}^2$ by realised rating count. The latter expresses posterior variance reduction relative to the GRM's unit prior variance; it is not a classical reliability coefficient for an individual product. These summaries characterise conditional uncertainty for downstream use of individual action scores and do not estimate the causal effect of adding a rating. Detailed distributions are reported in the supplement.
+
+### Rater differences (RQ2)
+
+Rater severity was obtained from M1 (higher values indicate stricter ratings), and discrimination and category thresholds from the GRM. We report parameter estimates and standard errors, and Wald intervals (estimate ±1.96 standard errors) for severity and discrimination. GRM slopes and thresholds were expressed in the IRT metric with delta-method standard errors from the Oakes covariance. Thresholds were interpreted relative to their original response-category boundaries. To characterise rating-scale use, observed category proportions were computed for each rater on the original scale. These descriptive statistics are not adjusted for the particular products assigned to raters.
+
+Average rater information was calculated by integrating each rater's information function over the standard normal latent distribution, using the grid from −4 to 4 in .05 steps and weights given by the normal density times the step size. Intervals were the 2.5th and 97.5th percentiles of the accepted parameter-draw distribution. Full parameter estimates, descriptive response summaries and information as a function of latent creativity are provided in the supplement.
+
+### Model constraints and consequences for scoring (RQ3)
+
+#### Model comparison
+
+We compared marginal log-likelihoods, AIC and BIC for the four models; the sample-size adjusted BIC is reported in the supplement. We calculated AIC and BIC as $-2\ell+2p$ and $-2\ell+p\log(N)$, respectively, where $p$ is the number of free parameters and $N$ the number of products. For M1, the parameter count was corrected to account for the single sum-to-zero severity constraint (`{python} n_severities` severities, six common steps and one latent variance); the other counts were obtained from the free parameter specifications of the fitted models. We verified the common marginal likelihood definition by independent numerical integration. We report the M1–M2 deviance difference descriptively: the observed-category support of M2 corresponds to a boundary case of a full-support model, so a regular chi-square reference distribution is not established. The M2–M3 likelihood-ratio test compares a common slope (equivalent to unit slopes with free latent variance) with rater-specific slopes at fixed latent variance, on the same data and category support. The GRM is not nested in that model family and was compared by information criteria only. A supplementary common-support sensitivity analysis refitted the four models on raters who used all seven categories to examine whether differences in category support influenced the ordering of information criteria.
+
+#### Score and rank comparisons
+
+To evaluate the consequences of different scoring rules, we compared the unweighted raw mean of the original ratings and EAP scores from M1, M2 and M3 with GRM EAP scores on the same products, separately for products with one, two, three, four and five or more ratings. M1 EAP scores were taken from `rm.facets`; M2 and M3 scores were obtained using `mirt::fscores` under their fitted latent distributions. We computed Kendall's $\tau_b$ and the proportion of strictly reversed product pairs, defined by $(x_i-x_j)(\hat\theta_i-\hat\theta_j)<0$, where $x$ is the alternative score and $\hat\theta$ the GRM score. The denominator contains pairs untied in the alternative score; reference-score ties are counted separately and not considered reversals. Thus reversal proportions for different alternatives can have different denominators. No significance tests were conducted for these descriptive comparisons.
+
+Additional whole-sample ordering comparisons, correlations, rank-shift summaries and model-specific empirical marginal reliabilities are supplementary and descriptive.
+
+### Sensitivity analyses
+
+We re-estimated M1 using the coarser 30-point `sirt` integration grid on $[-9,9]$. We also refitted the GRM without the 15-rating exclusion criterion, omitting raters who had used only one category; product scores, reliability and discrimination were compared across the fits on common units. We additionally examined common category support and transformed parameter draws as described above. Full sensitivity results are provided in the supplement.
+
+### Software and availability
+
+Models were estimated using R 4.6.0 with `mirt` 1.46.1 [@chalmers2012] and `sirt` 4.2-133 [@robitzsch2025]. Conventional indices used `irr` 0.85 and `psych` 2.6.5; parameter draws used `MASS` 7.3-65. Python 3.12.9 with `numpy` 2.4.6, `pandas` 3.0.3, `matplotlib` 3.11.0 and `tabulate` 0.10.0 was used for data handling and reporting. The 10 December 2026 analysis was executed through `run_pipeline.sh`; the input checksum, settings and software versions are recorded in the run manifest. [\[FILL IN (FI-6): final archived code version and repository identifier after committing the verified analysis and diagnostic scripts.\]]{.mark} [\[FILL IN (FI-15): data and code availability statement, including pseudonymised ratings, assignments, analysis scripts and restrictions on sharing broadcast stimuli and participant data.\]]{.mark}
+
+# Results
+
+The final sample consisted of `{python} n_raters` raters and `{python} n_products` products (@tbl-design-summary). [\[FILL IN FROM PARTICIPANT DATA: age (available n, mean, SD and range), gender, self-reported sporting experience and coaching qualifications, with explicit denominators and missingness.\]]{.mark}
+
+## Model adequacy
+
+The GRM converged after `{python} grm_iterations` EM iterations with a positive definite information matrix. The observed infit/outfit flags (`{python} fit_flag_obs` raters), mean Q3 (`{python} q3_obs`) and Q3 flags (`{python} q3_pairs_obs` pairs) were within the ranges obtained under the fitted GRM on the same rating assignment (mean `{python} fit_flag_mean` flagged raters, 95% replicate range `{python} fit_flag_range`; mean Q3 `{python} q3_mean`, range `{python} q3_low` to `{python} q3_high`; mean `{python} q3_pairs_mean` flagged pairs, range `{python} q3_pairs_range`; @tbl-fit-reference). These checks do not establish adequate fit; the diagnostics are limited by the sparse design. C2 could not be computed. The sensitivity refit including `{python} sens_raters` estimable raters gave nearly identical scores for common products (Pearson $r=.99998$; @tbl-sensitivity-rater-exclusion).
+
+## Reliability of the scores and number of ratings (RQ1)
+
+The empirical marginal reliability of the obtained GRM scores was `{python} rel_empirical`, whereas the hypothetical full-panel reference was `{python} rel_full_panel` (@tbl-reliability-overview). Krippendorff's ordinal alpha was `{python} kripp_alpha` ([\[95% bootstrap CI pending: bootstrap to be re-run\]]{.mark}; `{python} kripp_units` products with at least two ratings). The GRM-derived intervals are conditional on valid parameter draws: `{python} draws_accepted` draws were accepted and `{python} draws_rejected` rejected (`{python} draws_rejected_share` of attempts).
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#tbl-reliability-overview >}}
+
+In the rating-count projection (@fig-grm-reliability-projection), mean simulated reliability increased from `{python} rel_k[1]` for one rating to `{python} rel_k[2]` for two, `{python} rel_k[3]` for three and `{python} rel_k[4]` for four (95% range \[`{python} rel_k4_low`, `{python} rel_k4_high`\]). Four was the smallest rating count at which mean simulated marginal reliability reached .80. The full projection is reported in @tbl-grm-reliability-projection. The supplementary top-up simulation yielded `{python} rel_topup` for the augmented design versus `{python} rel_actual` under the realised assignment, requiring `{python} ratings_added` additional rating assignments (@tbl-grm-reliability-min-ratings).
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#fig-grm-reliability-projection >}}
+
+Conditional precision varied substantially between actions (median rel~post~ `{python} rel_post_median`, quartiles `{python} rel_post_q1` and `{python} rel_post_q3`). Mean posterior SD declined from `{python} psd_n1` among products with one rating to `{python} psd_n4` among those with four, although uncertainty varied among products with the same rating count (@tbl-grm-reliability-by-n; @fig-grm-rel-post-by-n). These observed summaries describe uncertainty in individual scores rather than marginal reliability in designs with fixed rating counts.
+
+## Rater differences (RQ2)
+
+Raters differed markedly in observed use of the response categories (@fig-category-usage-shares). `{python} gaps_word` raters did not use all seven categories; one left an internal category unused. The severity estimates under M1 ranged from `{python} sev_min` (`{python} sev_min_id`) to `{python} sev_max` (`{python} sev_max_id`), with a span of `{python} sev_span` logits (@fig-m1-rater-severity).
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#fig-category-usage-shares >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#fig-m1-rater-severity >}}
+
+GRM discrimination ranged from `{python} a_min` (`{python} a_min_id`, SE `{python} a_min_se`) to `{python} a_max` (`{python} a_max_id`, SE `{python} a_max_se`); the largest standard error of discrimination was approximately `{python} a_se_max` (`{python} a_se_max_id`). Average information varied from `{python} i_min` (`{python} i_min_id`; conditional interval \[`{python} i_min_low`, `{python} i_min_high`\]) to `{python} i_max` (`{python} i_max_id`; \[`{python} i_max_low`, `{python} i_max_high`\]). The intervals show substantial uncertainty for some raters (@fig-grm-rater-discrimination-ci; @fig-grm-rater-information-ci). Detailed threshold estimates and category-response functions are given in the supplement.
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#fig-grm-rater-discrimination-ci >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#fig-grm-rater-information-ci >}}
+
+## Model constraints and consequences for the scores (RQ3)
+
+AIC was lowest for the GRM and BIC lowest for M1 (@tbl-model-fit). The GRM BIC exceeded that of M1 by `{python} bic_grm_m1` and that of M2 by `{python} bic_grm_m2`. The same ordering of AIC and BIC was obtained in the common-support sensitivity analysis (@tbl-common-support-fit). Within the `mirt` adjacent-category models, the likelihood-ratio contrast M2–M3 yielded $\chi^2(40)=249.70$, *p* \< .001. The M1–M2 likelihood contrast is reported descriptively in the supplement because the models differ in category support. The comparative criteria therefore did not support a unique preferred model.
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#tbl-model-fit >}}
+
+Across rating-count groups, agreement with GRM ordering was highest for M3 (Kendall's $\tau_b$ = `{python} tau["M3_GPCM"]`), followed by M2 (`{python} tau["M2_PCM"]`), M1 (`{python} tau["M1_RSM"]`) and the raw mean (`{python} tau["raw_mean"]`; @tbl-score-ordering-common). Strict reversal proportions ranged from `{python} rev["M3_GPCM"]` for M3, `{python} rev["M2_PCM"]` for M2, `{python} rev["M1_RSM"]` for M1, and `{python} rev["raw_mean"]` for raw means. No eligible pairs were tied in the GRM score in this dataset; ties in the alternative scores were more frequent for raw means. The all-product comparisons and pair denominators are reported in @tbl-score-ordering-common-full.
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#tbl-score-ordering-common >}}
+
+# Discussion
+
+This study examined the measurement requirements of creativity ratings of individual football actions in a sparse rating design. Agreement between individual ratings was modest, and the reliability of the GRM scores obtained fell below the hypothetical full-panel reference. Under the fitted model, four ratings per action were sufficient for mean simulated marginal reliability to exceed .80. Raters differed in severity, category use and discrimination. The model comparison criteria disagreed about the benefits of flexibility, and the fitted models agreed most closely when they allowed rater-specific slopes and category structure. We consider these findings in light of the measurement requirements of situated creative products.
+
+## RQ1: Reliability and the number of ratings per action
+
+The reliability of the obtained scores (`{python} rel_empirical`) was substantially below the model-based estimate for a hypothetical complete panel (`{python} rel_full_panel`). The gap should be interpreted with the rating design in mind: no product was rated by every rater. As @amabile1982 noted, the consistency of aggregated ratings depends on both the correspondence between individual ratings and the number of ratings contributing to the aggregate. Under the assumptions of the Spearman–Brown relationship, a larger panel can compensate for limited correspondence between its members. A high panel-consistency coefficient does not, however, establish that individual ratings agree closely or that scores based on small subsets of the panel are sufficiently reliable [@stefanic2015; @cseh2019]. For analyses using the model-based action scores, the reliability of the obtained scores is therefore more directly relevant than that of a hypothetical complete panel.
+
+The closest methodological precedent is the simulation study of @forthmann2025, who used a generalized partial credit model to examine rating-design requirements for alternate-uses responses. Four ratings per response were sufficient to exceed their target correlation of .80 between estimated and true latent scores. Their criterion corresponds to a squared correlation of .64, not the empirical marginal reliability criterion of .80 used here. The agreement in the number is therefore not a replication; the products, raters, measurement models and reliability targets differed. The distinction between design-stage projections and obtained reliability is further illustrated by @goecke2024, whose planned average reliability (.822) exceeded the empirical reliability of the scores obtained (.742). These examples reinforce the need to distinguish the measurement target and to assess the scores actually obtained rather than rely solely on design-stage expectations.
+
+<!-- RELOCATION: Verify Forthmann and Goecke sample/model/criterion and the cited quantitative figures against the primary publications. The current projection exports squared true-score correlations; a like-for-like signed correlation comparison would require replicate-level correlations and is not included in the main report. Verify the Spearman–Brown literature attributions (FI-17). -->
+
+The figure of four ratings holds for this rater pool, scale, fitted GRM, criterion and simulation assumptions. It is not a minimum panel size or a guarantee of adequate precision for every product. The top-up simulation illustrates the workload implications: augmenting the realised assignment to four ratings per action would require `{python} ratings_added` additional ratings, for a mean simulated marginal reliability of `{python} rel_topup` rather than `{python} rel_actual`. How ratings are best spent, on more ratings for each action or on more actions, depends on their intended use. Workload reductions associated with rater adjustment have been reported in other creativity assessment settings [@primi2019], but equivalent savings were not estimated here.
+
+The posterior standard deviations provide complementary information about individual action scores. Even among actions with equal rating counts, uncertainty differs. This makes conditional precision useful in subsequent analyses, for instance when selecting creative actions for closer study, prioritising additional ratings or propagating score uncertainty into models of creativity. It is distinct from the marginal reliability used to derive the design benchmark; the association with realised rating counts is observational.
+
+## RQ2: Rater differences
+
+Raters differed in severity, scale use, discrimination and average information. The differences in the severity estimates suggest that raw means can depend on which raters assess an action [@primi2019; @hass2018]. Variation in observed scale use is consistent with research on CAT raters [@long2015] and rater-mediated assessment [@myford2004; @myszkowski2021]. These differences have precedents in nonverbal creativity assessment, including musical compositions [@hickey2001] and choreography [@clements2018]. Observed category-use patterns are not adjusted for the particular products assessed, however, and the interpretation of model thresholds must account for the response categories a rater actually used.
+
+The uncertainty in rater parameters is an important qualification. Some raters with relatively few ratings had wide discrimination intervals; the highest estimated discrimination also had a broad interval despite a larger workload. Work on incomplete rating networks and parameter recovery suggests that calibration depends on the information available about each rater and the linking structure [@wind2018; @wind2019; @reise1990]. We did not manipulate the linking structure or establish a minimum calibration sample. Estimated average information is a model-based measure of measurement precision, not a ranking of expertise or quality. We cannot infer from these data which raters should preferentially be recruited.
+
+<!-- FI-17: verify the literature claims in this subsection; do not infer a causal effect of overlap or workload on parameter precision. -->
+
+## RQ3: Model constraints and consequences for scoring
+
+The more flexible models had better marginal likelihoods and lower AIC, whereas BIC preferred M1. Within the adjacent-category models fitted in `mirt`, the PCM–GPCM contrast favoured unequal discrimination; the M1–M2 contrast requires particular caution because of the differences in category support. The common-support sensitivity preserved the ranking of the information criteria, and independent integration confirmed a common marginal likelihood definition across software. The findings do not establish that one model is unequivocally preferable. The GRM was retained after model comparison because it accommodates the rater differences of substantive interest, has ordered category thresholds, and had the lowest AIC. The choice should not be read as evidence that the GRM is an externally validated scoring criterion.
+
+The practical consequences of rater-specific modelling are distinct from comparative model fit. Agreement with the GRM ordering was consistently higher for M3 than for M1 or M2, and lowest for raw means. Although agreement was substantial, approximately `{python} rev_pct["M1_RSM"]` of pairs with different M1 scores and `{python} rev_pct["raw_mean"]` of pairs with different raw means were strictly reversed relative to the GRM within rating-count groups. Such changes could matter when identifying particular creative actions. The M1–GRM contrast combines changes in rater constraints with a change in response function; these comparisons do not isolate the effect of rater adjustment or establish which scores are more valid. Moreover, raw means yielded more tied pairs, so reversal proportions are conditional on different sets of eligible pairs.
+
+Whether rater adjustment changes scores meaningfully is an open question in creativity research. @pellegrino2025 reported very similar adjusted and conventional scores in divergent-thinking data under different assessment conditions. The present study illustrates that scoring adjustments can affect particular comparisons even when aggregate agreement is high. Whether they produce more valid scores or predict unseen ratings more accurately was not investigated.
+
+<!-- RELOCATION: Verify Pellegrino score types, correlation statistic and design. Additional predictive checks and rating-count sensitivity across models remain optional, not part of this report. -->
+
+## Implications for assessing creative actions
+
+The implications are drawn from a heterogeneous sample recruited without a minimum expertise criterion, one 7-point scale and one product class. Executed creative actions are distinct from verbal ideas about possible actions [@zahno2023]. Prior studies of football creativity have used small panels of coaches or trained raters and reported panel agreement [@kempe2018; @memmert2010; @joode2023; @zahno2023]. Such work supports the use of subjective assessments of football behaviour but does not establish how many ratings each action needs when different actions are assessed by different subsets of a larger pool. Choreography provides an important precedent for the judgement of dynamic creative products [@clements2018], although the conditions of production of a choreographed performance and a single action in competitive play differ. These characteristics motivate empirical calibration; they do not imply that one product class is inherently more difficult to assess reliably than another.
+
+In pool-based sparse designs, the practical decision concerns the number of ratings per product and the linking of raters, not panel size alone. We recommend reporting the reliability of scores actually used alongside agreement, planning assignments using an empirically supported target, reporting uncertainty in the rater parameters, and examining the consequences of model-based scoring for product ordering. A common calibration set may strengthen linking, although the benefit was not tested here. Conditional posterior uncertainty can inform subsequent decisions concerning individual products. The present findings offer a conditional benchmark rather than a universal requirement for football or other situated creative actions.
+
+<!-- RELOCATION: Verify panel designs, agreement statistics, task characteristics and novelty claims against the cited primary studies. -->
+
+## Limitations and future research
+
+First, we did not compare product classes. Only football actions were rated by one rater pool on one scale; differences from published figures cannot be attributed to the dynamic, embodied or time-constrained nature of the products. Judgements depend on the context shown in the clips. Camera changes, overlays and synchronisation errors could obscure information, outcomes were visible where captured, and we cannot establish whether raters fully disregarded outcomes as instructed. The stratified sampling procedure sought to increase the representation of actions in the final third and of less frequent event types, so the stimulus pool need not reflect their natural frequencies. Technical correctness and aesthetic appeal were also rated but were not analysed here.
+
+Second, self-reported sporting expertise was recorded, but recruitment was not restricted by a minimum expertise criterion and domain familiarity required by conventional CAT was not established [@kaufman2009; @kaufman2013; @ceh2022; @hickey2001]. Previous creativity-rating experience was not assessed. The relationship between expertise and rating behaviour was not analysed, and convergence with an independently established expert panel remains unknown. Reliable scores within this pool do not establish the validity of the judgements.
+
+Third, random allocation was conditional on the eligible action pool, which was progressively restricted by rating-count thresholds. The thresholds were adapted during data collection, including after preliminary psychometric results. Realised rating counts were not experimentally assigned. Missing ratings were treated as ignorable; if non-recognition depended on unobserved ratings or relevant latent action characteristics not adequately represented in the model, this assumption could fail. Non-recognition proportions varied across raters, matches and recorded event types (see Supplementary Material, Data, design and rater exclusion), but these descriptive differences do not establish which mechanisms caused the exclusions or whether the missingness was ignorable. The projection assumes a normal latent distribution, uniform selection of distinct raters, local independence and the fitted GRM with parameters treated as known. The simulation ranges do not propagate parameter uncertainty or represent actual workload distributions. Simulated responses were restricted to the categories each rater used in the observed data.
+
+Fourth, model adequacy remains incompletely established. Sparse observations limit conventional diagnostics, and infit and outfit can reflect reuse of the same ratings for estimating scores. The observed infit, outfit and centred Q3 summaries were compatible with the reference generated under the fitted model on the realised design, but this calibration check does not demonstrate sensitivity to departures from the model. Unidimensionality and local independence remain assumptions. C2 could not be computed, and imputing most responses from the fitted model limits the interpretability of S-X²; its pooled p-values are not a formal test. Comparative fit measures also depend on category support. The GRM is not an independently validated reference, and its reliability estimates depend on model assumptions. The direction of potential bias from violations of these assumptions is unknown.
+
+Fifth, some rater parameters were imprecisely estimated, and `{python} draws_rejected_share` of attempted asymptotic normal parameter draws were rejected, almost all because of unordered intercepts, especially for raters with sparse category use. Intervals based on the accepted draws are conditional and cannot establish unconditional coverage. A sensitivity analysis using transformed draws that enforce the parameter constraints yielded similar marginal reliability intervals, but some rater-information intervals were wider (@tbl-draw-sensitivity). This supports stability of the reported reliability intervals across these two approximations, not their nominal coverage. The exclusion of raters with fewer than 15 ratings was an operational criterion intended to mitigate estimation difficulties. Including the excluded raters where estimation was possible had little effect on the product scores, but this sensitivity does not establish that the rater parameters themselves are sufficiently precise. Neither raw response summaries nor score agreement constitute external validation.
+
+Finally, the models contain one latent dimension and no facet for time or session, although rater tendencies may drift [@barth2021; @terai2026; @leckie2011; @myford2009] and workload may affect agreement [@forthmann2017]. Differential rater functioning was not assessed [@wind2019a]. Hierarchical or generalized many-facet models [@patz2002; @uto2020] offer avenues for future research, alongside prospective calibration designs, expertise-related analyses and evaluation of the validity of individual action scores.
+
+<!-- This streamlined Discussion is an intermediate editorial adaptation to the reporting decisions, not a final literature-verified rewrite. All prior relocation text, unresolved comments and undecided analyses remain available in the authoritative pre-revision QMD and audit/checklist documents. -->
+
+# Conclusion
+
+This study examined rating-design requirements for individual football actions, a situated and embodied class of creative products. Under the fitted GRM, reliability of the obtained scores (`{python} rel_empirical`) was substantially lower than the hypothetical full-panel reference (`{python} rel_full_panel`). Four ratings per action were sufficient for mean simulated reliability to exceed .80 under the assumptions used. Raters differed in their measurement properties, and ordering agreement was highest between the two flexible models but lower for constrained models and raw means; whether rater-adjusted scores are more valid remains unknown. Reliable creativity assessment requires matching the rating assignment, scoring model and reliability criterion to the products whose scores researchers will actually use. The benchmark reported here is specific to the investigated rater pool, scale, model and criterion.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+# Supplementary Material {.appendix .unnumbered}
+
+The definition shown to the raters, the published figures on rater numbers, further details of the model-adequacy checks and of the model comparison, and the following objects are referenced in the main text.
+
+## Definition of creativity shown to the raters {.unnumbered}
+
+The raters read the following definition, in German or English, before the familiarisation clips, and it remained available at any time during rating (see Rating procedure in the Method). The English version is reproduced verbatim.
+
+> Creativity is defined as the product of originality and functionality. A creative solution must be original (novel, rare, unusual) as well as functional (it must provide a solution to the given problem). Creativity in soccer describes the ability to choose solutions or execute actions in a given game situation that deviate from the norm, appear surprising, and are potentially advantageous for one's own team. It arises from the conscious perception of the situation and the recognition of possibilities that others do not see, or see only later. A creative action must be functional: it must (potentially) bring one's own team closer to the game objective (scoring, preventing goals). What matters is the intention or idea and the expected probability of success, not the actual outcome.
+
+## Published figures on the number of raters {.unnumbered}
+
+The figures summarised in the Introduction (How many ratings are enough?) are listed by study in @tbl-rater-number-literature. They refer to different objects, rater populations and criteria and are not directly comparable.
+
+| Study | Product or material | Raters | Criterion | Reported figure |
+|---------------|---------------|---------------|---------------|---------------|
+| @long2022 | Review of 84 studies of subjective creativity assessment | Panels of the reviewed studies | — | Number of raters: median 11, mean 47, range 2–850 |
+| @silvia2008 | Short divergent-thinking responses (person level) | D-study projection | Relative generalizability coefficient of .80 | Two or three raters exceeded .80 |
+| @kaufman2007 | Captions (person level) | D-study projection | Relative and absolute coefficients of .80 | Five raters with 15 captions |
+| @hass2018 | Divergent-thinking responses, two alternative-uses and two consequences items, analysed by task family (person level) | Three lay raters (MTurk); D-study projection to one to 10 raters and one to 10 items | Relative generalizability coefficient of .80; the absolute (dependability) coefficient is also reported | With two items, no number of raters up to 10 reached .80 (person-by-item variance 20.4% and 14.2%); with three raters, four alternative-uses items or at least eight consequences items did. Rater main effects (26.6% and 56.9% of the variance) enter only the absolute coefficient, which stayed below .80 in every design |
+| @vanhooijdonk2022 | Creative problem-solving tasks (person level) | Two trained raters | Relative coefficient of .70 | Five tasks for originality and completeness, three for practicality; absolute decisions required more tasks, more raters or both |
+| @long2015 | Two science tasks (person level) | D-study projection | Coefficients of about .70 | About five raters on the earth task, only about 10 on the water task |
+| @kaufman2008a | Poems | 10 novices (Spearman–Brown projection) and 10 expert poets | Cronbach's alpha | .58 for 10 novices against .83 for 10 expert poets |
+| @kaufman2013 | Short stories | 100 random panels of 10 novices; 10 expert writers | Cronbach's alpha | Novice panels .53 on average (range .35–.75) against .93 for the experts; novice panels correlated .56 with the experts |
+| @kaufman2013 | Five engineering designs | Random panels of 10 novices; 15 professional engineers | Cronbach's alpha | Novice panels .66 on average against .86 for the engineers |
+| @barth2021 | Fashion outfits | Non-experts | Inter-rater and test–retest intraclass correlations of .70 | Seven or more raters to exceed .70 consistently |
+| @terai2026 | Design products | Undergraduates | Test–retest intraclass correlation of .70 | 10–15 raters for creativity ratings; 15–20 for composite indices |
+| @forthmann2025 | {++3,236 alternate-uses responses from 209 participants (response level)++} | {++Three ratings per response in observed data; simulated incomplete assignments++} | {++Correlation of .80 between estimated and true latent scores (squared correlation of .64, as defined by the authors)++} | {++Four ratings per response exceeded the target on average; three did not++} |
+| @goecke2024 | {++Responses in a scientific creativity assessment++} | {++Pool of 40 raters; four ratings per response for half of the responses++} | {++Model-based design projection and empirical score reliability++} | {++Planned average reliability .822 under GPCM; obtained empirical reliability .742 under GRM++} |
+| @kaufman2008 | General recommendation | — | — | Five to 10 raters |
+
+: Published figures on the number of raters in creativity assessment, by study. Objects, rater populations and criteria differ, so the figures are not directly comparable.
+
+## Data, design and rater exclusion {.unnumbered}
+
+Rater identifiers are pseudonyms and do not encode rating workload. During account reconciliation, 200 rows from a duplicate account were relabelled without removing observations. One out-of-range rating (0) was removed. Of the `{python} dup_pairs` rater–product pairs with duplicate entries, one contained conflicting values; `{python} dup_entries` entries were removed, retaining the latest entry per pair. The sole rater exclusion rule was fewer than 15 valid ratings. In the sensitivity fit, R29 and R45 were excluded because each used only one category. The remaining `{python} sens_raters` raters contributed `{python} sens_ratings` ratings of `{python} sens_products` products.
+
+Of the `{python} actions_submitted` actions represented in the raw submissions for the analysed event types, `{python} only_flagged` had only non-recognition flags (`{python} only_flagged_2` had at least two such submissions). At the match level, the median proportion of flagged submissions was `{python} match_flag_median` across all `{python} matches_submitted` matches. Among the `{python} matches_20` matches with at least 20 submitted observations, `{python} matches_20_high` had more than 25% flagged; the largest proportion in that subset was `{python} match_flag_max` (`{python} match_max_flags` of `{python} match_max_rows`). Across the `{python} n_raters` retained raters, the median was `{python} rater_flag_median` (range `{python} rater_flag_min`–`{python} rater_flag_max`). These descriptive summaries were computed from submitted rows before the exclusion of non-recognition flags and duplicate handling, and therefore do not estimate the proportion of all assigned actions that could not be recognised. They cannot distinguish synchronisation problems, broadcast effects or rater-specific difficulties. Recorded event-type labels are reproduced as stored in the event file (@tbl-nonrecognition-by-type).
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-nonrecognition-by-type >}}
+
+<!-- Generated view: notebooks/nonrecognition_summary.py (bash run_diagnostics.sh), shown in notebook 03. Replaced the table typed here on 2026-12-08. -->
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-excluded-raters >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-sensitivity-rater-exclusion >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#fig-design-ratings-per-product >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-category-usage >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/01_data_overview.ipynb#fig-overview-degree-distributions >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/01_data_overview.ipynb#fig-overview-rater-overlap >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/01_data_overview.ipynb#fig-overview-rating-distribution >}}
+
+## Estimation and fit of the graded response model {.unnumbered}
+
+Infit and outfit were calculated at the EAP estimates of the products. For GRM S-X², missing cells were imputed 20 times using plausible draws under the fitted model. The parameters were fixed, and the statistics and their degrees of freedom were averaged across imputations. The resulting chi-square tail probabilities use the averaged statistic and degrees of freedom; this is an exploratory summary, not a validated pooled test. In the present data, `{python} share_imputed` of cells were imputed. Values of infit/outfit below one may partly reflect reuse of the ratings for scoring and fit assessment. Q3 was computed from residuals at the EAP estimates for pairs with at least three jointly rated products and nonzero residual variances. We centred Q3 over all computable pairs, and flagged pairs with at least 30 common products and absolute deviations greater than .2. The conventional thresholds were used descriptively, not as calibrated tests of misfit. C2 was not computable; `{python} pairs_no_overlap` of `{python} pairs_total` pairs lacked shared products.
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-grm-convergence >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-grm-rater-fit >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-grm-q3-flagged >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-grm-global-fit >}}
+
+For the category-coding check, EAP scores from simulated patterns were compared with an independent calculation using 61 quadrature points, the fitted category probabilities and the explicit mapping of modelled categories to original categories. The maximum absolute score discrepancy was below $5\times10^{-5}$ in the tested projection replications (rating counts 1, 2, 4 and 10). The observed-data EAP scores were also reproduced.
+
+A post-fit parametric reference used 100 simulated datasets, each with independently drawn standard-normal latent product values and simulated ratings restricted to the realised rating mask. EAP scoring retained the original fitted model parameters. Infit and outfit and centred Q3 were calculated as for the observed data; we report the mean and 2.5th and 97.5th percentiles of the diagnostic summaries across simulated datasets (seed 20260713). No observed rater infit or outfit was outside its own simulated reference range. These descriptive comparisons do not constitute a formal test of fit.
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-fit-reference >}}
+
+<!-- Generated view: R/diagnostics/06_fit_model_reference.R (bash run_diagnostics.sh), shown in notebook 03. Replaced the table typed here on 2026-12-08. -->
+
+## Reliability and conditional precision {.unnumbered}
+
+As a secondary reference for aggregate consistency, Cronbach's alpha was computed on a fully crossed subset. Candidate blocks were constructed from observed rater sets and their subsets up to size four, retaining blocks with at least 10 products. The block with at least three raters and the largest number of products was selected (or the largest eligible pair if no such block existed). Raw alpha was calculated with `psych::alpha` without item reversal; 95% percentile intervals were obtained from 1,000 product bootstrap replicates within the selected block. The current block contains R07, R23 and R24. A pairwise-covariance variant was also investigated but not retained as a reported estimate because it required excluding `{python} pairwise_removed` of the `{python} n_raters` raters, and `{python} pairwise_boot_failed` of 1,000 bootstrap replications failed. Its computational output is retained in the analysis archive.
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-naive-indices >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-grm-reliability-by-n >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#fig-grm-rel-post-by-n >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#fig-grm-rel-post-histogram >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-grm-reliability-ci >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-krippendorff-alpha >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-parameter-draw-diagnostics >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-parameter-draw-rejections >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#fig-grm-panel-information >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-grm-reliability-summary >}}
+
+In the transformed-draw sensitivity, we drew 200 parameter vectors from the approximate normal distribution on the transformed scale consisting of log slopes, the first intercept of each rater, and the log positive differences between successive intercepts. The covariance was propagated to the transformed scale by the delta method. Back-transformation ensures positive slopes and strictly decreasing intercepts. We computed the same reliability and information summaries and contrasted them with a replay of the 200 accepted draws, using a separate product-resampling stream. The empirical reliability interval of the replay therefore differs slightly from the primary interval in @tbl-grm-reliability-ci. Across raters, the median ratio of transformed to accepted information-interval widths was `{python} width_ratio_median` (range `{python} width_ratio_range`). Coverage was not assessed.
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-draw-sensitivity >}}
+
+<!-- Generated view: R/diagnostics/05_transformed_draw_sensitivity.R (bash run_diagnostics.sh), shown in notebook 03. Replaced the table typed here on 2026-12-08. -->
+
+<!-- rel_info and the precision-index comparison remain computed but are unreported. The full-panel information-based grid check is retained in the codebase. -->
+
+## Simulated reliability by number of ratings {.unnumbered}
+
+The projection is described in the Method. The top-up simulation compared the realised rating mask and a mask augmented to at least four ratings per product by assigning distinct raters uniformly from those who had not rated that product. Each of 50 replications used newly drawn standard-normal latent values for the same number of products as in the actual dataset and newly simulated responses under the fixed fitted GRM, including the original assignments. The observed and simulated actual-design reliabilities can be compared as a model-based calibration check, not an independent validation. Both simulations used seed 20260713. Their intervals describe replication variability conditional on the fitted parameters. The uniform assignment scheme does not reproduce individual workloads.
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-grm-reliability-projection >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-grm-reliability-min-ratings >}}
+
+## Rater parameters, information and category use {.unnumbered}
+
+The full parameter and information tables complement RQ2. The descriptive response summaries on the original 1–7 scale include category proportions, means, standard deviations, median, interquartile range and entropy $H_j=-\sum_{k:p_{jk}>0}p_{jk}\log(p_{jk})$ (natural logarithm, not normalised). These summaries do not adjust for the assigned product mix. Overall information shares are each rater's average information divided by the sum of those averages. Pointwise shares are the corresponding ratios at latent values −2, −1, 0, 1 and 2. Threshold comparisons should respect original category boundaries; an internal gap changes the transition represented by a threshold.
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/01_data_overview.ipynb#tbl-overview-rater-response-styles >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/01_data_overview.ipynb#fig-overview-rater-response-styles >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-rater-overview >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#tbl-grm-rater-parameters >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#fig-grm-category-response-functions >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-grm-rater-information-ci >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#fig-grm-rater-information >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#fig-grm-information-shares >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-grm-information-summary >}}
+
+## Adjacent-category ladder and model scores {.unnumbered}
+
+The M1–M2 likelihood contrast (nominal statistic `{python} lr_m1m2_x2`, difference in parameter counts `{python} lr_m1m2_df`) is descriptive because M1 and M2 have different category support for raters who did not use all categories, and M2 corresponds to a boundary case of the full-support model. Independent integration confirmed the marginal likelihood definition across packages. The nominal degrees of freedom differ from the all-category formula $(J-1)(K-2)=200$. This difference does not itself establish a valid likelihood-ratio reference distribution. The full output is retained for transparency. For M2–M3 the parameter-count difference is `{python} lr_m2m3_df`. The sample-size adjusted BIC and all other information criteria are displayed below. The integration-grid sensitivity results are included with the score correlations. The model-specific reliability estimates and additional rank-shift metrics are descriptive and were not formally tested. Percentile ranks were computed as $(\mathrm{rank}(x)-.5)/n$ with average ranks for ties; quintiles were defined by five equal intervals of these percentile ranks.
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-model-fit-full >}}
+
+To assess the influence of category support, we refitted the four models to the subset of `{python} cs_raters` raters who used all seven response categories (`{python} cs_ratings` ratings, `{python} cs_products` products). M1 was additionally fitted using the `mirt` rating-scale model; the two implementations differed by `{python} cs_ll_diff` log-likelihood units (`{python} cs_ll_sirt` in `sirt`, `{python} cs_ll_mirt` in `mirt`). AIC and BIC ranked the models in the same order as in the main analysis. With common support, the M1–M2 contrast was $\chi^2(135)=767.21$, and M2–M3 was $\chi^2(27)=161.39$. This sensitivity uses a different subset of raters and products and is not an independent replication.
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-common-support-fit >}}
+
+<!-- Generated view: R/diagnostics/04_common_support_sensitivity.R (bash run_diagnostics.sh), shown in notebook 03. Replaced the table typed here on 2026-12-08. -->
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-lr-tests >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-discrimination-m3 >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-discrimination-summary >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-threshold-order >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-rater-fit-m1 >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-theta-correlations >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-marginal-reliability-models >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-score-agreement >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-score-ordering-common-full >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-raw-mean-vs-grm >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#fig-raw-mean-vs-theta >}}

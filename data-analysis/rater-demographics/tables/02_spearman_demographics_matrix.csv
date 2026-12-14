@@ -1,0 +1,7 @@
+,Age (years),Soccer player (years),Soccer coach (years),Watching soccer (years),"Player, other sports (years)","Coach, other sports (years)"
+Age (years),,,,,,
+Soccer player (years),0.23010499471846274,,,,,
+Soccer coach (years),0.28380106134326444,0.1758228951002354,,,,
+Watching soccer (years),0.5792317528814074,0.565577451046354,0.27876052120377043,,,
+"Player, other sports (years)",-0.0928972727768231,-0.45835740679218806,-0.39503243410429534,-0.33721668262151283,,
+"Coach, other sports (years)",-0.08359205626549533,-0.5084903948686693,-0.5026559556117013,-0.40224691576693133,0.6427220055949432,

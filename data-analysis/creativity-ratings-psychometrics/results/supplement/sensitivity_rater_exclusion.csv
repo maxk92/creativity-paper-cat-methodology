@@ -1,14 +1,14 @@
 quantity,final_data,all_raters,note
-n_raters,34,37,
-n_ratings,10856,10885,
-n_products,3843,3844,
-excluded_raters,,"R20;R21;R28;R29;R29 (one category, not estimable)",
-empirical_marginal_reliability,0.70559951725197,0.705218604931133,Var(theta)/(Var(theta)+mean(PSD^2))
-model_based_marginal_reliability,0.978200717758993,0.978927694533513,mirt::marginal_rxx (hypothetical full panel)
-theta_pearson_common_products,0.999978189430071,,"all-raters vs final GRM, 3843 common products"
-theta_spearman_common_products,0.9999772006559,,"all-raters vs final GRM, 3843 common products"
-theta_mean_abs_diff,0.00111718625363951,,"all-raters vs final GRM, 3843 common products"
-theta_max_abs_diff,0.156393417723014,,"all-raters vs final GRM, 3843 common products"
-share_products_changing_quintile,0.00104085349986989,,"all-raters vs final GRM, 3843 common products"
-a_max_abs_diff_common_raters,0.506720433523386,,"all-raters vs final GRM, 34 common raters"
-a_pearson_common_raters,0.999023472599902,,"all-raters vs final GRM, 34 common raters"
+n_raters,41,44,
+n_ratings,11600,11629,
+n_products,3666,3667,
+excluded_raters,R20;R21;R28;R29;R45 (fewer than 15 ratings),"R29;R45 (one category used, no parameter estimable)",
+empirical_marginal_reliability,0.731068521586839,0.730751970694053,Var(theta)/(Var(theta)+mean(PSD^2))
+model_based_marginal_reliability,0.979838493685884,0.980352786408951,mirt::marginal_rxx (hypothetical full panel)
+theta_pearson_common_products,0.999976073294629,,"all-raters vs final GRM, 3666 common products"
+theta_spearman_common_products,0.999969700545325,,"all-raters vs final GRM, 3666 common products"
+theta_mean_abs_diff,0.00125480685060853,,"all-raters vs final GRM, 3666 common products"
+theta_max_abs_diff,0.172173343571604,,"all-raters vs final GRM, 3666 common products"
+share_products_changing_quintile,0.00436442989634479,,"all-raters vs final GRM, 3666 common products"
+a_max_abs_diff_common_raters,0.104719670285289,,"all-raters vs final GRM, 41 common raters"
+a_pearson_common_raters,0.999415086289344,,"all-raters vs final GRM, 41 common raters"

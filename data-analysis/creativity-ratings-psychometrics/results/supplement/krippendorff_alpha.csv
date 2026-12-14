@@ -1,2 +1,2 @@
 method,alpha,ci_low,ci_high,ci_type,n_boot,n_boot_failed,seed,n_units,n_pairable_units,n_raters,package,interpretation
-ordinal,0.3856167113527583,0.36127520114499967,0.40691421072721795,"percentile bootstrap, resampling products",1000,0,20260713,3843,3041,34,irr 0.85,Agreement (consensus) of single ratings; raters treated as interchangeable.
+ordinal,0.38515418865220985,NA,NA,no bootstrap in this run (JRT_SKIP_KRIPP_BOOT),0,0,20260713,3666,3001,41,irr 0.85,Agreement (consensus) of single ratings; raters treated as interchangeable.

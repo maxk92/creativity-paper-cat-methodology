@@ -3,6 +3,17 @@
 Branch `audit/jrt-spec`. Started 2026-10-22. The spec is `../../ANLEITUNG_JRT_Audit.md`
 (German); this audit and all new code are in English.
 
+> **Note of 2026-12-08.** This file is the history of the October 2026 audit. Files it names
+> (`ANLEITUNG_JRT_Audit.md`, `ANALYSIS_TODO.md`, `manuscript/_status.md`, `../rater-exclusion-sensitivity/`,
+> old run logs) were removed in the declutter of 2026-12-08 and are in the git history. Its numbers
+> and its reporting split describe earlier data and earlier decisions. The current
+> reporting plan is `docs/revision_2026-12-08/analysis_specification.md`; the checks of
+> the current implementation are in `docs/revision_2026-12-08/methodological_verification_results.md`.
+> Three statements below no longer hold as written: (1) a manual rater exclusion is not
+> active (the list is empty since 2026-12-08); (2) thresholds with the same index are
+> comparable across raters only where they refer to the same category boundary; (3) the
+> S-X² p-values from model-based imputation are exploratory, not conservative evidence of fit.
+
 ## 0. Summary
 
 - **The existing paper model does not meet the spec.** The paper reports a Bayesian JRT in
@@ -68,7 +79,7 @@ Status key:
 
 | # | File · cell/chunk | Content (one sentence) | Spec step | Status |
 |---|---|---|---|---|
-| A1 | `00_data_loading_preprocessing.ipynb` §§1–3 | Downloads the Google Sheet and optionally joins StatsBomb event details. | §2 (import) | ✅ data import; never deleted |
+| A1 | `00_data_loading_preprocessing.ipynb` §§1–3 | Downloads the Google Sheet and optionally joins StatsBomb event details. *(Since 2026-12-14 the sheet is read from the local download `data/raw/creativity-data.xlsx`, no longer downloaded.)* | §2 (import) | ✅ data import; never deleted |
 | A2 | `00` §4 | Maps columns to the schema and pseudonymises rater IDs (`R01`…). | §2 | ✅ |
 | A3 | `00` §5 | Drops ratings flagged "action not recognised" (1,290 rows), logged. | §2 | ✅ (documented exclusion) |
 | A4 | `00` §6 | Checks types and ranges; one out-of-range value removed. | §2 | ✅ |
@@ -389,7 +400,7 @@ Krippendorff bootstrap), `02` 50 s, `04` 42 s, and the other steps a few seconds
 ### Data update and pipeline fixes 2026-11-04
 
 - Data update: 9,046 ratings of 3,669 products by 24 raters (was 7,820 / 3,668 / 19). The previous
-  results are archived in the gitignored `data/archive_pre_rerun_20261103/`.
+  results are archived in `data/archive_pre_rerun_20261103/` (moved on 2026-12-08 to the private archive, see README.md, "Integration and cleanup of 2026-12-08").
 - **Permanent rater IDs.** `00` used to renumber all raters by workload on every download, so an ID
   could mean a different person after a data update. Raters now keep their pseudonym and new raters
   get the next free number. The key was rebuilt so that the existing raters keep the IDs used in the

@@ -1,0 +1,15 @@
+  wrote results/data/rating_positions_session.csv
+  wrote results/session_summary.csv
+04 sessions: 9468 ratings with a prediction, 34 raters, 114 sessions
+  wrote results/session_bins.csv
+  wrote results/session_bins_vs_late.csv
+  wrote results/session_first_k.csv
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+  wrote results/session_model.csv
+04 sessions: done

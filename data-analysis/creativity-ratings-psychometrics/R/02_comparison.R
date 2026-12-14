@@ -8,17 +8,26 @@
 # The GRM (cumulative family, 01_grm.R) is compared by information criteria only.
 #
 # M1 uses rm.facets because mirt recodes each rater's observed categories and its
-# RSM refuses raters with different numbers of categories (eight raters leave
-# categories unused). rm.facets keeps every rater on the full 0-6 set. It
-# integrates on a fixed grid; the 321-point grid reproduces mirt's log-likelihood,
-# so the cross-software M1-vs-M2 LR test is usable (approximate). The sirt default
-# grid is fitted too, as a check. Latent mean 0 in all models; RSM and PCM
-# estimate the latent variance (slopes 1), GPCM and GRM fix it to 1.
+# RSM refuses raters with different numbers of categories (some raters leave
+# categories unused, see category_usage.csv). rm.facets keeps every rater on the
+# full 0-6 set. It integrates on a fixed grid. The sirt default grid is fitted too,
+# as a check. Latent mean 0 in all models; RSM and PCM estimate the latent
+# variance (slopes 1), GPCM and GRM fix it to 1.
+#
+# Comparability across sirt and mirt (verified 2026-12-08, see
+# docs/revision_2026-12-08/methodological_verification_results.md): all four
+# log-likelihoods are the marginal log-likelihood of the same ratings without
+# dropped constants, so AIC and BIC can be compared. The SUPPORT differs: M1 gives
+# probability to all 7 categories for every rater, M2/M3/GRM only to the categories
+# a rater used. M2 is therefore a boundary case of the full-support partial credit
+# model, and the M1-vs-M2 chi-square has no established reference distribution:
+# it is reported as descriptive, not as a formal test. M2 vs M3 is a regular
+# nested comparison on the same support.
 #
 # Then: Cronbach's alpha and Krippendorff's alpha (reference values for common
 # practice), the GRM refitted on all raters (sensitivity), the overview table.
 #
-# Run after 01_grm.R:  Rscript R/02_comparison.R   (~20 min, mostly the Krippendorff bootstrap)
+# Run after 01_grm.R:  Rscript R/02_comparison.R   (~5 min)
 # ============================================================
 
 source(if (interactive()) "R/jrt_functions.R" else
@@ -60,7 +69,14 @@ saveRDS(m1, file.path(DIRS$models, "m1_rm_facets.rds"))
 saveRDS(m1_default, file.path(DIRS$models, "m1_default_grid.rds"))
 m1_person <- m1$person[match(rownames(wide), as.character(m1$person$pid)), ]
 stopifnot(nrow(m1$person) == N, !anyNA(m1_person$EAP), sum(m1$rater$N) == sum(rated))
-m1_npar <- J + K - 1  # J - 1 rater locations + K - 1 thresholds + latent variance
+# Free parameters: J - 1 rater locations (sum-to-zero) + K - 1 thresholds + latent
+# variance = J + K - 1. rm.facets reports one fewer (ic$np): it subtracts the
+# centring CODE b.rater.center = 2 from the number of raters instead of 1; its
+# count already includes the latent variance. mirt's own RSM gives J + K - 1 too.
+m1_npar <- J + K - 1
+# rm.facets stops when the largest parameter change is below globconv and the relative
+# deviance change below maxdevchange, or at maxiter; fewer iterations = criteria met.
+m1_maxiter <- formals(sirt::rm.facets)$maxiter
 m1_ll <- as.numeric(logLik(m1))
 m1_b <- setNames(m1$rater$b, as.character(m1$rater$rater))[raters]
 m1_tau <- as.numeric(m1$tau.item[1, ])
@@ -85,8 +101,9 @@ model_fit <- bind_rows(
              AIC = -2 * m1_ll + 2 * m1_npar, BIC = -2 * m1_ll + m1_npar * log(N),
              SABIC = -2 * m1_ll + m1_npar * log((N + 2) / 24), n_products = N, n_ratings = sum(rated),
              software = "sirt::rm.facets", family = "adjacent category",
-             converged = m1$iter < 1000, iterations = m1$iter,
-             note = sprintf("grid 321 points on [-8, 8]; rm.facets ic$np = %d", m1$ic$np)),
+             converged = m1$iter < m1_maxiter, iterations = m1$iter,
+             note = sprintf("grid 321 points on [-8, 8]; rm.facets ic$np = %d (one rater parameter too few, see script); converged = stopped before maxiter = %d (globconv = %g, maxdevchange = %g); all 7 categories for every rater",
+                            m1$ic$np, m1_maxiter, formals(sirt::rm.facets)$globconv, formals(sirt::rm.facets)$maxdevchange)),
   bind_rows(lapply(names(mirt_models), function(nm) {
     convergence_row(mirt_models[[nm]], nm) %>%
       mutate(software = "mirt", family = ifelse(nm == "GRM", "cumulative (not in LR ladder)", "adjacent category"))
@@ -104,12 +121,15 @@ lr_row <- function(a, b, label, df_formula, note) {
 }
 lr_tests <- bind_rows(
   lr_row("M1_RSM", "M2_PCM", "M1 vs M2: rater-specific thresholds", (J - 1) * (K - 2),
-         paste0("Across software (rm.facets vs mirt). df differ from (J-1)(K-2) when raters ",
+         paste0("DESCRIPTIVE, not a formal test: M1 has all 7 categories for every rater, M2 only the ",
+                "categories a rater used, so M2 is a boundary case and the chi-square reference distribution is not established. ",
+                "Across software (rm.facets vs mirt). df differ from (J-1)(K-2) when raters ",
                 "leave END categories unused (fewer step parameters in M2). ",
                 if (length(internal_gap_raters)) paste0("Raters with internal category gaps (",
                   paste(internal_gap_raters, collapse = ", "), ") make the nesting approximate.")
                 else "No rater has an internal category gap, so M1 is nested in M2.")),
-  lr_row("M2_PCM", "M3_GPCM", "M2 vs M3: rater-specific discriminations", J - 1, "mirt, same object"))
+  lr_row("M2_PCM", "M3_GPCM", "M2 vs M3: rater-specific discriminations", J - 1,
+         "mirt, same data and same category support; regular nested comparison"))
 save_csv(lr_tests, "lr_tests", "supplement")
 
 # --- theta estimates: correlations and ranking changes ------------------------------
@@ -123,6 +143,37 @@ save_csv(theta_cor, "theta_correlations", "supplement")
 score_agreement <- bind_rows(lapply(c("M1_RSM", "M2_PCM", "M3_GPCM"), function(m)
   rank_change(theta_tab[[m]], theta_tab$GRM) %>% mutate(model = m, reference = "GRM", .before = 1)))
 save_csv(score_agreement, "score_agreement", "main")
+
+# --- common ordering comparison (analysis specification of 2026-12-08) ---------------
+# The same metric for every alternative score (raw mean, M1, M2, M3) against the GRM
+# score, on the same products, in the same groups by number of ratings (1, 2, 3, 4,
+# 5+ and all): Kendall's tau-b, and the share of product pairs with different
+# alternative scores that the GRM orders the other way round. Pairs tied in the GRM
+# score are counted separately and are not reversals. This describes agreement of
+# scores, not their accuracy. score_agreement.csv, theta_correlations.csv and
+# raw_mean_vs_grm.csv are kept as they were (legacy, supplementary).
+stopifnot(!anyDuplicated(rownames(wide)), nrow(theta_tab) == N)
+scores_by_model <- tibble(product_id = rownames(wide), n_ratings = rowSums(rated),
+                          raw_mean = rowMeans(wide, na.rm = TRUE) + SCALE_MIN) %>%
+  bind_cols(theta_tab %>% select(M1_RSM, M2_PCM, M3_GPCM, GRM))
+grm_scores <- rd("product_scores")
+stopifnot(identical(as.character(grm_scores$product_id), scores_by_model$product_id),
+          max(abs(grm_scores$theta_eap - scores_by_model$GRM)) < 1e-8,
+          all(grm_scores$n_ratings == scores_by_model$n_ratings))
+save_csv(scores_by_model, "product_scores_by_model", "supplement")
+order_groups <- c(N_RATINGS_GROUPS, "all")
+score_ordering_common <- bind_rows(lapply(c("raw_mean", "M1_RSM", "M2_PCM", "M3_GPCM"), function(a) {
+  bind_rows(lapply(order_groups, function(g) {
+    i <- if (g == "all") rep(TRUE, N) else n_group(scores_by_model$n_ratings) == g
+    score_ordering(scores_by_model[[a]][i], scores_by_model$GRM[i]) %>%
+      mutate(comparison = a, reference = "GRM", n_ratings_group = g, .before = 1)
+  }))
+})) %>%
+  select(comparison, n_ratings_group, n_products, kendall_tau_b, share_strict_reversal,
+         n_pairs_eligible, n_strict_reversal, n_ref_tie, share_ref_tie, reference, n_pairs_total, n_alt_tie)
+# every alternative is compared on exactly the same products in each group
+stopifnot(all(tapply(score_ordering_common$n_products, score_ordering_common$n_ratings_group, function(v) length(unique(v))) == 1))
+save_csv(score_ordering_common, "score_ordering_common", "main")
 
 # --- rater parameters by model, threshold order, M3 discriminations ----------------
 pars_long <- function(m, nm) {
@@ -231,11 +282,13 @@ sensitivity <- tibble(
                "theta_pearson_common_products", "theta_spearman_common_products",
                "theta_mean_abs_diff", "theta_max_abs_diff", "share_products_changing_quintile",
                "a_max_abs_diff_common_raters", "a_pearson_common_raters"),
-  final_data = c(ncol(wide), sum(rated), nrow(wide), "", empirical_rel(fs_fin), marginal_rxx(grm),
+  final_data = c(ncol(wide), sum(rated), nrow(wide),
+                 if (nrow(excluded_raters)) paste0(paste(excluded_raters$rater_id, collapse = ";"), " (", paste(unique(excluded_raters$reason), collapse = "; "), ")") else "none",
+                 empirical_rel(fs_fin), marginal_rxx(grm),
                  rc$pearson, rc$spearman, mean(abs(th_all - th_fin)), max(abs(th_all - th_fin)),
                  rc$share_products_changing_quintile, max(abs(a_diff)), cor(a_of(grm_all), a_of(grm))) %>% as.character(),
   all_raters = c(ncol(wide_all), sum(!is.na(wide_all)), nrow(wide_all),
-                 paste(c(excluded_raters$rater_id, if (length(one_category)) paste0(one_category, " (one category, not estimable)")), collapse = ";"),
+                 if (length(one_category)) paste0(paste(one_category, collapse = ";"), " (one category used, no parameter estimable)") else "none",
                  empirical_rel(fs_all), marginal_rxx(grm_all), rep("", 7)) %>% as.character(),
   note = c(rep("", 4), "Var(theta)/(Var(theta)+mean(PSD^2))", "mirt::marginal_rxx (hypothetical full panel)",
            rep(sprintf("all-raters vs final GRM, %d common products", length(common)), 5),
@@ -246,9 +299,13 @@ save_csv(sensitivity, "sensitivity_rater_exclusion", "supplement")
 # C. Naive indices (reference values for common practice; not used downstream)
 # ==============================================================================
 N_BOOT <- if (QUICK) 20L else 1000L
-# JRT_SKIP_KRIPP_BOOT=1 skips the Krippendorff bootstrap (the slowest step, ~15 min):
-# the alpha is still computed, its CI is left empty.
-KRIPP_BOOT <- !nzchar(Sys.getenv("JRT_SKIP_KRIPP_BOOT"))
+# JRT_SKIP_KRIPP_BOOT=1 skips the Krippendorff bootstrap: the alpha is still computed,
+# its CI is left empty (never carried over from an earlier run). Unset, empty, 0 or
+# FALSE = the bootstrap runs. (Until 2026-12-08 any non-empty value, including 0,
+# skipped it, and the bootstrap was the slowest step; it now takes seconds.)
+KRIPP_BOOT <- !(tolower(Sys.getenv("JRT_SKIP_KRIPP_BOOT")) %in% c("1", "true", "yes"))
+if (!tolower(Sys.getenv("JRT_SKIP_KRIPP_BOOT")) %in% c("", "0", "false", "no", "1", "true", "yes"))
+  stop("JRT_SKIP_KRIPP_BOOT must be 1 (skip) or 0/unset (run), not '", Sys.getenv("JRT_SKIP_KRIPP_BOOT"), "'")
 MIN_PAIR_OVERLAP <- 3L  # a covariance needs at least this many shared products
 wide17 <- wide + SCALE_MIN  # back to 1-7
 overlap <- crossprod(rated * 1L)
@@ -256,6 +313,9 @@ overlap <- crossprod(rated * 1L)
 # Cronbach's alpha (consistency of the unweighted rater mean, tau-equivalence).
 # No product is rated by all raters, so covariances are pairwise; raters whose
 # covariance with some other rater is not computable are removed one at a time.
+# ARCHIVAL since 2026-12-08: the pairwise variant is still computed and saved but
+# not reported (it rests on a minority of the raters and most bootstrap
+# replications fail). The fully crossed block below goes to the supplement.
 pair_ok <- overlap >= MIN_PAIR_OVERLAP
 keep <- raters; removed <- character()
 repeat {
@@ -322,14 +382,29 @@ cronbach$seed <- SEED
 save_csv(cronbach, "cronbach_alpha", "supplement")
 
 # Krippendorff's alpha (ordinal): agreement of single ratings, raters interchangeable.
-message("02: Krippendorff's alpha", if (KRIPP_BOOT) paste0(" with bootstrap (", N_BOOT, " replications, slow)") else " (bootstrap skipped)")
+message("02: Krippendorff's alpha", if (KRIPP_BOOT) paste0(" with bootstrap (", N_BOOT, " replications)") else " (bootstrap skipped)")
+# The estimate comes from irr::kripp.alpha. The bootstrap replications use
+# kripp_alpha_ordinal() (jrt_functions.R), the same formula on category counts:
+# same resampled products as before (same seed, same sample.int calls), same values,
+# far faster. It is checked against irr on the data and on the first KRIPP_CHECK
+# replications in every run.
 rel_data <- t(wide17)  # raters x units; NA handled natively
 ka <- irr::kripp.alpha(rel_data, method = "ordinal")$value
+kripp_counts <- t(apply(wide17, 1, tabulate, nbins = K))  # products x categories 1-7
+stopifnot(abs(kripp_alpha_ordinal(kripp_counts) - ka) < 1e-10)
 set.seed(SEED)
 boot <- if (KRIPP_BOOT) vapply(seq_len(N_BOOT), function(b) {
-  idx <- sample.int(ncol(rel_data), replace = TRUE)
-  tryCatch(irr::kripp.alpha(rel_data[, idx], method = "ordinal")$value, error = function(e) NA_real_)
+  idx <- sample.int(nrow(kripp_counts), replace = TRUE)
+  tryCatch(kripp_alpha_ordinal(kripp_counts[idx, , drop = FALSE]), error = function(e) NA_real_)
 }, numeric(1)) else numeric(0)
+KRIPP_CHECK <- 3L
+if (KRIPP_BOOT) {
+  set.seed(SEED)
+  for (b in seq_len(KRIPP_CHECK)) {
+    idx <- sample.int(ncol(rel_data), replace = TRUE)
+    stopifnot(abs(irr::kripp.alpha(rel_data[, idx], method = "ordinal")$value - boot[b]) < 1e-10)
+  }
+}
 krippendorff <- tibble(
   method = "ordinal", alpha = ka,
   ci_low = if (KRIPP_BOOT) quantile(boot, 0.025, na.rm = TRUE) else NA_real_,
@@ -337,7 +412,7 @@ krippendorff <- tibble(
   ci_type = if (KRIPP_BOOT) "percentile bootstrap, resampling products" else "no bootstrap in this run (JRT_SKIP_KRIPP_BOOT)",
   n_boot = if (KRIPP_BOOT) N_BOOT else 0L, n_boot_failed = sum(is.na(boot)), seed = SEED,
   n_units = ncol(rel_data), n_pairable_units = sum(colSums(!is.na(rel_data)) >= 2), n_raters = nrow(rel_data),
-  package = paste0("irr ", packageVersion("irr")),
+  package = paste0("irr ", packageVersion("irr"), if (KRIPP_BOOT) "; replications by kripp_alpha_ordinal(), checked against irr"),
   interpretation = "Agreement (consensus) of single ratings; raters treated as interchangeable.")
 save_csv(krippendorff, "krippendorff_alpha", "supplement")
 
@@ -384,4 +459,5 @@ print(lr_tests %>% select(comparison, X2, df, df_expected_formula, p))
 print(overview %>% select(index, value))
 writeLines(c(paste("Run:", format(Sys.time()), " seed:", SEED, " quick:", QUICK), "", capture.output(sessionInfo())),
            file.path(DIRS$logs, "session_info.txt"))
+write_manifest("02_comparison")
 message("02 comparison: done")

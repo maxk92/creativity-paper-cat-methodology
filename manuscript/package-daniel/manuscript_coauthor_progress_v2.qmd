@@ -1,0 +1,256 @@
+---
+title: "How many ratings does a creative football action need? Reliability and rater differences in sparse creativity ratings"
+shorttitle: "Ratings needed for creative football actions"
+author:
+  - name: "Maximilian Klemp"
+    orcid: 0000-0003-4466-8136
+    email: maxklemp92@gmail.com
+    corresponding: true
+    affiliations:
+      - ref: dshs
+  - name: "Daniel Memmert"
+    # orcid: [AUTHOR TO CONFIRM: ORCID of Daniel Memmert]
+    affiliations:
+      - ref: dshs
+affiliations:
+  - id: dshs
+    name: "German Sport University Cologne"
+    department: "Institute of Exercise Training and Sport Informatics"
+    city: "Cologne"
+    country: "Germany"
+abstract: |
+  Expert panels judge the creativity of football actions, but how many ratings each action needs, and how rater differences affect scores when raters rate different actions, have not been calibrated. We analysed 10,958 CAT-style ratings of 3,843 actions by 34 raters on a 7-point scale in a sparse, connected design (median two ratings per action). We compared single-rating agreement and aggregate consistency with the reliability of judge response theory scores from a graded response model, estimated rater parameters and compared constrained (Rasch-family) models. Krippendorff's ordinal α was .385, an approximate pairwise Cronbach's α (19 raters) .963. The empirical reliability of obtained scores was .710, against .976 for a hypothetical full panel. In simulations from the fitted model (parameters treated as known), reliability rose from .510 for one rating to .822 for four, the smallest number reaching .80. Raters differed in severity, category use and discrimination; several rater parameters were imprecise, especially with few ratings. Likelihood-ratio tests and AIC favoured more flexible models, BIC the rating-scale model; all models ordered actions similarly. Studies should report the reliability of scores actually used alongside agreement and consistency; in sparse designs, the decision is ratings per action and rater linking, not panel size. The figure of four holds for this rater pool, scale, model and criterion; transfer to other products or pools is untested.
+keywords: [creative actions, consensual assessment technique, judge response theory, creativity assessment, rater heterogeneity, reliability, sparse ratings, football]
+format:
+  #wordcount-pdf: default
+  #docx:
+  #  number-sections: false
+  pdf:
+    keep-tex: true  # .tex (+ _files/ figures) kept for submission as an editable file
+    documentclass: article
+    number-sections: false
+    mainfont: "Linux Libertine O"  # has Greek glyphs (tau, theta, chi in table headers)
+    include-in-header:
+      text: |
+        \usepackage{xcolor}
+        \usepackage{soul}
+        \sethlcolor{yellow}
+        \usepackage[normalem]{ulem}
+filters:
+  - mark-highlight.lua
+  - coauthor_table_columns.lua
+  - quarto  # cross-references are resolved before citeproc runs
+  - narrative-and.lua  # runs citeproc itself, then "and" in narrative citations (APA)
+citeproc: false
+bibliography:
+  - /home/max/drive/phd_library.bib
+csl: /home/max/drive/utils/csl/apa-7th-edition.csl
+---
+
+# Introduction
+
+When creativity researchers compare products, the conclusions they draw depend on how those products are assessed. Although creativity is commonly defined in terms of originality and effectiveness [@stein1953; @runco2012], a definition alone does not specify how to measure these qualities [@barbot2019]. One widely used approach to product assessment is to draw on the judgements of others [@paca2019]. The consensual assessment technique [CAT; @amabile1982; @hennessey2011; @kaufman2024] relies on independent judgements by raters familiar with the relevant domain, allowing creativity to be evaluated without prescribing an explicit scoring rubric. Yet even raters familiar with the same domain may assign different scores to the same products while broadly agreeing on their relative creativity. Combining their judgements can yield more consistent scores than relying on any single rater [@amabile1982]. This raises a fundamental question for the design of creativity assessments: how many judgements are needed to obtain sufficiently reliable scores?
+
+To address this question, we examine the assessment of situated motor actions, using individual football actions as a case. We investigate how many ratings are needed per action, how raters differ in their judgements and how these differences affect the scores obtained. In doing so, we aim to extend empirical guidance on the design of subjective creativity assessments to creative products that emerge through action in dynamic environments.
+
+## How many ratings are enough?
+
+The answer depends on more than the size of the rating panel. As @amabile1982 noted, the reliability of an aggregated rating depends on both the correspondence between individual raters and the number of raters contributing to the score. A large panel can thus yield a highly consistent aggregate despite considerable disagreement between individual raters. Cronbach's alpha, commonly used in CAT studies to quantify the consistency of aggregated ratings, reflects this dependence on panel size. Moreover, consistency does not establish the validity of the resulting scores: @kaufman2008a reported an alpha of .94 for a panel of 106 novices judging poems, although their aggregated judgements correlated only .22 with those of experts. The distinction between agreement, aggregate consistency and the precision of the scores used in subsequent analyses is therefore important when designing creativity assessments [@cseh2019; @stefanic2015; @barth2021].
+
+Empirical guidance on rating design varies considerably across assessment settings. While five to ten raters are commonly recommended for the CAT [@kaufman2008], a review of 84 studies of subjective creativity assessment found considerable variation in the domains, rater populations and scales employed, with panel sizes ranging from two to 850 [@long2022]. Generalizability studies have shown that relatively few raters may suffice when assessing individuals across divergent-thinking responses [@silvia2008] or captions [@kaufman2007], but the number of tasks [@hass2018; @vanhooijdonk2022] and the nature of those tasks [@long2015] also influence the reliability of person-level scores. Studies concerned with the assessment of individual products have reported different requirements, depending on the products and raters: panels of ten novices did not achieve the consistency of expert panels for poems [@kaufman2008a] or for short stories and engineering designs [@kaufman2013], while studies of non-expert judgements suggested seven or more raters for fashion outfits [@barth2021] and ten to fifteen for design products [@terai2026].
+
+More recently, @forthmann2025 used a model-based simulation to investigate the number of ratings needed to score individual alternate-uses responses in incomplete rating designs. Four ratings per response were sufficient, on average, to exceed a correlation of .80 between estimated and simulated true scores. This criterion corresponds to a squared correlation of .64, which the authors define as reliability, rather than a reliability of .80 [@forthmann2025, p. 7]. As these studies illustrate, published recommendations concern different objects of measurement, rater populations and reliability criteria. In particular, evidence on the reliability of person-level scores aggregated across several responses cannot be transferred directly to scores for individual products. Evidence on the number of ratings needed must therefore be relevant to the products and rating procedures under investigation [@cseh2019; @vanhooijdonk2022].
+
+## Assessing situated creative actions
+
+Much of the available evidence on rating design concerns verbal products, including divergent-thinking responses [@silvia2008; @forthmann2025], poems [@kaufman2008a], short stories [@kaufman2013] and captions [@kaufman2007], or relatively static nonverbal products, including collages [@amabile1982], engineering designs [@kaufman2013] and fashion outfits [@barth2021]. Creativity assessment beyond verbal and static products is nevertheless well established. The CAT and related procedures have been applied to musical compositions [@hickey2001; @stefanic2015] and group musical performances [@stefanic2015], drawings [@dollinger2005] and video-recorded choreographies [@clements2018]. What remains less well understood is how to design reliable assessments of individual creative actions produced in response to changing constraints in dynamic, time-constrained environments. Football provides a particularly relevant setting in which to investigate this problem.
+
+Unlike a verbal idea or a static artefact, a football action is an embodied solution to a situated problem. Creative motor actions emerge from the interaction of performers with their environment [@orth2017; @vaughan2019; @rasmussen2019]. In competitive football, this environment is constantly changing: players generate and select action options under time constraints and must process substantial amounts of information within a short period [@raab2007; @memmert2011b]. An action's originality and effectiveness must consequently be interpreted in relation to the situation in which it was performed, including the positions and behaviour of teammates and opponents and the alternatives available to the player. When judging video footage, raters interpret the action in light of the context visible in the clip; the time pressure characterises the production of the action, not necessarily its assessment. Football actions thus combine characteristics that distinguish them from many of the products for which psychometric design recommendations have been established. Whether recommendations from those settings are transferable to such actions remains an empirical question.
+
+The distinction between generating an idea and realising it in action also matters for what creativity assessments measure. Taxonomies of creativity assessment distinguish between the creative process (how creative outcomes are generated) and the creative product (the outcomes themselves) [@rhodes1961; @batey2012]. Divergent-thinking tasks typically assess creative potential by eliciting multiple ideas in response to a prompt [@reiterpalmon2019]. Although the ideas generated can themselves be evaluated as creative products, they do not necessarily tell us how creatively a person acts in a real situation. In sport, much research has operationalised creativity through divergent thinking [@safardilha2019], for example by asking players to generate solutions to video-based game situations [@memmert2013; @roca2018] or by assessing behaviour across controlled game tests [@memmert2010]. In a field experiment, @zahno2023 found that improvements in football-specific divergent thinking did not translate into more creative on-field actions, whereas motor-skill training yielded greater improvements in the creativity of executed actions. Independent judgements of actual behaviour therefore provide a way to investigate an aspect of creativity that cannot be assumed to be captured by idea-generation measures alone.
+
+Existing studies have used subjective ratings to assess creative football behaviour in match footage and competitive play [@kempe2018; @joode2023], as well as in controlled game situations [@memmert2010; @zahno2023; @zahno2024]. Several of these studies relied on small panels of coaches or trained raters and reported reliability for the particular panel employed [@kempe2018; @memmert2010; @joode2023; @zahno2023]. To our knowledge, however, empirical evidence on the number of ratings required to obtain sufficiently precise scores for individual football actions is still lacking. Establishing such evidence would extend the psychometric basis of creativity assessment to a class of dynamic, embodied and situated creative products that has already been studied substantively but for which rating-design requirements remain poorly understood.
+
+## Rating design and rater differences
+
+Assessing creative actions at scale makes this measurement problem particularly consequential. With thousands of actions to evaluate, having every rater judge every action may be impractical. In a sparse rating design, a pool of raters instead evaluates overlapping subsets of products, reducing individual workloads [for related approaches, see @primi2019; @forthmann2025; @goecke2024]. Under such a design, the size of the overall rater pool is no longer equivalent to the number of ratings contributing to each product score. Even a highly consistent panel, if considered as a whole, need not yield reliable scores for actions evaluated by only a few of its members. Consequently, agreement between individual ratings, aggregate consistency, reliability of the scores actually obtained and reliability under a hypothetical complete-panel design answer distinct questions.
+
+Sparse designs also make differences between raters particularly relevant. If raters differ in how leniently they judge creativity, actions rated by different subsets may receive different scores partly because of who evaluated them rather than because of differences in the underlying creativity of the actions [@primi2019; @myszkowski2019]. Raters may also differ in how they use the response categories and in how sharply their judgements differentiate between products of different creativity levels. The assessment-design question thus extends beyond how many ratings are collected to whether differences among the contributing raters should be accounted for when scoring products.
+
+Psychometric models for analysing ratings and accounting for rater differences are well established. These models differ in how flexibly they represent rater behaviour. Judge response theory [JRT; @myszkowski2019; @myszkowski2021] provides a framework for applying item response theory (IRT) to creativity judgements by treating raters as items and products as persons. Within the Rasch family, many-facet models allow rater severity to vary and can accommodate incomplete but connected rating designs [@linacre1989; @eckes2015]. The rating-scale formulation [@andrich1978] assumes a common category structure, whereas the partial credit formulation [@masters1982] allows raters to differ in how they use response categories. Both formulations nevertheless assume that raters discriminate equally between products of different creativity levels. The generalized partial credit model [@muraki1992] relaxes this further constraint by allowing discrimination to vary across raters. An alternative with comparable flexibility is the graded response model [@samejima1969], which models cumulative response probabilities rather than the relative probabilities of adjacent categories. Under this framework, the precision of a product score depends not only on the number of ratings but also on the measurement properties of the contributing raters. JRT has been applied to several creativity assessment settings [e.g., @barbot2023; @pellegrino2025; @myszkowski2025], including the planning of sparse rating designs [@forthmann2025; @goecke2024].
+
+Importantly, accounting for rater differences in a more flexible model does not necessarily yield substantially different product scores. For example, @pellegrino2025 found that conventional and rater-adjusted scores were highly similar in a divergent-thinking assessment with high rater agreement. Comparing these progressively less constrained models can help establish whether relaxing the assumptions improves model fit and whether greater flexibility has practical consequences for the resulting scores [@myszkowski2021]. These are complementary questions when developing rating-design recommendations for creative actions: the measurement properties of the individual ratings matter insofar as they affect the scores on which substantive creativity research depends.
+
+## The present study
+
+The present exploratory study investigates the measurement requirements of creativity ratings of individual football actions using 10,958 ratings of 3,843 actions by 34 raters in an incomplete but connected rating design. We use the term CAT-style ratings because the procedure was informed by the CAT but departed from some of its conventions and the raters' domain familiarity was not established (see Method). Our primary aim is to establish a conditional benchmark for the number of ratings needed to obtain reliable scores of individual actions. To contextualise this benchmark, we examine differences among raters and the consequences of alternative scoring models. The observed scores are examined alongside conventional agreement and consistency indices, and simulations are used to investigate the implications of alternative rating assignments. Three research questions guide the study:
+
+**RQ1 (number of ratings and reliability).** How reliable are the creativity scores obtained, how does product-level precision vary with the number of ratings received, and how many ratings per action are needed to achieve a target reliability under the fitted model?
+
+**RQ2 (rater differences).** How do raters differ in severity, category use, discrimination and measurement information, and how precisely can these differences be estimated?
+
+**RQ3 (model assumptions and consequences for scoring).** How well are different assumptions about rater behaviour supported by the data, and to what extent do estimated scores, rankings and reliability depend on the scoring model?
+
+By investigating these questions, the study contributes empirical guidance for the design of subjective creativity assessments of situated motor actions. More broadly, it illustrates why recommendations about rating design should be grounded in the reliability of the product scores that researchers actually use, rather than in the consistency or size of the overall rating panel alone. The focus is on measurement precision within the investigated rating setting, rather than on the validity of the creativity judgements themselves.
+
+# Method
+
+## Overview
+
+The present study analyses creativity ratings of individual football actions. A psychometric investigation of the ratings was planned before data collection, but the decision to use a judge response theory (JRT) framework was made after the initial ratings became available. The analyses were exploratory, and no confirmatory hypotheses were formulated. The study was not preregistered. 
+
+Raters independently judged video clips of football actions in a randomised order. We refer to these judgements as CAT-style ratings rather than conventional consensual assessment technique (CAT) ratings [@amabile1982; @hennessey2011] because raters were given a definition of creativity, the rating design was incomplete, and the domain familiarity required by the CAT was not established.
+
+The study was approved by the Ethics Committee of the German Sport University Cologne ([To Do: ethics approval reference number]{.mark}). Raters were provided with a participant information sheet in PDF format within the rating application and gave informed consent by ticking a checkbox before submitting ratings.
+
+## Raters
+
+Raters were recruited on an ongoing basis over a period of more than one year through personal communication, social media advertisements, and announcements at university events and lectures. Recruitment was not restricted by predefined eligibility criteria, and no minimum level of football expertise was required. Raters received no financial compensation.
+
+Age, gender and self-reported sporting experience were recorded. As indicators of football-specific and broader sporting expertise, raters were asked about their experience watching, playing and coaching football and other sports, as well as their coaching qualifications. Recruitment was deliberately open to raters with varying levels of expertise to permit subsequent investigation of the relationship between expertise and rating behaviour. Previous experience with creativity assessment was not assessed. All raters received the same application-based familiarisation and definition of creativity (see Rating procedure), with no additional training. The present analyses examine rater differences but do not investigate expertise as an explanatory variable.
+
+Of the 39 raters with ratings remaining after initial data cleaning, 34 met the analytical inclusion criterion described below (Data preparation and final data). The retained raters contributed between 17 and 1,174 ratings each (@tbl-design-summary).
+
+## Products and stimulus material
+
+Each rated product was an individual football action corresponding to an event in the publicly available StatsBomb event data [@statsbomb2024]. We use *product* when referring to the unit of analysis and *action* when referring to the football content. The candidate pool comprised matches from international competitions, including the men's and women's World Cups and European Championships, the Africa Cup of Nations and the Copa América. Matches were sampled from this pool, and actions were subsequently sampled within the selected matches using a stratified random sampling procedure. The sampling procedure was intended to increase the representation of actions in the opponents' half relative to their frequency in the underlying event data, targeting an approximately equal representation of actions in the two halves of the pitch. This was intended to include a broader range of potentially creative actions; creativity itself was not known at the time of selection.
+
+[To Do: competition editions, selected matches, eligible event types and stratified sampling procedure]{.mark}
+
+Full-match television broadcast footage was obtained from Wyscout. The temporal offset between the event-data timestamps and the corresponding footage was annotated manually for each match. Individual clips were then extracted automatically using a standardised time window before and after the synchronised StatsBomb event timestamp. Clips retained the broadcast perspective, including the surrounding play and, where visible, the outcome of the action. Outcomes were not masked, both to retain the situational context and because the point at which an outcome becomes apparent varies across actions. Raters were nevertheless instructed to judge the intention or idea and expected probability of success rather than the actual outcome (see Rating procedure).
+
+[To Do: clip duration and synchronisation details]{.mark}
+
+## Rating procedure
+
+Ratings were collected using a browser-based, open-source application written in Streamlit (github.com/maxk92/streamlit-creativity-rating-app). The interface displayed the video clip, which played in a loop, together with metadata and a pitch sketch identifying the action. The order of the clips was randomised, familiarisation clips preceded the rating, and progress was saved per participant. [To Do: data collection dates, familiarisation, viewing conditions and contextual cues]{.mark}
+
+Before the familiarisation clips, raters read a definition of creativity, in German or English, which follows the standard definition of creativity as originality and effectiveness [@stein1953; @runco2012]. A creative football action was described as one that deviates from the norm, appears surprising and is potentially advantageous for one's own team. Raters were instructed to consider the intention or idea and expected probability of success rather than the actual outcome. The definition remained available throughout the rating procedure. Providing a definition departs from the CAT procedure of giving raters no explicit criteria [@hennessey2011] and resembles the procedure used in trained-rater studies in sport [@kempe2018; @memmert2010]. [To Do: frame of reference and additional instructions]{.mark}
+
+Creativity was rated on a unipolar 7-point scale with verbal labels at the endpoints only: 1 ("not creative") and 7 ("very creative"). Seven response categories fall within the range recommended in the rating-scale literature [@preston2000; @lozano2008]. A unipolar scale was used to represent the amount of creativity rather than valence around a neutral point. The interface also displayed 7-point scales for technical correctness and aesthetic appeal, allowing the separation of these dimensions from creativity to be examined in subsequent work, as recommended by @amabile1982 for new tasks. Neither dimension is analysed here. An "action not recognised" option allowed raters to indicate that they could not identify the action. [To Do: presentation order and response requirements for the rating scales]{.mark}
+
+## Rating design
+
+The same allocation algorithm was used for all raters, irrespective of recruitment channel. Actions were selected at random from the eligible pool, excluding actions the respective rater had already rated. The application allowed a rating-count threshold to be activated, restricting the pool of eligible actions to those with fewer than a specified number of ratings. During parts of data collection, this option was used with a target of four ratings per action to increase the number of actions reaching that target. Consequently, assignment was random within the eligible pool rather than necessarily across the entire stimulus pool at every stage of data collection. Each rater assessed only a subset of the products, resulting in an incomplete rating design.
+
+[To Do: allocation implementation, rating-count threshold and stopping rules]{.mark}
+
+The realised design was sparse but connected: all retained raters and products belonged to one connected component. This provides the linking structure for joint calibration of rater parameters and product scores [@eckes2015], subject to the model's identification constraints and the adequacy of the available data. The realised rating counts and overlap are reported below.
+
+For marginal maximum likelihood estimation, we assume that the mechanism generating missing ratings is ignorable for inference about the model parameters. Random selection within the eligible pool supports this assumption for design-induced missingness, provided that eligibility and assignment did not depend on unobserved ratings in a way that would render the missingness non-ignorable. The rating-count restriction and random assignment do not establish ignorability for assigned actions that were not completed or could not be recognised, nor do they imply that the realised number of ratings per product was randomly determined. [To Do: recording of incomplete assignments]{.mark}
+
+## Data preparation and final data
+
+The raw export contained 12,522 rows. Before pseudonymisation, accounts belonging to the same person were unified, without removing observations. We then excluded 1,479 observations marked "action not recognised" (11.8% of the raw export), one out-of-range rating and 33 duplicate entries from 32 rater–product pairs, retaining the entry with the latest timestamp. Potential reasons for non-recognition include inaccuracies in the manually annotated synchronisation offsets, broadcast close-ups or graphical overlays (e.g. substitution announcements) obscuring the action, and rapid sequences of play in which the target action is difficult to identify despite the contextual information displayed in the application. After these steps, 11,009 ratings from 39 raters remained.
+
+[To Do: non-recognition and missingness by rater and action]{.mark}
+
+Raters with fewer than 15 ratings were excluded as an operational inclusion criterion intended to mitigate estimation difficulties arising from very sparse rater data, given that the more flexible models could require up to seven parameters per rater. [To Do: rationale for the 15-rating threshold]{.mark} This excluded five raters and their 51 ratings. <!-- NOTE 2026-12-02: R37 (21 ratings) is currently excluded manually on top of the 15-rating rule (see excluded_raters.csv); the exclusion criterion is still to be decided (possibly a higher cut-off). Revise this description when it is settled. --> One product rated only by excluded raters was consequently absent from the final data. The sensitivity of the estimated product scores to this exclusion was examined by refitting the primary scoring model with the excluded raters where estimation was possible.
+
+The final data comprised 10,958 ratings of 3,843 products by 34 raters (@tbl-design-summary). Responses on the original 1–7 scale were coded as 0–6 internally. Products received a mean of 2.851 ratings (median 2, range 1–14, harmonic mean 1.977), including 795 products with a single rating. The proportion of observed cells in the product-by-rater matrix was .084. Of the 561 rater pairs, 92 shared no products, and the median pairwise overlap was 11 products. Twelve raters did not use all seven response categories, including one rater (R27) who left an internal category unused. The treatment of unused categories affects the interpretation and comparability of category parameters across raters and models.
+
+[To Do: category recoding and model-specific treatment of unused categories]{.mark}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#tbl-design-summary >}}
+
+## Data analysis — To Dos
+
+- [To Do: Measurement models — describe the JRT framework, model constraints and estimation.]{.mark}
+- [To Do: RQ1 — Reliability and rating design — define score estimation, agreement and reliability indices, uncertainty quantification, and the two rating-count simulations.]{.mark}
+- [To Do: RQ2 — Rater differences — describe severity, category use, discrimination, measurement information and parameter uncertainty.]{.mark}
+- [To Do: RQ3 — Model assumptions and scoring — describe model comparisons and agreement between raw and model-based scores and rankings.]{.mark}
+- [To Do: Sensitivity analyses, software and reproducibility — document the implemented checks, software and data/code availability.]{.mark}
+
+# Results
+
+- Final data: 10,958 ratings of 3,843 actions by 34 raters (see @tbl-design-summary).
+- [To Do: report descriptive demographics and football expertise of the retained raters.]{.mark}
+
+## Reliability of the scores and number of ratings (RQ1)
+
+- Empirical reliability of the obtained GRM scores: .710; hypothetical full-panel reliability: .976. Ordinal Krippendorff's alpha: .385; approximate pairwise Cronbach's alpha: .963 (19 raters).
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/03_jrt_supplement.ipynb#tbl-reliability-overview >}}
+
+- Observed mean posterior precision first reached .80 for products with four ratings (.812).
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#tbl-grm-reliability-by-n >}}
+
+- In the model-based projection, reliability increased from .510 with one rating to .822 with four; four was the smallest rating count reaching .80. The simulation treats fitted rater parameters as known.
+- In the top-up simulation, reliability increased from .708 under the realised design to .831 with at least four ratings per action (6,189 additional ratings).
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#fig-grm-reliability-observed-vs-simulated >}}
+
+## Rater differences (RQ2)
+
+- Raters differed in raw category use and model-adjusted severity; raw means did not always reflect the severity ordering.
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#fig-category-usage-shares >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#fig-m1-rater-severity >}}
+
+- GRM discrimination ranged from 0.65 to 4.07, with considerable uncertainty for some raters. Raters also differed in category thresholds and measurement information.
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#fig-grm-rater-discrimination-ci >}}
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#fig-grm-rater-information-ci >}}
+
+## Model constraints and consequences for the scores (RQ3)
+
+- Likelihood-ratio tests and AIC favoured relaxing the adjacent-category model constraints; BIC favoured the rating-scale model (M1). The GRM had the lowest AIC overall.
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#tbl-model-fit >}}
+
+- Raw mean and GRM score rankings differed (Kendall's tau-b .776–.813 across rating-count groups); equal raw means could correspond to different model-based scores.
+
+{{< embed ../data-analysis/creativity-ratings-psychometrics/notebooks/02_jrt_results.ipynb#tbl-raw-mean-vs-grm >}}
+
+- The four model-based score rankings were highly similar (Spearman correlations with the GRM: .979–.996), although some actions changed quintile.
+
+# Discussion
+
+## RQ1: Reliability and the number of ratings per action
+
+- [To Do: Distinguish single-rating agreement, aggregate consistency, obtained-score reliability and hypothetical full-panel reliability.]{.mark}
+- [To Do: Interpret the observed precision and simulated four-rating benchmark in the context of sparse assignments.]{.mark}
+- [To Do: Compare with previous CAT and model-based rating-design evidence, including differences in measurement targets and reliability criteria.]{.mark}
+- [To Do: Discuss the practical trade-off between coverage of the action pool and ratings per action.]{.mark}
+
+## RQ2: Rater differences
+
+- [To Do: Discuss differences in severity, category use, discrimination and measurement information.]{.mark}
+- [To Do: Distinguish descriptive response tendencies from model-adjusted rater parameters.]{.mark}
+- [To Do: Consider the precision of individual rater estimates and implications of unequal workloads.]{.mark}
+
+## RQ3: Model constraints and consequences for scoring
+
+- [To Do: Interpret conflicting model-selection criteria and the trade-off between parsimony and flexibility.]{.mark}
+- [To Do: Discuss similarities and differences in action scores and rankings across models and relative to raw means.]{.mark}
+- [To Do: Distinguish adjustment for rater differences from evidence of improved scoring accuracy.]{.mark}
+
+## Implications for assessing creative actions
+
+- [To Do: Position the contribution within the literature on dynamic, embodied and situated creative products.]{.mark}
+- [To Do: Emphasise conditional, product-level rating-design guidance rather than a universal panel size.]{.mark}
+- [To Do: Discuss reporting of obtained-score reliability, ratings per action, rater linking and parameter uncertainty.]{.mark}
+- [To Do: Consider practical implications of rater-adjusted scoring for selecting and ranking creative actions.]{.mark}
+
+## Limitations and future research
+
+- [To Do: Scope and generalisability: one product class, rating scale, heterogeneous rater sample and stratified action pool.]{.mark}
+- [To Do: Validity and expertise: no minimum expertise criterion, untested relationship between expertise and rating behaviour, and departures from conventional CAT; outcome visibility and stimulus context.]{.mark}
+- [To Do: Incomplete rating design, non-recognition and assumptions about missingness; observational nature of realised rating counts.]{.mark}
+- [To Do: Model adequacy, sparse estimation, parameter uncertainty and limitations of the conventional reliability indices and simulations.]{.mark}
+- [To Do: Unmodelled temporal/session effects and differential rater functioning.]{.mark}
+
+# Conclusion
+
+- [To Do: Summarise the contribution to rating-design evidence for individual situated creative actions.]{.mark}
+- [To Do: Highlight the conditional four-rating benchmark and the distinction between obtained-score and full-panel reliability.]{.mark}
+- [To Do: Summarise rater heterogeneity and the comparatively similar model-based rankings.]{.mark}
+- [To Do: Emphasise matching rating design, scoring model and reliability criterion to the products and intended use of scores.]{.mark}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,3995 @@
+>> R/01_grm.R  (14:08:29)
+01 GRM: reading /home/max/drive/projects/2-Creativity/11-paper-CAT-methodology/data-analysis/creativity-ratings-psychometrics/data/processed/ratings_long_clean.csv
+  wrote results/data/excluded_raters.csv
+  excluded raters (< 15 ratings or manual): R20, R21, R28, R29, R45; 31 ratings removed, 1 products dropped
+  wrote results/data/ratings_wide.csv
+  wrote results/supplement/category_usage.csv
+  wrote results/supplement/design_summary_ratings_per_product.csv
+  wrote results/main/design_summary_raters.csv
+  wrote results/main/design_summary.csv
+# A tibble: 27 × 2
+   quantity                                  value              
+   <chr>                                     <chr>              
+ 1 n_ratings                                 11837              
+ 2 n_products                                3843               
+ 3 n_raters                                  40                 
+ 4 min_ratings_per_rater (exclusion cut-off) 15                 
+ 5 raters_excluded                           R20;R21;R28;R29;R45
+ 6 ratings_excluded                          31                 
+ 7 products_dropped                          1                  
+ 8 n_categories                              7                  
+ 9 scale                                     1-7                
+10 internal_coding                           rating - 1 (0-6)   
+11 ratings_per_product_mean                  3.08014571948998   
+12 ratings_per_product_median                3                  
+13 ratings_per_product_min                   1                  
+14 ratings_per_product_max                   14                 
+15 ratings_per_product_harmonic_mean         2.11848713144987   
+16 products_with_1_rating                    757                
+17 ratings_per_rater_min                     44                 
+18 ratings_per_rater_max                     1174               
+19 matrix_fill                               0.0770036429872495 
+20 n_components                              1                  
+21 rater_pairs_total                         780                
+22 rater_pairs_without_overlap               130                
+23 rater_pairs_overlap_median                9                  
+24 raters_with_category_gaps                 12                 
+25 raters_with_internal_gap                  1                  
+26 duplicate_pairs_resolved_in_00            48                 
+27 duplicate_pairs_conflicting               1                  
+01 GRM: fitting mirt graded model (3843 products x 40 raters)
+"R27" re-mapped to ensure all categories have a distance of 1
+  wrote results/supplement/convergence.csv
+  converged=TRUE after 171 EM cycles; information matrix PD=TRUE
+  wrote results/main/rater_parameters.csv
+  wrote results/supplement/product_scores.csv
+  wrote results/main/reliability_by_n_ratings.csv
+  wrote results/main/rater_information_grid.csv
+  wrote results/supplement/rater_information_summary.csv
+  wrote results/supplement/panel_information_grid.csv
+  wrote results/supplement/reliability_summary.csv
+# A tibble: 18 × 2
+   quantity                                                           value
+   <chr>                                                              <dbl>
+ 1 empirical_marginal_reliability (primary; actual scores)           0.721 
+ 2 model_based_marginal_reliability_mirt (hypothetical full panel)   0.979 
+ 3 model_based_marginal_reliability_grid (check)                     0.979 
+ 4 var_theta_eap                                                     0.721 
+ 5 mean_psd_squared                                                  0.279 
+ 6 rel_post_min                                                      0.0586
+ 7 rel_post_p10                                                      0.506 
+ 8 rel_post_q1                                                       0.639 
+ 9 rel_post_median                                                   0.754 
+10 rel_post_q3                                                       0.832 
+11 rel_post_p90                                                      0.885 
+12 rel_post_max                                                      0.953 
+13 rel_post_mean                                                     0.721 
+14 rel_post_iqr                                                      0.193 
+15 consistency_cor_rel_post_rel_info                                 0.956 
+16 consistency_mean_diff_rel_info_minus_rel_post                     0.0118
+17 consistency_max_abs_diff                                          0.320 
+18 products_abs_diff_gt_0.1                                        232     
+  wrote results/main/raw_mean_vs_grm.csv
+  wrote main/figures/grm_raw_mean_vs_theta.{png,svg}
+  wrote main/figures/grm_category_response_functions.{png,svg}
+  wrote main/figures/grm_rater_information.{png,svg}
+  wrote supplement/figures/grm_rater_information_shares.{png,svg}
+  wrote supplement/figures/grm_panel_information_reliability.{png,svg}
+  wrote supplement/figures/grm_rel_post_histogram.{png,svg}
+  wrote supplement/figures/grm_rel_post_by_n_ratings.{png,svg}
+  wrote supplement/figures/grm_rel_post_by_theta.{png,svg}
+  wrote supplement/figures/grm_rel_consistency.{png,svg}
+01 GRM: parameter draws for 95% intervals
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+  wrote results/supplement/reliability_ci.csv
+  wrote results/supplement/parameter_draw_diagnostics.csv
+  wrote results/supplement/parameter_draw_rejections_by_rater.csv
+  parameter draws: 200 accepted, 272 rejected of 472 (57.6%)
+  wrote results/main/rater_information_ci.csv
+01 GRM: rater fit (infit/outfit, S-X2 by multiple imputation)
+Warning in sqrt(colSums((pf$C/pf$W^2)/N^2, na.rm = TRUE) - 1/N) :
+  NaNs produced
+Warning: Imputing too much data can lead to very conservative results. Use with caution.
+Warning: Imputing too much data can lead to very conservative results. Use with caution.
+Warning: Imputing too much data can lead to very conservative results. Use with caution.
+Warning: Imputing too much data can lead to very conservative results. Use with caution.
+Warning: Imputing too much data can lead to very conservative results. Use with caution.
+Warning: Imputing too much data can lead to very conservative results. Use with caution.
+Warning: Imputing too much data can lead to very conservative results. Use with caution.
+Warning: Imputing too much data can lead to very conservative results. Use with caution.
+Warning: Imputing too much data can lead to very conservative results. Use with caution.
+Warning: Imputing too much data can lead to very conservative results. Use with caution.
+Warning: Imputing too much data can lead to very conservative results. Use with caution.
+Warning: Imputing too much data can lead to very conservative results. Use with caution.
+Warning: Imputing too much data can lead to very conservative results. Use with caution.
+Warning: Imputing too much data can lead to very conservative results. Use with caution.
+Warning: Imputing too much data can lead to very conservative results. Use with caution.
+Warning: Imputing too much data can lead to very conservative results. Use with caution.
+Warning: Imputing too much data can lead to very conservative results. Use with caution.
+Warning: Imputing too much data can lead to very conservative results. Use with caution.
+Warning: Imputing too much data can lead to very conservative results. Use with caution.
+Warning: Imputing too much data can lead to very conservative results. Use with caution.
+  wrote results/supplement/rater_fit.csv
+  wrote results/supplement/q3.csv
+  wrote results/supplement/global_fit.csv
+  wrote results/logs/run_manifest.csv
+01 GRM: done
+>> R/02_comparison.R  (14:13:14)
+02: fitting M1 (sirt::rm.facets, 321-point grid) and the sirt default-grid check
+...........................................................
+Iteration 1     2026-12-08 14:13:18.125824 
+  M steps b.rater parameter  |----  4 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=40791.466
+    Maximum b.rater parameter change=0.219684
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=1.665437
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.926 
+...........................................................
+Iteration 2     2026-12-08 14:13:19.52689 
+  M steps b.rater parameter  |---  3 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36819.7547 | Deviance change=3971.71129
+    Maximum b.rater parameter change=0.154982
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.496924
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.927 
+...........................................................
+Iteration 3     2026-12-08 14:13:20.318272 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36629.8202 | Deviance change=189.934469
+    Maximum b.rater parameter change=0.060713
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.236164
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.935 
+...........................................................
+Iteration 4     2026-12-08 14:13:21.392487 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36591.4737 | Deviance change=38.346515
+    Maximum b.rater parameter change=0.023617
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.172532
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.943 
+...........................................................
+Iteration 5     2026-12-08 14:13:22.437404 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36568.8922 | Deviance change=22.581508
+    Maximum b.rater parameter change=0.013693
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.141684
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.95 
+...........................................................
+Iteration 6     2026-12-08 14:13:23.19084 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36553.0795 | Deviance change=15.812736
+    Maximum b.rater parameter change=0.010096
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.119435
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.956 
+...........................................................
+Iteration 7     2026-12-08 14:13:23.981882 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36541.6156 | Deviance change=11.463907
+    Maximum b.rater parameter change=0.007927
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.10164
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.961 
+...........................................................
+Iteration 8     2026-12-08 14:13:25.106669 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36533.1955 | Deviance change=8.420085
+    Maximum b.rater parameter change=0.006462
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.086977
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.966 
+...........................................................
+Iteration 9     2026-12-08 14:13:25.909802 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36526.9623 | Deviance change=6.233214
+    Maximum b.rater parameter change=0.005381
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.074726
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.969 
+...........................................................
+Iteration 10     2026-12-08 14:13:26.949211 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36522.3224 | Deviance change=4.639844
+    Maximum b.rater parameter change=0.004535
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.064415
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.972 
+...........................................................
+Iteration 11     2026-12-08 14:13:27.703902 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36518.8525 | Deviance change=3.469956
+    Maximum b.rater parameter change=0.003854
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.055672
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.975 
+...........................................................
+Iteration 12     2026-12-08 14:13:28.45768 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36516.2477 | Deviance change=2.604783
+    Maximum b.rater parameter change=0.003295
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.048235
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.978 
+...........................................................
+Iteration 13     2026-12-08 14:13:29.177589 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36514.2862 | Deviance change=1.961519
+    Maximum b.rater parameter change=0.002831
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.041873
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.98 
+...........................................................
+Iteration 14     2026-12-08 14:13:29.874759 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36512.805 | Deviance change=1.481205
+    Maximum b.rater parameter change=0.002443
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.036417
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.981 
+...........................................................
+Iteration 15     2026-12-08 14:13:30.627199 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36511.6838 | Deviance change=1.121157
+    Maximum b.rater parameter change=0.002117
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.031712
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.983 
+...........................................................
+Iteration 16     2026-12-08 14:13:31.417545 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36510.8334 | Deviance change=0.850385
+    Maximum b.rater parameter change=0.001841
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.027658
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.984 
+...........................................................
+Iteration 17     2026-12-08 14:13:32.457322 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36510.1872 | Deviance change=0.646212
+    Maximum b.rater parameter change=0.001605
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.024152
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.986 
+...........................................................
+Iteration 18     2026-12-08 14:13:33.243634 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36509.6953 | Deviance change=0.491919
+    Maximum b.rater parameter change=0.001404
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.021109
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.987 
+...........................................................
+Iteration 19     2026-12-08 14:13:34.349476 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36509.3203 | Deviance change=0.37501
+    Maximum b.rater parameter change=0.001231
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.018468
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.988 
+...........................................................
+Iteration 20     2026-12-08 14:13:35.095811 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36509.034 | Deviance change=0.286284
+    Maximum b.rater parameter change=0.001081
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.016171
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.989 
+...........................................................
+Iteration 21     2026-12-08 14:13:35.880933 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36508.8152 | Deviance change=0.218821
+    Maximum b.rater parameter change=0.000951
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.014167
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.99 
+...........................................................
+Iteration 22     2026-12-08 14:13:36.62819 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36508.6477 | Deviance change=0.167451
+    Maximum b.rater parameter change=0.000838
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.012422
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.99 
+...........................................................
+Iteration 23     2026-12-08 14:13:37.396336 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36508.5195 | Deviance change=0.128271
+    Maximum b.rater parameter change=0.00074
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.010898
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.991 
+...........................................................
+Iteration 24     2026-12-08 14:13:38.219913 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36508.4211 | Deviance change=0.098366
+    Maximum b.rater parameter change=0.000654
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.009565
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.991 
+...........................................................
+Iteration 25     2026-12-08 14:13:39.345145 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36508.3456 | Deviance change=0.075501
+    Maximum b.rater parameter change=0.000578
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.008399
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.992 
+...........................................................
+Iteration 26     2026-12-08 14:13:40.066858 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36508.2876 | Deviance change=0.057998
+    Maximum b.rater parameter change=0.000512
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.007378
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.992 
+...........................................................
+Iteration 27     2026-12-08 14:13:40.858146 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |---  3 Step(s) 
+   Deviance=36508.243 | Deviance change=0.044591
+    Maximum b.rater parameter change=0.000453
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.005815
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.993 
+...........................................................
+Iteration 28     2026-12-08 14:13:41.639774 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |---  3 Step(s) 
+   Deviance=36508.2128 | Deviance change=0.030194
+    Maximum b.rater parameter change=0.000404
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.005164
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.993 
+...........................................................
+Iteration 29     2026-12-08 14:13:42.680032 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |---  3 Step(s) 
+   Deviance=36508.1887 | Deviance change=0.024138
+    Maximum b.rater parameter change=0.000354
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.004603
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.994 
+...........................................................
+Iteration 30     2026-12-08 14:13:43.404016 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |---  3 Step(s) 
+   Deviance=36508.1694 | Deviance change=0.019273
+    Maximum b.rater parameter change=0.000311
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.004109
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.994 
+...........................................................
+Iteration 31     2026-12-08 14:13:44.231604 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=36508.154 | Deviance change=0.015384
+    Maximum b.rater parameter change=0.000275
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.003078
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.994 
+...........................................................
+Iteration 32     2026-12-08 14:13:44.968899 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=36508.144 | Deviance change=0.010017
+    Maximum b.rater parameter change=0.000242
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.002796
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.994 
+...........................................................
+Iteration 33     2026-12-08 14:13:45.952249 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=36508.1356 | Deviance change=0.008354
+    Maximum b.rater parameter change=0.000212
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.002535
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.995 
+...........................................................
+Iteration 34     2026-12-08 14:13:46.685684 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=36508.1287 | Deviance change=0.006961
+    Maximum b.rater parameter change=0.000186
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.002301
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.995 
+...........................................................
+Iteration 35     2026-12-08 14:13:47.408251 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=36508.1229 | Deviance change=0.005801
+    Maximum b.rater parameter change=0.000165
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.002091
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.995 
+...........................................................
+Iteration 36     2026-12-08 14:13:48.177469 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=36508.118 | Deviance change=0.004841
+    Maximum b.rater parameter change=0.000147
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.001901
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.995 
+...........................................................
+Iteration 37     2026-12-08 14:13:48.928183 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=36508.114 | Deviance change=0.004044
+    Maximum b.rater parameter change=0.000131
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.001728
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.995 
+...........................................................
+Iteration 38     2026-12-08 14:13:49.690892 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=36508.1106 | Deviance change=0.003382
+    Maximum b.rater parameter change=0.000117
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.001572
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.995 
+...........................................................
+Iteration 39     2026-12-08 14:13:50.425573 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |-  1 Step(s) 
+   Deviance=36508.1078 | Deviance change=0.00283
+    Maximum b.rater parameter change=0.000105
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.000953
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.996 
+*********************************
+Item Parameters
+        item     N     M tau.Cat1 tau.Cat2 tau.Cat3 tau.Cat4 tau.Cat5 tau.Cat6
+1 creativity 11837 1.919   -0.996   -1.019   -0.511    0.538     2.56    5.583
+  a delta delta_cent
+1 1  0.93          0
+*********************************
+Rater Parameters
+   rater    N     M      b a thresh b.cent a.cent
+1    R01 1174 1.164  0.823 1  0.823  0.823      1
+2    R02  873 2.032 -0.002 1 -0.002 -0.002      1
+3    R03  720 1.750  0.093 1  0.093  0.093      1
+4    R04  620 1.821  0.205 1  0.205  0.205      1
+5    R05  633 1.716  0.225 1  0.225  0.225      1
+6    R06  520 0.760  1.414 1  1.414  1.414      1
+7    R07  547 1.404  0.591 1  0.591  0.591      1
+8    R08  522 2.000 -0.043 1 -0.043 -0.043      1
+9    R09  400 2.643 -0.521 1 -0.521 -0.521      1
+10   R10  383 1.997 -0.184 1 -0.184 -0.184      1
+11   R11  369 1.333  0.649 1  0.649  0.649      1
+12   R12  264 2.360 -0.310 1 -0.310 -0.310      1
+13   R13  254 2.681 -0.620 1 -0.620 -0.620      1
+14   R14  327 1.223  0.874 1  0.874  0.874      1
+15   R15   73 2.466 -0.377 1 -0.377 -0.377      1
+16   R16  357 2.084 -0.119 1 -0.119 -0.119      1
+17   R17   52 1.077  0.742 1  0.742  0.742      1
+18   R18   55 2.836 -0.721 1 -0.721 -0.721      1
+19   R19  250 3.012 -0.871 1 -0.871 -0.871      1
+20   R22  194 2.268 -0.258 1 -0.258 -0.258      1
+21   R23  589 2.469 -0.489 1 -0.489 -0.489      1
+22   R24  481 2.715 -0.673 1 -0.673 -0.673      1
+23   R25  282 1.812  0.146 1  0.146  0.146      1
+24   R26  168 1.815  0.216 1  0.216  0.216      1
+25   R27   47 1.064  0.856 1  0.856  0.856      1
+26   R30   47 1.638  0.339 1  0.339  0.339      1
+27   R31  193 3.508 -1.251 1 -1.251 -1.251      1
+28   R32  200 1.285  0.686 1  0.686  0.686      1
+29   R33  115 3.078 -0.904 1 -0.904 -0.904      1
+30   R34   96 1.010  1.296 1  1.296  1.296      1
+31   R35   91 1.165  0.941 1  0.941  0.941      1
+32   R36   66 2.061  0.103 1  0.103  0.103      1
+33   R37   49 1.490  0.366 1  0.366  0.366      1
+34   R38   71 3.141 -1.027 1 -1.027 -1.027      1
+35   R39  123 2.707 -0.645 1 -0.645 -0.645      1
+36   R40  196 2.954 -0.741 1 -0.741 -0.741      1
+37   R41  160 2.700 -0.754 1 -0.754 -0.754      1
+38   R42  133 1.827  0.216 1  0.216  0.216      1
+39   R43   99 2.657 -0.538 1 -0.538 -0.538      1
+40   R44   44 1.545  0.268 1  0.268  0.268      1
+*********************************
+EAP Reliability= 0.688 
+...........................................................
+Iteration 1     2026-12-08 14:13:51.492366 
+  M steps b.rater parameter  |----  4 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=40793.1008
+    Maximum b.rater parameter change=0.219702
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=1.666591
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.926 
+...........................................................
+Iteration 2     2026-12-08 14:13:51.572554 
+  M steps b.rater parameter  |---  3 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36818.9596 | Deviance change=3974.141174
+    Maximum b.rater parameter change=0.154836
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.494954
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.927 
+...........................................................
+Iteration 3     2026-12-08 14:13:51.656268 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36630.18 | Deviance change=188.779643
+    Maximum b.rater parameter change=0.060408
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.235164
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.935 
+...........................................................
+Iteration 4     2026-12-08 14:13:51.724081 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36592.2406 | Deviance change=37.939408
+    Maximum b.rater parameter change=0.02347
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.171806
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.943 
+...........................................................
+Iteration 5     2026-12-08 14:13:51.793364 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36569.8856 | Deviance change=22.354956
+    Maximum b.rater parameter change=0.013603
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.141243
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.95 
+...........................................................
+Iteration 6     2026-12-08 14:13:51.870577 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36554.1979 | Deviance change=15.687735
+    Maximum b.rater parameter change=0.010073
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.119205
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.956 
+...........................................................
+Iteration 7     2026-12-08 14:13:51.942203 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36542.7905 | Deviance change=11.407363
+    Maximum b.rater parameter change=0.007943
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.101587
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.961 
+...........................................................
+Iteration 8     2026-12-08 14:13:52.01132 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36534.3824 | Deviance change=8.40812
+    Maximum b.rater parameter change=0.006503
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.087049
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.966 
+...........................................................
+Iteration 9     2026-12-08 14:13:52.077744 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36528.1347 | Deviance change=6.247685
+    Maximum b.rater parameter change=0.005437
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.074937
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.969 
+...........................................................
+Iteration 10     2026-12-08 14:13:52.153484 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36523.4641 | Deviance change=4.67062
+    Maximum b.rater parameter change=0.004601
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.06473
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.973 
+...........................................................
+Iteration 11     2026-12-08 14:13:52.229981 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36519.9557 | Deviance change=3.508384
+    Maximum b.rater parameter change=0.003925
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.056059
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.975 
+...........................................................
+Iteration 12     2026-12-08 14:13:52.30786 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36517.3102 | Deviance change=2.645569
+    Maximum b.rater parameter change=0.003368
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.048685
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.978 
+...........................................................
+Iteration 13     2026-12-08 14:13:52.388604 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36515.3085 | Deviance change=2.001686
+    Maximum b.rater parameter change=0.002905
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.042362
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.98 
+...........................................................
+Iteration 14     2026-12-08 14:13:52.458217 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36513.7896 | Deviance change=1.518869
+    Maximum b.rater parameter change=0.002515
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.036933
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.982 
+...........................................................
+Iteration 15     2026-12-08 14:13:52.526623 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36512.6343 | Deviance change=1.15533
+    Maximum b.rater parameter change=0.002187
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.032243
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.983 
+...........................................................
+Iteration 16     2026-12-08 14:13:52.602195 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36511.7536 | Deviance change=0.880693
+    Maximum b.rater parameter change=0.001907
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.028194
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.985 
+...........................................................
+Iteration 17     2026-12-08 14:13:52.669973 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36511.0809 | Deviance change=0.672635
+    Maximum b.rater parameter change=0.001668
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.024677
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.986 
+...........................................................
+Iteration 18     2026-12-08 14:13:52.739389 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36510.5664 | Deviance change=0.514595
+    Maximum b.rater parameter change=0.001463
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.021627
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.987 
+...........................................................
+Iteration 19     2026-12-08 14:13:52.816146 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36510.172 | Deviance change=0.394308
+    Maximum b.rater parameter change=0.001286
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.018967
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.988 
+...........................................................
+Iteration 20     2026-12-08 14:13:52.88536 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36509.8695 | Deviance change=0.302543
+    Maximum b.rater parameter change=0.001133
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.016652
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.989 
+...........................................................
+Iteration 21     2026-12-08 14:13:52.952144 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36509.637 | Deviance change=0.232472
+    Maximum b.rater parameter change=0.001
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.014625
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.99 
+...........................................................
+Iteration 22     2026-12-08 14:13:53.024741 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36509.4582 | Deviance change=0.178803
+    Maximum b.rater parameter change=0.000883
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.012857
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.991 
+...........................................................
+Iteration 23     2026-12-08 14:13:53.090956 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36509.3205 | Deviance change=0.137678
+    Maximum b.rater parameter change=0.000782
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.011308
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.992 
+...........................................................
+Iteration 24     2026-12-08 14:13:53.16281 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36509.2144 | Deviance change=0.106128
+    Maximum b.rater parameter change=0.000692
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.00995
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.992 
+...........................................................
+Iteration 25     2026-12-08 14:13:53.22919 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36509.1325 | Deviance change=0.081876
+    Maximum b.rater parameter change=0.000614
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.008759
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.993 
+...........................................................
+Iteration 26     2026-12-08 14:13:53.295726 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=36509.0693 | Deviance change=0.06322
+    Maximum b.rater parameter change=0.000544
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.007714
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.993 
+...........................................................
+Iteration 27     2026-12-08 14:13:53.376125 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |---  3 Step(s) 
+   Deviance=36509.0205 | Deviance change=0.048861
+    Maximum b.rater parameter change=0.000483
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.006098
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.994 
+...........................................................
+Iteration 28     2026-12-08 14:13:53.441443 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |---  3 Step(s) 
+   Deviance=36508.9872 | Deviance change=0.033311
+    Maximum b.rater parameter change=0.000432
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.005429
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.994 
+...........................................................
+Iteration 29     2026-12-08 14:13:53.502447 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |---  3 Step(s) 
+   Deviance=36508.9604 | Deviance change=0.026732
+    Maximum b.rater parameter change=0.000379
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.004851
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.994 
+...........................................................
+Iteration 30     2026-12-08 14:13:53.56951 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |---  3 Step(s) 
+   Deviance=36508.939 | Deviance change=0.021429
+    Maximum b.rater parameter change=0.000334
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.004337
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.995 
+...........................................................
+Iteration 31     2026-12-08 14:13:53.632588 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |---  3 Step(s) 
+   Deviance=36508.9218 | Deviance change=0.017173
+    Maximum b.rater parameter change=0.000295
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.003881
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.995 
+...........................................................
+Iteration 32     2026-12-08 14:13:53.7006 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=36508.9081 | Deviance change=0.013765
+    Maximum b.rater parameter change=0.000262
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.002915
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.995 
+...........................................................
+Iteration 33     2026-12-08 14:13:53.757341 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=36508.899 | Deviance change=0.009019
+    Maximum b.rater parameter change=0.000232
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.002653
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.996 
+...........................................................
+Iteration 34     2026-12-08 14:13:53.815089 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=36508.8915 | Deviance change=0.007542
+    Maximum b.rater parameter change=0.000203
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.00241
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.996 
+...........................................................
+Iteration 35     2026-12-08 14:13:53.879454 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=36508.8852 | Deviance change=0.006302
+    Maximum b.rater parameter change=0.00018
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.002192
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.996 
+...........................................................
+Iteration 36     2026-12-08 14:13:53.938271 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=36508.8799 | Deviance change=0.005268
+    Maximum b.rater parameter change=0.000159
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.001994
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.996 
+...........................................................
+Iteration 37     2026-12-08 14:13:53.995814 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=36508.8755 | Deviance change=0.004408
+    Maximum b.rater parameter change=0.000142
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.001816
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.996 
+...........................................................
+Iteration 38     2026-12-08 14:13:54.061151 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=36508.8718 | Deviance change=0.003693
+    Maximum b.rater parameter change=0.000127
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.001653
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.997 
+...........................................................
+Iteration 39     2026-12-08 14:13:54.117695 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=36508.8687 | Deviance change=0.003097
+    Maximum b.rater parameter change=0.000114
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.001507
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.997 
+...........................................................
+Iteration 40     2026-12-08 14:13:54.174683 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |-  1 Step(s) 
+   Deviance=36508.8661 | Deviance change=0.0026
+    Maximum b.rater parameter change=0.000102
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.000917
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.997 
+*********************************
+Item Parameters
+        item     N     M tau.Cat1 tau.Cat2 tau.Cat3 tau.Cat4 tau.Cat5 tau.Cat6
+1 creativity 11837 1.919   -0.996   -1.019    -0.51    0.541    2.565    5.592
+  a delta delta_cent
+1 1 0.932          0
+*********************************
+Rater Parameters
+   rater    N     M      b a thresh b.cent a.cent
+1    R01 1174 1.164  0.824 1  0.824  0.824      1
+2    R02  873 2.032 -0.003 1 -0.003 -0.003      1
+3    R03  720 1.750  0.093 1  0.093  0.093      1
+4    R04  620 1.821  0.205 1  0.205  0.205      1
+5    R05  633 1.716  0.226 1  0.226  0.226      1
+6    R06  520 0.760  1.416 1  1.416  1.416      1
+7    R07  547 1.404  0.592 1  0.592  0.592      1
+8    R08  522 2.000 -0.043 1 -0.043 -0.043      1
+9    R09  400 2.643 -0.522 1 -0.522 -0.522      1
+10   R10  383 1.997 -0.185 1 -0.185 -0.185      1
+11   R11  369 1.333  0.649 1  0.649  0.649      1
+12   R12  264 2.360 -0.311 1 -0.311 -0.311      1
+13   R13  254 2.681 -0.620 1 -0.620 -0.620      1
+14   R14  327 1.223  0.875 1  0.875  0.875      1
+15   R15   73 2.466 -0.377 1 -0.377 -0.377      1
+16   R16  357 2.084 -0.119 1 -0.119 -0.119      1
+17   R17   52 1.077  0.744 1  0.744  0.744      1
+18   R18   55 2.836 -0.722 1 -0.722 -0.722      1
+19   R19  250 3.012 -0.872 1 -0.872 -0.872      1
+20   R22  194 2.268 -0.258 1 -0.258 -0.258      1
+21   R23  589 2.469 -0.489 1 -0.489 -0.489      1
+22   R24  481 2.715 -0.674 1 -0.674 -0.674      1
+23   R25  282 1.812  0.147 1  0.147  0.147      1
+24   R26  168 1.815  0.215 1  0.215  0.215      1
+25   R27   47 1.064  0.858 1  0.858  0.858      1
+26   R30   47 1.638  0.338 1  0.338  0.338      1
+27   R31  193 3.508 -1.252 1 -1.252 -1.252      1
+28   R32  200 1.285  0.687 1  0.687  0.687      1
+29   R33  115 3.078 -0.905 1 -0.905 -0.905      1
+30   R34   96 1.010  1.297 1  1.297  1.297      1
+31   R35   91 1.165  0.942 1  0.942  0.942      1
+32   R36   66 2.061  0.103 1  0.103  0.103      1
+33   R37   49 1.490  0.367 1  0.367  0.367      1
+34   R38   71 3.141 -1.027 1 -1.027 -1.027      1
+35   R39  123 2.707 -0.646 1 -0.646 -0.646      1
+36   R40  196 2.954 -0.741 1 -0.741 -0.741      1
+37   R41  160 2.700 -0.755 1 -0.755 -0.755      1
+38   R42  133 1.827  0.216 1  0.216  0.216      1
+39   R43   99 2.657 -0.539 1 -0.539 -0.539      1
+40   R44   44 1.545  0.268 1  0.268  0.268      1
+*********************************
+EAP Reliability= 0.688 
+02: fitting M2 (PCM) and M3 (GPCM)
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+  wrote results/main/model_fit.csv
+  wrote results/supplement/lr_tests.csv
+  wrote results/supplement/theta_correlations.csv
+  wrote results/main/score_agreement.csv
+  wrote results/supplement/product_scores_by_model.csv
+  wrote results/main/score_ordering_common.csv
+  wrote results/supplement/rater_parameters_by_model.csv
+  wrote results/supplement/threshold_order.csv
+  wrote results/supplement/discrimination_m3.csv
+  wrote results/supplement/discrimination_summary.csv
+  wrote results/supplement/rater_fit_m1.csv
+  wrote results/supplement/marginal_reliability.csv
+02: fitting the GRM on all raters (sensitivity)
+"R20" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R28" re-mapped to ensure all categories have a distance of 1
+  wrote results/supplement/sensitivity_rater_exclusion.csv
+Warning in cor.smooth(r) :
+  Matrix was not positive definite, smoothing was done
+Warning in log(det(m.inv.r)) : NaNs produced
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+02: bootstrapping Cronbach's alpha
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+In smc, smcs > 1 were set to 1.0
+In smc, smcs < 0 were set to .0
+  wrote results/supplement/cronbach_alpha.csv
+02: Krippendorff's alpha with bootstrap (1000 replications)
+  wrote results/supplement/krippendorff_alpha.csv
+  wrote results/supplement/reliability_overview.csv
+    model        software    logLik npar      AIC      BIC    SABIC
+1  M1_RSM sirt::rm.facets -18254.05   46 36600.11 36887.79 36741.63
+2  M2_PCM            mirt -17671.41  226 35794.83 37208.23 36490.11
+3 M3_GPCM            mirt -17548.52  265 35627.03 37284.35 36442.30
+4     GRM            mirt -17518.77  265 35567.53 37224.84 36382.80
+                                comparison        X2  df df_expected_formula
+1      M1 vs M2: rater-specific thresholds 1165.2810 180                 195
+2 M2 vs M3: rater-specific discriminations  245.7921  39                  39
+              p
+1 8.654526e-144
+2  8.140354e-32
+# A tibble: 10 × 2
+   index                                          value
+   <chr>                                          <dbl>
+ 1 Krippendorff's alpha (ordinal)                 0.382
+ 2 Cronbach's alpha (pairwise covariances)        0.942
+ 3 Cronbach's alpha (fully crossed block)         0.785
+ 4 GRM: empirical marginal reliability            0.721
+ 5 GRM: model-based marginal reliability          0.979
+ 6 GRM: median rel_post                           0.754
+ 7 GRM: IQR rel_post                              0.193
+ 8 M1 (rating-scale MFRM): marginal reliability   0.973
+ 9 M2 (partial-credit MFRM): marginal reliability 0.973
+10 M3 (GPCM): marginal reliability                0.976
+  wrote results/logs/run_manifest.csv
+02 comparison: done
+>> R/03_simulations.R  (14:15:37)
+03: projection, k = 1..10 (50 replications x 2000 products)
+  wrote results/supplement/reliability_projection_replicates.csv
+  wrote results/main/reliability_projection.csv
+  wrote supplement/figures/grm_reliability_projection.{png,svg}
+03: top-up simulation (50 replications)
+  wrote results/supplement/reliability_min_ratings_replicates.csv
+  wrote results/supplement/reliability_min_ratings.csv
+# A tibble: 2 × 7
+  design n_ratings n_ratings_added empirical empirical_q025 empirical_q975
+  <chr>      <dbl>           <dbl>     <dbl>          <dbl>          <dbl>
+1 actual     11837               0     0.719          0.713          0.725
+2 min_4      17168            5331     0.827          0.822          0.832
+# ℹ 1 more variable: true_r2 <dbl>
+  wrote results/logs/run_manifest.csv
+03 simulations: done
+>> notebooks  (14:19:00)
+[NbConvertApp] Converting notebook notebooks/02_jrt_results.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 4198215 bytes to notebooks/02_jrt_results.ipynb
+[NbConvertApp] Converting notebook notebooks/03_jrt_supplement.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 2333897 bytes to notebooks/03_jrt_supplement.ipynb
+>> done  (14:20:03)

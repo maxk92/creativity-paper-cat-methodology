@@ -1,0 +1,4 @@
+diagnostic,observed,simulated_mean,simulated_q025,simulated_q975,n_reps,n_q3_pairs_computable,n_q3_pairs_overlap_30,n_raters_infit_outside_reference,n_raters_outfit_outside_reference
+raters_flagged_infit_or_outfit,19,19.73,16,24,100,588,171,0,0
+mean_q3,-0.1986344186613003,-0.20572459081271088,-0.22862085498817403,-0.18640627890364164,100,588,171,0,0
+q3_pairs_flagged,43,37.21,29.950000000000003,46,100,588,171,0,0

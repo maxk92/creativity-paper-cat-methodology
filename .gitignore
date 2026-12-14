@@ -47,3 +47,7 @@ manuscript/*.synctex.gz
 manuscript/*.upa
 manuscript/*.upb
 manuscript/_wc_tmp*
+
+# Identifiable rater overview (clear names, e-mails); rebuilt by
+# data-analysis/rater-demographics/build_rater_overview.py. Never commit.
+data-analysis/rater-demographics/rater_overview_identifiable.*

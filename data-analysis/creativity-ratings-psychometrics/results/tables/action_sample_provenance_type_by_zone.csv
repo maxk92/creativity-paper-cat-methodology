@@ -1,0 +1,8 @@
+type,final third,rest of pitch,products,% of sample,% in final third
+Pass,889,1079,1968,53.7,45.2
+Dribble,406,453,859,23.4,47.3
+Shot,320,11,331,9.0,96.7
+Cross,299,0,299,8.2,100.0
+Miscontrol,55,64,119,3.2,46.2
+throwin,38,52,90,2.5,42.2
+All,2007,1659,3666,100.0,54.7

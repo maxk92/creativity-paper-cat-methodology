@@ -92,10 +92,14 @@ def md(df, colalign=None, widths=None, **kw):
 
 # ---- data used throughout ----
 design = csv("data/design_summary.csv").set_index("quantity")["value"]
+excluded = csv("data/excluded_raters.csv")
+n_manual = int(excluded["reason"].str.startswith("manual").sum())
 dnum = lambda k: float(design[k])
+NR = int(dnum("n_raters"))
 fingerprint = (f"{int(dnum('n_products')):,} products × {int(dnum('n_raters'))} raters, "
                f"{int(dnum('n_ratings')):,} ratings after excluding raters with fewer than "
-               f"{int(dnum('min_ratings_per_rater (exclusion cut-off)'))} ratings")
+               f"{int(dnum('min_ratings_per_rater (exclusion cut-off)'))} ratings"
+               + (f" and {n_manual} rater excluded individually" if n_manual else ""))
 
 fit = csv("comparison/model_fit.csv")
 fit = fit[fit["model"].isin(["M1_RSM", "M2_PCM", "M3_GPCM", "GRM"])].copy()
@@ -132,6 +136,11 @@ MODEL_LABEL = {"M1_RSM": "M1 (RS-MFRM)", "M2_PCM": "M2 (PC-MFRM)",
                "M3_GPCM": "M3 (GPCM)", "GRM": "GRM"}
 ```
 
+```{=typst}
+// long tables (one row per rater) may break across pages
+#show figure: set block(breakable: true)
+```
+
 **Data version:** `{python} fingerprint`. All numbers below are read directly from the
 analysis output files (`results/`); nothing was re-estimated for this summary.
 
@@ -148,7 +157,7 @@ sev_range = sev["estimate"].max() - sev["estimate"].min()
 
 - **Fit:** Raters differ in how they use the 1–7 scale *and* in how well they separate
   actions. The most flexible models (GRM, GPCM) fit best by AIC; by BIC the simplest
-  model (`{python} MODEL_LABEL[best_bic]`, rating-scale MFRM) wins narrowly over the GRM.
+  model (`{python} MODEL_LABEL[best_bic]`, rating-scale MFRM) is preferred over the GRM (ΔBIC = `{python} f"{fit.set_index('model').loc['GRM','BIC'] - fit['BIC'].min():.1f}"`).
 - **Agreement:** Single ratings agree weakly (Krippendorff's α = `{python} r3(kripp)`).
   The model-based scores have reliability `{python} r3(emp)` overall. Most actions have only
   1–2 ratings, which limits this value.
@@ -172,7 +181,7 @@ sev_range = sev["estimate"].max() - sev["estimate"].min()
 | **rel_post** | Reliability of one action's score, from its posterior uncertainty (1 − PSD²). |
 | **AIC / BIC** | Fit indices that penalise complexity; lower is better. BIC penalises extra parameters more strongly. |
 
-**Why a model at all?** The design is sparse: each action was rated by only a few of the 24
+**Why a model at all?** The design is sparse: each action was rated by only a few of the `{python} NR`
 raters (mean `{python} f2(dnum("ratings_per_product_mean"))`, median `{python} int(dnum("ratings_per_product_median"))`
 ratings per action; `{python} pct(dnum("matrix_fill"))` of the action × rater matrix is filled). A plain
 average then depends on which raters an action happened to get. JRT puts all ratings on one
@@ -186,7 +195,7 @@ scale while accounting for rater differences.
 rows = [
     ("Ratings", f"{int(dnum('n_ratings')):,}"),
     ("Rated actions", f"{int(dnum('n_products')):,}"),
-    ("Raters", f"{int(dnum('n_raters'))} (excluded with < {int(dnum('min_ratings_per_rater (exclusion cut-off)'))} ratings: {design['raters_excluded'].replace(';', ', ')})"),
+    ("Raters", f"{int(dnum('n_raters'))} (excluded: {design['raters_excluded'].replace(';', ', ')}; < {int(dnum('min_ratings_per_rater (exclusion cut-off)'))} ratings" + (f", {n_manual} individually" if n_manual else "") + ")"),
     ("Ratings per rater", f"{int(dnum('ratings_per_rater_min'))}–{int(dnum('ratings_per_rater_max')):,}"),
     ("Ratings per action: mean / median / range", f"{f2(dnum('ratings_per_product_mean'))} / {int(dnum('ratings_per_product_median'))} / {int(dnum('ratings_per_product_min'))}–{int(dnum('ratings_per_product_max'))}"),
     ("Actions with only 1 rating", f"{int(dnum('products_with_1_rating')):,}"),
@@ -254,16 +263,16 @@ md(pd.DataFrame({
 
 **Reading:** Both likelihood-ratio tests and AIC favour giving each rater their own thresholds and
 their own discrimination. BIC, which penalises the extra parameters strongly, prefers the
-simplest model by a small margin (ΔBIC for the GRM = `{python} f"{fit.set_index('model').loc['GRM','BIC'] - fit['BIC'].min():.1f}"`).
+simplest model (ΔBIC for the GRM = `{python} f"{fit.set_index('model').loc['GRM','BIC'] - fit['BIC'].min():.1f}"`).
 In the GPCM, the most discriminating rater's value is `{python} f"{disc['ratio_max_min']:.1f}"` times that of the
 least discriminating one. @fig-disc shows the same spread in the GRM.
 
 ```{python}
 #| label: fig-disc
 #| fig-cap: "Discrimination per rater (GRM) with 95% intervals. Under the Rasch-family models (M1, M2) all raters would share one value (dashed line: median)."
-#| fig-height: 4.2
+#| fig-height: 5.4
 g = grm_par.sort_values("a")
-fig, ax = plt.subplots(figsize=(7, 4.2))
+fig, ax = plt.subplots(figsize=(7, 5.4))
 y = np.arange(len(g))
 ax.errorbar(g["a"], y, xerr=1.96 * g["a_se"], fmt="o", color=C["blue"],
             ecolor="#9BBBD9", elinewidth=1.4, capsize=0, ms=5)
@@ -298,7 +307,7 @@ Actions with the *same* raw mean can differ by up to
 
 **Checks.** The GRM converged (`{python} int(conv['iterations'])` iterations). A global
 fit statistic (C2) cannot be computed because `{python} int(glob['rater_pairs_without_overlap'])` of
-`{python} int(glob['rater_pairs'])` rater pairs share no action. Re-fitting with the 4 excluded low-volume
+`{python} int(glob['rater_pairs'])` rater pairs share no action. Re-fitting with the `{python} len(excluded)` excluded low-volume
 raters changes almost nothing (θ correlation `{python} f"{float(sens.loc['theta_pearson_common_products','final_data']):.4f}"`; reliability
 `{python} r3(float(sens.loc['empirical_marginal_reliability','all_raters']))` vs `{python} r3(float(sens.loc['empirical_marginal_reliability','final_data']))`).
 
@@ -313,7 +322,7 @@ plain = {
     "Krippendorff's alpha (ordinal)": ("Do two raters give the same rating to an action?", "Krippendorff's α"),
     "Cronbach's alpha (fully crossed block)": ("How consistent is the plain mean of 3 raters? (the largest set of ≥ 3 raters who all rated the same actions)", "Cronbach's α, crossed block"),
     "GRM: empirical marginal reliability": ("How reliable are the scores we actually have? (main value)", "GRM, actual scores"),
-    "GRM: model-based marginal reliability": ("How reliable would scores be if all 24 raters rated every action?", "GRM, full panel (hypothetical)"),
+    "GRM: model-based marginal reliability": (f"How reliable would scores be if all {NR} raters rated every action?", "GRM, full panel (hypothetical)"),
     "GRM: median rel_post": ("Reliability of a typical single action's score", "GRM, median per action"),
 }
 keep = [k for k in plain if k in rel.index]
@@ -342,11 +351,11 @@ ratings, reliability would rise to `{python} r3(m4["empirical"])` (simulation). 
 adds `{python} f"{int(m4['n_ratings_added']):,}"` ratings by randomly drawn raters to the
 `{python} f"{int(m4['n_products_topped_up']):,}"` actions with fewer than 4. The same simulation run on the
 actual design gives `{python} r3(m4_actual["empirical"])`, close to the observed `{python} r3(emp)`.
-A full panel (all 24 raters rate every action) would reach `{python} r3(full)`, but that design is far from ours.
+A full panel (all `{python} NR` raters rate every action) would reach `{python} r3(full)`, but that design is far from ours.
 
 ```{python}
 #| label: fig-reln
-#| fig-cap: "Reliability by number of ratings per action. Dots: observed mean rel_post of the actual actions with that many ratings (dot size = number of actions; faded = fewer than 10 actions). Line and band: model-based simulation (mean and 95% range over 50 replications). For each k, 2,000 simulated actions with creativity drawn from a standard normal distribution each receive exactly k ratings. The k raters are drawn at random from the 24 raters, all with equal probability, regardless of how many ratings each rater gave in reality. Ratings are generated from the fitted GRM and scored with it. The simulated curve therefore does not use our distribution of ratings per action (Figure 1); the observed dots do. Pink dashed line: actual design with every action topped up to at least 4 ratings."
+#| fig-cap: "Reliability by number of ratings per action. Dots: observed mean rel_post of the actual actions with that many ratings (dot size = number of actions; faded = fewer than 10 actions). Line and band: model-based simulation (mean and 95% range over 50 replications). For each k, 2,000 simulated actions with creativity drawn from a standard normal distribution each receive exactly k ratings. The k raters are drawn at random from all raters in the analysis, all with equal probability, regardless of how many ratings each rater gave in reality. Ratings are generated from the fitted GRM and scored with it. The simulated curve therefore does not use our distribution of ratings per action (Figure 1); the observed dots do. Pink dashed line: actual design with every action topped up to at least 4 ratings."
 #| fig-height: 4
 fig, ax = plt.subplots(figsize=(7, 4))
 ax.fill_between(proj["k"], proj["empirical_q025"], proj["empirical_q975"],
@@ -366,7 +375,7 @@ ax.axhline(m4["empirical"], color=C["purple"], ls="--", lw=1)
 ax.text(13.3, m4["empirical"] + .008, f"actual design, ≥ 4 ratings per action: {r3(m4['empirical'])}",
         fontsize=8, color=C["purple"], ha="right")
 ax.axhline(full, color=C["green"], ls="--", lw=1)
-ax.text(1, full + .008, f"full panel of 24 raters: {r3(full)}", fontsize=8, color=C["green"])
+ax.text(1, full + .008, f"full panel of {NR} raters: {r3(full)}", fontsize=8, color=C["green"])
 ax.set_xticks(range(1, int(by_n["n_ratings"].max()) + 1))
 ax.set_xlim(.5, by_n["n_ratings"].max() + .8)
 ax.set_ylim(.45, 1.0)
@@ -397,10 +406,10 @@ md(pd.DataFrame({
 ```{python}
 #| label: fig-sev
 #| fig-cap: "Left: rater strictness from the rating-scale MFRM (M1), with 95% intervals; 0 = average rater, higher = stricter. Right: the rater's raw mean rating (1–7). Raters sorted by strictness."
-#| fig-height: 4.6
+#| fig-height: 5.8
 s = sev.merge(raters[["rater_id", "n_ratings", "mean"]], on="rater_id").sort_values("estimate")
 y = np.arange(len(s))
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(7, 4.6), sharey=True,
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(7, 5.8), sharey=True,
                              gridspec_kw=dict(width_ratios=[1.6, 1]))
 col = np.where(s["estimate"] > 0, C["red"], C["blue"])
 a1.errorbar(s["estimate"], y, xerr=1.96 * s["se"], fmt="none", ecolor="#BBBBBB", elinewidth=1.4)
@@ -426,13 +435,13 @@ per rater. The GRM thresholds show the same pattern in more detail.
 ```{python}
 #| label: fig-scale
 #| fig-cap: "How often each rater used each scale point (share of their ratings). Sorted by mean rating; n = number of ratings. ✕ = scale point never used."
-#| fig-height: 5
+#| fig-height: 6.2
 cc = [f"cat_{i}" for i in range(1, 8)]
 u = cats.merge(raters[["rater_id", "mean"]], on="rater_id").sort_values("mean", ascending=False)
 shares = u[cc].div(u[cc].sum(axis=1), axis=0).to_numpy()
 cmap = plt.get_cmap("viridis_r")
 colors = [cmap(.08 + .84 * i / 6) for i in range(7)]
-fig, ax = plt.subplots(figsize=(7, 5))
+fig, ax = plt.subplots(figsize=(7, 6.2))
 y = np.arange(len(u))
 left = np.zeros(len(u))
 for j in range(7):
@@ -454,11 +463,12 @@ plt.tight_layout(); plt.show()
 ```{python}
 #| label: scale-stats
 n_gap = int((cats["n_categories_used"] < 7).sum())
+n_gap_top = int(((cats["n_categories_used"] < 7) & (cats["cat_7"] == 0)).sum())
 n_floor = desc.loc[desc["floor_rate"].idxmax()]
 n_thr_rev = int((thr.query("model == 'M2_PCM'")["ordered"] == False).sum())
 ```
 
-`{python} n_gap` of 24 raters never used at least one scale point; in every case this included the top category (7).
+`{python} n_gap` of `{python} NR` raters never used at least one scale point; for `{python} n_gap_top` of them this included the top category (7).
 Floor use varies widely: `{python} n_floor['rater_id']` gave a "1" in `{python} pct(n_floor['floor_rate'])` of ratings,
 others rarely did.
 
@@ -467,10 +477,10 @@ others rarely did.
 ```{python}
 #| label: fig-info
 #| fig-cap: "Information per rating (GRM, averaged over the distribution of creativity) with 95% intervals from 200 parameter draws. Dot size = number of ratings by that rater."
-#| fig-height: 4.4
+#| fig-height: 5.6
 i_ = info.sort_values("info_weighted_area")
 y = np.arange(len(i_))
-fig, ax = plt.subplots(figsize=(7, 4.4))
+fig, ax = plt.subplots(figsize=(7, 5.6))
 ax.hlines(y, i_["info_ci_low"], i_["info_ci_high"], color="#BBBBBB", lw=1.6)
 ax.scatter(i_["info_weighted_area"], y, s=10 + 120 * np.sqrt(i_["n_ratings"] / i_["n_ratings"].max()),
            color=C["green"], zorder=3)
@@ -490,6 +500,53 @@ Information per rating ranges from `{python} f2(low['info_weighted_area'])` (`{p
 `{python} f2(top['info_weighted_area'])` (`{python} top['rater_id']`). Information adds up across ratings, so one rating by the
 top rater carries as much as several ratings by the least informative one.
 Raters with few ratings have wide intervals, so their rank is uncertain.
+
+## Precision of the rater parameters
+
+```{python}
+#| label: precision
+def tukey(x, k):
+    q1, q3 = x.quantile([.25, .75])
+    return q3 + k * (q3 - q1)
+
+bse = [c for c in grm_par.columns if c.startswith("b") and c.endswith("_se")]
+pr = grm_par.merge(info[["rater_id", "info_weighted_area", "info_ci_low", "info_ci_high"]], on="rater_id")
+pr["b_se_max"] = pr[bse].max(axis=1)
+a_med = pr["a_se"].median()
+a_far = tukey(pr["a_se"], 3)
+b_far = tukey(pr["b_se_max"], 3)
+pr["wide_a"] = pr["a_se"] > 2 * a_med
+pr["wide_b"] = pr["b_se_max"] > b_far
+pr["extreme"] = pr[["flag_a_gt_4", "flag_abs_b_gt_5", "flag_missing_se"]].any(axis=1)
+flagged = pr[pr["wide_a"] | pr["wide_b"] | pr["extreme"]].sort_values("a_se", ascending=False)
+n_far_a = int((pr["a_se"] > a_far).sum())
+```
+
+The standard errors shrink with the number of ratings a rater gave (Spearman correlation of
+SE(a) with the number of ratings: `{python} f2(pr["a_se"].corr(pr["n_ratings"], method="spearman"))`).
+The median SE(a) is `{python} f2(a_med)`. @tbl-precision lists the raters with broad intervals:
+SE(a) above twice the median, a threshold SE beyond the Tukey far-out fence of the panel
+(Q3 + 3 IQR = `{python} f2(b_far)`), or an extreme estimate (a above 4, a threshold beyond ±5). `{python} 'No rater lies' if n_far_a == 0 else ', '.join(pr.loc[pr['a_se'] > a_far, 'rater_id']) + ' lies'` beyond the far-out fence of SE(a)
+(Q3 + 3 IQR = `{python} f2(a_far)`), the criterion behind the individual exclusion of R37 in the run of 2 December.
+
+```{python}
+#| label: tbl-precision
+#| tbl-cap: "Raters with broad parameter intervals (GRM), sorted by SE(a). Reason: a = SE(a) above twice the panel median; b = largest threshold SE beyond the far-out fence; extreme = a above 4 or a threshold beyond ±5."
+reason = [", ".join(k for k, v in (("a", r.wide_a), ("b", r.wide_b), ("extreme", r.extreme)) if v) for r in flagged.itertuples()]
+md(pd.DataFrame({
+    "Rater": flagged["rater_id"],
+    "n": flagged["n_ratings"].astype(int),
+    "Categories used": flagged["n_categories_used"].astype(int),
+    "a [95% CI]": [f"{f2(a)} [{f2(a - 1.96 * se)}, {f2(a + 1.96 * se)}]" for a, se in zip(flagged["a"], flagged["a_se"])],
+    "SE(a)": flagged["a_se"].map(f2),
+    "Largest SE(b)": flagged["b_se_max"].map(f2),
+    "Largest abs. b": flagged["max_abs_b"].map(f2),
+    "Info per rating [95% CI]": [f"{f2(i)} [{f2(l)}, {f2(h)}]" for i, l, h in
+                                        zip(flagged["info_weighted_area"], flagged["info_ci_low"], flagged["info_ci_high"])],
+    "Reason": reason,
+}), colalign=("left", "right", "right", "right", "right", "right", "right", "right", "left"),
+   widths=(7, 6, 11, 19, 7, 9, 9, 19, 11))
+```
 
 ## Rater overview
 
@@ -540,7 +597,7 @@ m2 = agree.set_index("model").loc["M2_PCM"]
   information. The estimates are precise for high-volume raters and uncertain for low-volume ones.
 - **RQ3a. Are the simpler models' constraints tenable?** Not by LR tests and AIC: rater-specific thresholds
   (χ²(`{python} int(lr.loc[0,'df'])`) = `{python} f"{lr.loc[0,'X2']:.2f}"`) and discriminations
-  (χ²(`{python} int(lr.loc[1,'df'])`) = `{python} f"{lr.loc[1,'X2']:.2f}"`) both improve fit, p < .001. BIC narrowly prefers the simplest model.
+  (χ²(`{python} int(lr.loc[1,'df'])`) = `{python} f"{lr.loc[1,'X2']:.2f}"`) both improve fit, p < .001. BIC prefers the simplest model.
 - **RQ3b. Do scores change?** Little. Correlations with the GRM are `{python} r3(m1_r)`–`{python} r3(gpcm_r)`,
   but `{python} pct(m2['share_products_changing_quintile'])`–`{python} pct(agree['share_products_changing_quintile'].max())` of actions change quintile
   under the Rasch-family models. Raw means and GRM scores rank actions with τ~b~ = `{python} r3(rawgrm['kendall_tau_b'].min())`–`{python} r3(rawgrm['kendall_tau_b'].max())`.

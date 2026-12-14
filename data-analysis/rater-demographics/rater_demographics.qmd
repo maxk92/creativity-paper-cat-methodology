@@ -1,0 +1,622 @@
+---
+title: "Rater demographics and JRT rater parameters"
+subtitle: "Descriptive report on the `users` metatable of the creativity-rating app"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    embed-resources: true
+    code-fold: true
+    code-summary: "Code"
+    df-print: kable
+    fig-dpi: 150
+jupyter: python3
+execute:
+  echo: true
+  warning: false
+---
+
+## Purpose and data
+
+This report describes who the raters were. It uses the `users` worksheet of the
+rating app's Google Sheet, read from the local download
+`creativity-ratings-psychometrics/data/raw/creativity-data.xlsx` (the same file that
+`creativity-ratings-psychometrics/notebooks/00_data_loading_preprocessing.ipynb`
+reads its ratings from; the sheet itself is access-restricted). It then joins those variables to the rater
+parameters of the judge response theory (JRT) analysis, which come from the
+committed outputs of `creativity-ratings-psychometrics/R/01_grm.R` and
+`R/02_comparison.R`.
+
+**Personal data.** Right after reading the file, the report drops everything that
+identifies a person (`name`, `email`, consent and timestamps). It replaces
+`user_id` with the pseudonym (`R01`...) from
+`creativity-ratings-psychometrics/data/raw/rater_pseudonym_key.csv`, then drops
+`user_id` too. Only these questionnaire variables are kept: gender, age,
+nationality, country lived in for most of one's life, years as a soccer player /
+coach / regular viewer, years as a player / coach in other sports, and coaching
+licence. The rater-level CSV still combines age, nationality and licence, so with
+about 30 people it is **not anonymous** and should stay inside the project
+(do not commit it to a public repository or put it in a supplement).
+
+**Two app versions.** The questionnaire grew over time: `nationality`,
+`lived_mostly_in`, `licence` and the two non-soccer experience items are missing
+for the raters who signed up in the earlier app version. Missing values are
+reported as missing, not imputed. The licence option *None* existed in the
+questionnaire, but nobody chose it; *Not specified* is the app's default value,
+and is treated as missing here.
+
+```{python}
+#| label: setup
+from pathlib import Path
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+from scipy import stats
+from IPython.display import Markdown
+
+HERE = Path.cwd()
+JRT = HERE.parent / "creativity-ratings-psychometrics"
+OUT = HERE / "tables"
+OUT.mkdir(exist_ok=True)
+
+SHEET_PATH = JRT / "data/raw/creativity-data.xlsx"   # local download of the (restricted) Google Sheet
+if not SHEET_PATH.exists():
+    raise FileNotFoundError(
+        f"{SHEET_PATH} not found. Download the rating Google Sheet (File > Download > "
+        "Microsoft Excel (.xlsx)) and save it under this name.")
+
+# palette (validated reference instance, light mode)
+BLUE, ORANGE, AQUA, YELLOW = "#2a78d6", "#eb6834", "#1baf7a", "#eda100"
+INK, INK2, GRID = "#1f1f1e", "#6b6a64", "#e4e3de"
+mpl.rcParams.update({
+    "figure.facecolor": "white", "axes.facecolor": "white",
+    "axes.edgecolor": INK2, "axes.labelcolor": INK, "text.color": INK,
+    "xtick.color": INK2, "ytick.color": INK2,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6,
+    "axes.axisbelow": True, "font.size": 9, "axes.titlesize": 10,
+    "axes.titleweight": "bold", "axes.titlelocation": "left",
+})
+
+def save(df, name, index=False):
+    df.to_csv(OUT / f"{name}.csv", index=index)
+    return df
+```
+
+```{python}
+#| label: load-users
+KEEP = ["user_id", "gender", "age", "nationality", "lived_mostly_in",
+        "play_exp", "coach_exp", "watch_exp",
+        "play_exp_nonsoccer", "coach_exp_nonsoccer", "license"]
+
+users_raw = pd.read_excel(SHEET_PATH, sheet_name="users")
+n_accounts = len(users_raw)
+users = users_raw[KEEP].copy()          # personal columns dropped here
+del users_raw
+
+key = pd.read_csv(JRT / "data/raw/rater_pseudonym_key.csv")
+users = users.merge(key, left_on="user_id", right_on="original_rater_id", how="left")
+n_unrated = int(users["rater_id"].isna().sum())
+users = (users.dropna(subset=["rater_id"])
+              .drop(columns=["user_id", "original_rater_id"])
+              .set_index("rater_id").sort_index())
+
+# --- harmonise free-text and coded answers ---------------------------------
+def clean_str(s):
+    return s.astype("string").str.strip()
+
+users["gender"] = clean_str(users["gender"]).replace(
+    {"M": "Male", "F": "Female", "Not specified": pd.NA,
+     "Prefer not to say": pd.NA})
+NAT = {"german": "German", "deutsch": "German", "china": "Chinese",
+       "chinese": "Chinese", "swiss": "Swiss", "egyptian": "Egyptian",
+       "dutch": "Dutch", "bosnia and herzegowina": "Bosnian",
+       "japan": "Japanese", "japanese": "Japanese",
+       "portugal": "Portuguese", "portuguese": "Portuguese"}
+def map_checked(s, m, name):
+    s = clean_str(s).str.lower()
+    out = s.map(m)
+    bad = sorted(set(s[s.notna() & out.isna()]))
+    if bad:
+        print(f"WARNING: unmapped {name} values set to missing: {bad}")
+    return out
+
+users["nationality"] = map_checked(users["nationality"], NAT, "nationality")
+LIV = {"germany": "Germany", "cologne": "Germany", "china": "China",
+       "switzerland": "Switzerland", "egyptian": "Egypt", "egypt": "Egypt",
+       "netherlands": "Netherlands", "bosnia": "Bosnia and Herzegovina",
+       "japan": "Japan", "portugal": "Portugal"}
+users["lived_mostly_in"] = map_checked(users["lived_mostly_in"], LIV, "lived_mostly_in")
+users["license"] = clean_str(users["license"]).replace({"Not specified": pd.NA})
+users = users.rename(columns={"license": "licence"})
+
+LIC_ORDER = ["None", "C", "B", "A", "Pro"]
+users["licence"] = pd.Categorical(users["licence"], categories=LIC_ORDER, ordered=True)
+
+# raters retained in the GRM (>= 15 ratings, minus manual exclusions)
+excluded = pd.read_csv(JRT / "results/data/excluded_raters.csv")
+users["in_grm"] = ~users.index.isin(excluded["rater_id"])
+
+NUM = ["age", "play_exp", "coach_exp", "watch_exp",
+       "play_exp_nonsoccer", "coach_exp_nonsoccer"]
+CAT = ["gender", "nationality", "lived_mostly_in", "licence"]
+LABEL = {"age": "Age (years)", "play_exp": "Soccer player (years)",
+         "coach_exp": "Soccer coach (years)", "watch_exp": "Watching soccer (years)",
+         "play_exp_nonsoccer": "Player, other sports (years)",
+         "coach_exp_nonsoccer": "Coach, other sports (years)",
+         "gender": "Gender", "nationality": "Nationality",
+         "lived_mostly_in": "Lived mostly in", "licence": "Coaching licence"}
+```
+
+```{python}
+#| label: sample
+Markdown(
+    f"The `users` sheet holds **{n_accounts}** app accounts. **{n_unrated}** of "
+    f"them never submitted a rating and are left out. The remaining "
+    f"**{len(users)}** raters all match a pseudonym. **{int(users['in_grm'].sum())}** "
+    f"of them are in the GRM (at least 15 ratings and not excluded by hand). "
+    f"The other {int((~users['in_grm']).sum())} "
+    f"({', '.join(users.index[~users['in_grm']])}) "
+    "appear in Sections 1–2 but have no JRT parameters."
+)
+```
+
+## 1. Univariate distributions
+
+### Numeric variables
+
+```{python}
+#| label: tbl-numeric
+#| tbl-cap: "Numeric questionnaire variables, all 30 raters (n = non-missing answers)."
+def describe_num(df):
+    rows = []
+    for v in NUM:
+        x = df[v].dropna()
+        rows.append({"variable": LABEL[v], "n": len(x), "missing": df[v].isna().sum(),
+                     "mean": x.mean(), "sd": x.std(), "min": x.min(),
+                     "q25": x.quantile(.25), "median": x.median(),
+                     "q75": x.quantile(.75), "max": x.max(),
+                     "n_zero": int((x == 0).sum())})
+    return pd.DataFrame(rows)
+
+num_all = describe_num(users)
+num_grm = describe_num(users[users["in_grm"]])
+save(num_all, "01_numeric_descriptives_all_raters")
+save(num_grm, "01_numeric_descriptives_grm_raters")
+num_all.round(2)
+```
+
+The same table for the 25 GRM raters is in
+`tables/01_numeric_descriptives_grm_raters.csv`.
+
+```{python}
+#| label: fig-numeric-hist
+#| fig-cap: "Distributions of the numeric variables (all raters with an answer). Ticks below each histogram mark single raters."
+fig, axes = plt.subplots(2, 3, figsize=(9, 5.2))
+for ax, v in zip(axes.flat, NUM):
+    x = users[v].dropna()
+    bins = np.histogram_bin_edges(x, bins=min(10, max(4, x.nunique())))
+    ax.hist(x, bins=bins, color=BLUE, edgecolor="white", linewidth=2)
+    ax.plot(x, np.full(len(x), -0.4), "|", color=INK2, ms=6, clip_on=False)
+    ax.set_title(f"{LABEL[v]}  (n = {len(x)})", fontsize=9)
+    ax.set_ylabel("raters")
+    ax.grid(axis="x", visible=False)
+fig.tight_layout()
+plt.show()
+```
+
+### Categorical variables
+
+```{python}
+#| label: tbl-categorical
+#| tbl-cap: "Categorical questionnaire variables, all 30 raters. Percentages are of non-missing answers."
+def freq(df, v):
+    s = df[v].astype("object").where(df[v].notna(), "(missing)")
+    t = s.value_counts().rename("n").to_frame()
+    valid = df[v].notna().sum()
+    t["pct_of_answered"] = np.where(t.index == "(missing)", np.nan, 100 * t["n"] / valid)
+    t.insert(0, "variable", LABEL[v])
+    return t.rename_axis("category").reset_index()
+
+cat_tbl = pd.concat([freq(users, v) for v in CAT], ignore_index=True)
+# keep licence in its natural order
+cat_tbl = save(cat_tbl, "01_categorical_frequencies")
+cat_tbl.round(1)
+```
+
+```{python}
+#| label: fig-categorical
+#| fig-cap: "Frequencies of the categorical variables (all 30 raters; grey = missing / not asked)."
+fig, axes = plt.subplots(1, 4, figsize=(10, 3.2))
+for ax, v in zip(axes, CAT):
+    t = cat_tbl[cat_tbl["variable"] == LABEL[v]].copy()
+    if v == "licence":
+        order = [c for c in LIC_ORDER if c in set(t["category"])] + ["(missing)"]
+        t = t.set_index("category").reindex([o for o in order if o in set(t["category"])]).reset_index()
+    else:
+        t = pd.concat([t[t["category"] != "(missing)"], t[t["category"] == "(missing)"]])
+    colors = [GRID if c == "(missing)" else BLUE for c in t["category"]]
+    ax.barh(t["category"], t["n"], color=colors, height=0.7)
+    for y, n in enumerate(t["n"]):
+        ax.text(n + 0.3, y, str(n), va="center", fontsize=8, color=INK2)
+    ax.invert_yaxis()
+    ax.set_title(LABEL[v], fontsize=9)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlim(0, t["n"].max() * 1.2)
+fig.tight_layout()
+plt.show()
+```
+
+## 2. Bivariate and multivariate distributions
+
+### Correlations among the numeric variables
+
+Spearman rank correlations, pairwise-complete (n in the second table). These
+are exploratory and descriptive; *p*-values are shown without multiplicity
+correction.
+
+```{python}
+#| label: tbl-corr-demo
+#| tbl-cap: "Spearman correlations among the numeric variables (all raters, pairwise complete). Lower triangle: rho; the n and p tables are in the CSV."
+def spearman_long(df, xs, ys=None):
+    ys = ys or xs
+    rows = []
+    for i, a in enumerate(xs):
+        for j, b in enumerate(ys):
+            if ys is xs and j <= i:
+                continue
+            d = df[[a, b]].dropna()
+            if len(d) >= 4 and d[a].nunique() > 1 and d[b].nunique() > 1:
+                r, p = stats.spearmanr(d[a], d[b])
+            else:
+                r, p = np.nan, np.nan
+            rows.append({"var_1": a, "var_2": b, "n": len(d), "rho": r, "p": p})
+    return pd.DataFrame(rows)
+
+corr_demo = save(spearman_long(users, NUM), "02_spearman_demographics_long")
+mat = pd.DataFrame(np.nan, index=NUM, columns=NUM)
+for _, r in corr_demo.iterrows():
+    mat.loc[r["var_2"], r["var_1"]] = r["rho"]
+mat.index = [LABEL[v] for v in NUM]; mat.columns = [LABEL[v] for v in NUM]
+save(mat, "02_spearman_demographics_matrix", index=True)
+mat.round(2).astype(object).where(mat.notna(), "")
+```
+
+```{python}
+#| label: fig-age-experience
+#| fig-cap: "Age against years as a soccer player, as a regular viewer and as a coach. Dashed line: experience = age (the upper bound). Colour = GRM membership."
+fig, axes = plt.subplots(1, 3, figsize=(10, 3.4), sharex=True)
+for ax, v in zip(axes, ["play_exp", "watch_exp", "coach_exp"]):
+    d = users[["age", v, "in_grm"]].dropna()
+    lim = max(d["age"].max(), d[v].max()) + 2
+    ax.plot([0, lim], [0, lim], ls="--", lw=1, color=INK2)
+    for flag, col, lab in [(True, BLUE, "in GRM"), (False, ORANGE, "< 15 ratings")]:
+        dd = d[d["in_grm"] == flag]
+        ax.scatter(dd["age"], dd[v], s=36, color=col, edgecolor="white", linewidth=1.2,
+                   label=lab, zorder=3)
+    r = corr_demo.query("(var_1=='age' and var_2==@v) or (var_1==@v and var_2=='age')").iloc[0]
+    ax.set_title(f"{LABEL[v]}\nrho = {r.rho:.2f}, n = {r.n}", fontsize=9)
+    ax.set_xlabel("Age (years)")
+    ax.set_xlim(15, lim); ax.set_ylim(-1, lim)
+axes[0].set_ylabel("years")
+axes[0].legend(frameon=False, loc="upper left", fontsize=8)
+fig.tight_layout()
+plt.show()
+```
+
+```{python}
+#| label: fig-pairs
+#| fig-cap: "Scatter-plot matrix of the four soccer-related numeric variables (all raters)."
+V = ["age", "play_exp", "watch_exp", "coach_exp"]
+fig, axes = plt.subplots(4, 4, figsize=(8, 8))
+for i, a in enumerate(V):
+    for j, b in enumerate(V):
+        ax = axes[i, j]
+        if i == j:
+            ax.hist(users[a].dropna(), bins=8, color=BLUE, edgecolor="white", linewidth=2)
+        else:
+            ax.scatter(users[b], users[a], s=18, color=BLUE, edgecolor="white", linewidth=0.8)
+        if i == 3: ax.set_xlabel(LABEL[b], fontsize=8)
+        else: ax.set_xticklabels([])
+        if j == 0: ax.set_ylabel(LABEL[a], fontsize=8)
+        else: ax.set_yticklabels([])
+fig.tight_layout()
+plt.show()
+```
+
+### Numeric variables by group
+
+```{python}
+#| label: tbl-by-group
+#| tbl-cap: "Numeric variables by gender and by coaching licence (median [min–max], n)."
+def by_group(df, g):
+    rows = []
+    for lvl, d in df.groupby(g, observed=True, dropna=False):
+        lvl = "(missing)" if pd.isna(lvl) else lvl
+        for v in NUM:
+            x = d[v].dropna()
+            rows.append({"group_var": LABEL[g], "group": lvl, "variable": LABEL[v],
+                         "n": len(x), "mean": x.mean() if len(x) else np.nan,
+                         "sd": x.std() if len(x) > 1 else np.nan,
+                         "median": x.median() if len(x) else np.nan,
+                         "min": x.min() if len(x) else np.nan,
+                         "max": x.max() if len(x) else np.nan})
+    return pd.DataFrame(rows)
+
+grp = save(pd.concat([by_group(users, "gender"), by_group(users, "licence")]),
+           "02_numeric_by_gender_and_licence")
+fmt = grp.assign(cell=lambda d: d.apply(
+    lambda r: "" if r.n == 0 else f"{r['median']:.0f} [{r['min']:.0f}–{r['max']:.0f}], {r.n}", axis=1))
+fmt.pivot_table(index=["group_var", "group"], columns="variable", values="cell",
+                aggfunc="first", sort=False)[[LABEL[v] for v in NUM]]
+```
+
+```{python}
+#| label: fig-by-group
+#| fig-cap: "Age and soccer experience by coaching licence (left) and by gender (right); each dot is a rater."
+fig, axes = plt.subplots(2, 4, figsize=(10, 5), sharey="col")
+rng = np.random.default_rng(1)
+for row, g in enumerate(["licence", "gender"]):
+    d = users.copy()
+    d[g] = d[g].astype("object").where(d[g].notna(), "(missing)")
+    levels = ([l for l in LIC_ORDER if l in set(d[g])] if g == "licence"
+              else sorted(l for l in set(d[g]) if l != "(missing)"))
+    levels += ["(missing)"] if "(missing)" in set(d[g]) else []
+    for ax, v in zip(axes[row], ["age", "play_exp", "watch_exp", "coach_exp"]):
+        for k, lvl in enumerate(levels):
+            x = d.loc[d[g] == lvl, v].dropna()
+            col = GRID if lvl == "(missing)" else BLUE
+            ax.scatter(k + rng.uniform(-.15, .15, len(x)), x, s=22,
+                       color=INK2 if lvl == "(missing)" else col,
+                       edgecolor="white", linewidth=0.8, zorder=3)
+            if len(x):
+                ax.hlines(x.median(), k - .3, k + .3, color=INK, lw=2, zorder=4)
+        ax.set_xticks(range(len(levels)), levels, fontsize=8)
+        ax.set_title(LABEL[v] if row == 0 else "", fontsize=9)
+        ax.grid(axis="x", visible=False)
+    axes[row, 0].set_ylabel(LABEL[g])
+fig.tight_layout()
+plt.show()
+```
+
+### Cross-tabulations
+
+```{python}
+#| label: tbl-crosstabs
+#| tbl-cap: "Gender × coaching licence and nationality × coaching licence (counts, missing shown as its own level)."
+def xtab(df, a, b):
+    d = df[[a, b]].astype("object").fillna("(missing)")
+    t = pd.crosstab(d[a], d[b], margins=True, margins_name="Total")
+    if b == "licence":
+        cols = [c for c in LIC_ORDER + ["(missing)", "Total"] if c in t.columns]
+        t = t[cols]
+    return t
+
+x1 = xtab(users, "gender", "licence")
+x2 = xtab(users, "nationality", "licence")
+save(x1, "02_crosstab_gender_licence", index=True)
+save(x2, "02_crosstab_nationality_licence", index=True)
+display(x1)
+display(x2)
+```
+
+## 3. Demographics and JRT rater parameters
+
+**Parameters used** (raters in the GRM only):
+
+- **Severity.** The rater parameter of the rating-scale / many-facet Rasch model
+  M1 (`sirt::rm.facets`, `b_rater` in `results/supplement/rater_parameters_by_model.csv`).
+  Higher = harsher (fewer high categories at the same product level). The GRM
+  has no single severity parameter. As a second index the report uses the mean
+  of each rater's GRM thresholds (*mean b*). That index is not strictly
+  comparable across raters, because raters who never used a category have fewer
+  thresholds.
+- **Discrimination.** GRM slope *a* (`results/main/rater_parameters.csv`).
+- **Information.** The rater's GRM information integrated over the N(0, 1)
+  trait distribution (`info_weighted_area`) and its share of the panel's
+  information (`share_weighted`), from `results/main/rater_information_ci.csv`.
+- **No. of ratings.** Ratings of the rater that went into the GRM.
+
+```{python}
+#| label: load-params
+rp = pd.read_csv(JRT / "results/main/rater_parameters.csv")
+bcols = [c for c in rp.columns if c.startswith("b") and c[1:].isdigit()]
+rp["mean_b"] = rp[bcols].mean(axis=1)
+grm = rp[["rater_id", "a", "a_se", "mean_b", "n_thresholds", "n_ratings"]]
+
+info = pd.read_csv(JRT / "results/main/rater_information_ci.csv")[
+    ["rater_id", "info_weighted_area", "info_ci_low", "info_ci_high", "share_weighted"]]
+
+m1 = (pd.read_csv(JRT / "results/supplement/rater_parameters_by_model.csv")
+        .query("model == 'M1_RSM' and parameter == 'b_rater'")
+        [["rater_id", "estimate", "se"]]
+        .rename(columns={"estimate": "severity_m1", "se": "severity_m1_se"}))
+
+params = grm.merge(m1, on="rater_id", how="left").merge(info, on="rater_id", how="left")
+rater = users.reset_index().merge(params, on="rater_id", how="left")
+assert rater.loc[rater["in_grm"], "a"].notna().all()
+
+PAR = ["severity_m1", "mean_b", "a", "info_weighted_area", "n_ratings"]
+PLABEL = {"severity_m1": "Severity (M1 RSM)", "mean_b": "Mean GRM threshold",
+          "a": "Discrimination a (GRM)", "info_weighted_area": "Information (GRM)",
+          "n_ratings": "No. of ratings"}
+
+cols = (["rater_id", "in_grm"] + CAT + NUM +
+        ["severity_m1", "severity_m1_se", "mean_b", "n_thresholds", "a", "a_se",
+         "info_weighted_area", "info_ci_low", "info_ci_high", "share_weighted", "n_ratings"])
+rater = save(rater[cols], "03_rater_level_demographics_and_parameters")
+g = rater[rater["in_grm"]].copy()
+```
+
+### Parameters by group
+
+```{python}
+#| label: tbl-params-by-group
+#| tbl-cap: "JRT rater parameters by coaching licence and by gender (25 GRM raters): median [min–max], n."
+def par_by_group(df, gv):
+    d = df.copy()
+    d[gv] = d[gv].astype("object").fillna("(missing)")
+    rows = []
+    for lvl, dd in d.groupby(gv, sort=False):
+        for p in PAR:
+            x = dd[p].dropna()
+            rows.append({"group_var": LABEL[gv], "group": lvl, "parameter": PLABEL[p],
+                         "n": len(x), "mean": x.mean(), "sd": x.std(),
+                         "median": x.median(), "min": x.min(), "max": x.max()})
+    return pd.DataFrame(rows)
+
+pg = save(pd.concat([par_by_group(g, "licence"), par_by_group(g, "gender"),
+                     par_by_group(g, "nationality")]),
+          "03_parameters_by_licence_gender_nationality")
+order = {"None": 0, "C": 1, "B": 2, "A": 3, "Pro": 4, "(missing)": 9}
+show = pg[pg["group_var"] != LABEL["nationality"]].copy()
+show["cell"] = show.apply(lambda r: f"{r['median']:.2f} [{r['min']:.2f}–{r['max']:.2f}], {r.n}"
+                          if r.parameter != "No. of ratings"
+                          else f"{r['median']:.0f} [{r['min']:.0f}–{r['max']:.0f}], {r.n}", axis=1)
+show["o"] = show["group"].map(order).fillna(5)
+show.sort_values(["group_var", "o"]).pivot_table(
+    index=["group_var", "group"], columns="parameter", values="cell",
+    aggfunc="first", sort=False)[[PLABEL[p] for p in PAR]]
+```
+
+The same summary by nationality is included in
+`tables/03_parameters_by_licence_gender_nationality.csv`.
+
+```{python}
+#| label: fig-params-licence
+#| fig-cap: "JRT rater parameters by coaching licence (25 GRM raters). Bars = median; dots = raters."
+fig, axes = plt.subplots(1, 5, figsize=(11, 3.2))
+d = g.copy()
+d["licence"] = d["licence"].astype("object").fillna("(missing)")
+levels = [l for l in LIC_ORDER if l in set(d["licence"])] + (["(missing)"] if "(missing)" in set(d["licence"]) else [])
+for ax, p in zip(axes, PAR):
+    for k, lvl in enumerate(levels):
+        x = d.loc[d["licence"] == lvl, p].dropna()
+        ax.scatter(k + rng.uniform(-.15, .15, len(x)), x, s=24,
+                   color=INK2 if lvl == "(missing)" else BLUE,
+                   edgecolor="white", linewidth=0.8, zorder=3)
+        if len(x):
+            ax.hlines(x.median(), k - .3, k + .3, color=INK, lw=2, zorder=4)
+    ax.set_xticks(range(len(levels)), levels, fontsize=8)
+    ax.set_title(PLABEL[p], fontsize=9)
+    ax.grid(axis="x", visible=False)
+    if p == "n_ratings":
+        ax.set_yscale("log")
+fig.supxlabel("Coaching licence", fontsize=9)
+fig.tight_layout()
+plt.show()
+```
+
+### Correlations between demographics and parameters
+
+```{python}
+#| label: tbl-corr-params
+#| tbl-cap: "Spearman correlations between numeric demographic variables (rows) and JRT rater parameters (columns), 25 GRM raters, pairwise complete. Cells: rho (n). Uncorrected p-values are in the CSV."
+cp = []
+for v in NUM:
+    for p in PAR:
+        d = g[[v, p]].dropna()
+        r, pv = stats.spearmanr(d[v], d[p]) if len(d) >= 4 else (np.nan, np.nan)
+        cp.append({"demographic": v, "parameter": p, "n": len(d), "rho": r, "p": pv})
+cp = save(pd.DataFrame(cp), "03_spearman_demographics_parameters")
+cp.assign(cell=lambda d: d.apply(lambda r: f"{r.rho:.2f} ({r.n})", axis=1),
+          demographic=lambda d: d.demographic.map(LABEL),
+          parameter=lambda d: d.parameter.map(PLABEL)
+          ).pivot_table(index="demographic", columns="parameter", values="cell",
+                        aggfunc="first", sort=False)[[PLABEL[p] for p in PAR]]
+```
+
+```{python}
+#| label: fig-params-scatter
+#| fig-cap: "Severity, discrimination, information and number of ratings against age and soccer experience (25 GRM raters). Labels are rater pseudonyms."
+X = ["age", "play_exp", "watch_exp", "coach_exp"]
+P = ["severity_m1", "a", "info_weighted_area", "n_ratings"]
+fig, axes = plt.subplots(len(P), len(X), figsize=(10, 9.5), sharex="col", sharey="row")
+for i, p in enumerate(P):
+    for j, v in enumerate(X):
+        ax = axes[i, j]
+        d = g[["rater_id", v, p]].dropna()
+        ax.scatter(d[v], d[p], s=30, color=BLUE, edgecolor="white", linewidth=1, zorder=3)
+        r = cp.query("demographic == @v and parameter == @p").iloc[0]
+        ax.set_title(f"rho = {r.rho:.2f}", loc="right", fontsize=8,
+                     fontweight="normal", color=INK2)
+        if p == "n_ratings":
+            ax.set_yscale("log")
+        if i == len(P) - 1: ax.set_xlabel(LABEL[v])
+        if j == 0: ax.set_ylabel(PLABEL[p])
+fig.tight_layout()
+plt.show()
+```
+
+```{python}
+#| label: tbl-rater-level
+#| tbl-cap: "Rater-level table (30 raters; parameters empty for the five raters with fewer than 15 ratings). Pseudonymised but not anonymous; see the note at the top."
+show = rater.copy()
+for c in ["severity_m1", "mean_b", "a", "info_weighted_area"]:
+    show[c] = show[c].round(2)
+show[["rater_id", "in_grm", "gender", "age", "nationality", "licence",
+      "play_exp", "coach_exp", "watch_exp",
+      "severity_m1", "mean_b", "a", "info_weighted_area", "n_ratings"]]
+```
+
+### Clean rater table
+
+One row per rater, with the questionnaire answers (harmonised spellings,
+no aggregation) and one value each for severity (M1 RSM), discrimination (GRM
+*a*) and information (GRM, integrated over N(0, 1)), rounded to 3 decimals.
+Parameters are empty for the raters excluded from the GRM. Saved as
+`rater_demographics.csv` and `rater_demographics.xlsx` in this folder.
+
+```{python}
+#| label: tbl-clean
+#| tbl-cap: "Clean rater table (rater_demographics.csv / .xlsx)."
+CLEAN = {
+    "rater_id": "Rater pseudonym",
+    "gender": "Gender",
+    "age": "Age (years)",
+    "nationality": "Nationality",
+    "lived_mostly_in": "Country lived in for most of life",
+    "licence": "Soccer coaching licence",
+    "play_exp": "Years of experience playing soccer",
+    "coach_exp": "Years of experience coaching soccer",
+    "watch_exp": "Years of experience regularly watching soccer",
+    "play_exp_nonsoccer": "Years of experience playing other sports",
+    "coach_exp_nonsoccer": "Years of experience coaching other sports",
+    "severity_m1": "Rater severity (rating scale model logits; higher = harsher)",
+    "a": "Rater discrimination (GRM slope a)",
+    "info_weighted_area": "Rater information (GRM rater information integrated over the trait distribution)",
+}
+clean = rater[list(CLEAN)].copy()
+for c in ["severity_m1", "a", "info_weighted_area"]:
+    clean[c] = clean[c].round(3)
+for c in ["play_exp_nonsoccer", "coach_exp_nonsoccer"]:
+    clean[c] = clean[c].astype("Int64")
+clean = clean.rename(columns=CLEAN)
+clean.to_csv(HERE / "rater_demographics.csv", index=False)
+with pd.ExcelWriter(HERE / "rater_demographics.xlsx", engine="openpyxl") as xw:
+    clean.to_excel(xw, index=False, sheet_name="rater_demographics")
+    ws = xw.sheets["rater_demographics"]
+    ws.freeze_panes = "B2"
+    for col in ws.columns:
+        ws.column_dimensions[col[0].column_letter].width = min(max(len(str(col[0].value)) * 0.6, 10), 40)
+clean
+```
+
+## Output files
+
+```{python}
+#| label: outputs
+import datetime as dt
+jrt_date = dt.date.fromtimestamp((JRT / "results/main/rater_parameters.csv").stat().st_mtime)
+print(f"JRT results (rater_parameters.csv) last written: {jrt_date}")
+pd.DataFrame({"file": sorted(p.name for p in OUT.glob("*.csv"))})
+```
+
+All tables are written to `tables/` next to this report. Source data:
+the `users` worksheet of the local sheet download (`data/raw/creativity-data.xlsx`), the pseudonym
+key, and the committed JRT results in `creativity-ratings-psychometrics/results/`.
+The date the JRT results were last written is printed above. After a fresh
+download, re-rendering updates Sections 1–2. Section 3 only changes
+after the JRT pipeline is re-run.

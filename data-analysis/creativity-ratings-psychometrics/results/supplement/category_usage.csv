@@ -1,17 +1,17 @@
 rater_id,cat_1,cat_2,cat_3,cat_4,cat_5,cat_6,cat_7,n_ratings,n_categories_used,missing_categories,lowest_used,highest_used,internal_gap,end_gap,mirt_categories,flag
-R01,337,461,259,87,24,6,0,1174,6,7,1,6,FALSE,TRUE,6,end gap: fewer thresholds; RSM not estimable with unequal categories
+R01,329,444,241,82,23,6,0,1125,6,7,1,6,FALSE,TRUE,6,end gap: fewer thresholds; RSM not estimable with unequal categories
 R02,241,179,124,126,91,67,45,873,7,,1,7,FALSE,FALSE,7,all categories used
-R03,161,182,185,82,88,22,0,720,6,7,1,6,FALSE,TRUE,6,end gap: fewer thresholds; RSM not estimable with unequal categories
+R03,148,162,166,65,73,19,0,633,6,7,1,6,FALSE,TRUE,6,end gap: fewer thresholds; RSM not estimable with unequal categories
 R04,164,164,90,69,92,36,5,620,7,,1,7,FALSE,FALSE,7,all categories used
-R05,159,190,102,90,50,30,12,633,7,,1,7,FALSE,FALSE,7,all categories used
-R06,301,113,57,34,9,6,0,520,6,7,1,6,FALSE,TRUE,6,end gap: fewer thresholds; RSM not estimable with unequal categories
+R05,127,179,96,87,46,28,12,575,7,,1,7,FALSE,FALSE,7,all categories used
+R06,232,88,47,34,7,6,0,414,6,7,1,6,FALSE,TRUE,6,end gap: fewer thresholds; RSM not estimable with unequal categories
 R07,183,152,96,61,36,17,2,547,7,,1,7,FALSE,FALSE,7,all categories used
 R08,101,127,106,91,60,30,7,522,7,,1,7,FALSE,FALSE,7,all categories used
 R09,63,62,72,60,66,55,22,400,7,,1,7,FALSE,FALSE,7,all categories used
-R10,25,156,76,64,47,13,2,383,7,,1,7,FALSE,FALSE,7,all categories used
+R10,24,153,76,63,47,13,2,378,7,,1,7,FALSE,FALSE,7,all categories used
 R11,127,118,51,31,32,9,1,369,7,,1,7,FALSE,FALSE,7,all categories used
 R12,11,48,90,77,27,10,1,264,7,,1,7,FALSE,FALSE,7,all categories used
-R13,4,35,68,91,44,11,1,254,7,,1,7,FALSE,FALSE,7,all categories used
+R13,3,27,59,69,40,9,1,208,7,,1,7,FALSE,FALSE,7,all categories used
 R14,135,80,48,42,14,6,2,327,7,,1,7,FALSE,FALSE,7,all categories used
 R15,7,22,11,9,13,9,2,73,7,,1,7,FALSE,FALSE,7,all categories used
 R16,37,85,111,75,36,10,3,357,7,,1,7,FALSE,FALSE,7,all categories used
@@ -21,7 +21,7 @@ R19,17,37,40,55,50,35,16,250,7,,1,7,FALSE,FALSE,7,all categories used
 R22,12,58,47,32,34,10,1,194,7,,1,7,FALSE,FALSE,7,all categories used
 R23,65,99,151,117,100,40,17,589,7,,1,7,FALSE,FALSE,7,all categories used
 R24,34,84,97,105,101,51,9,481,7,,1,7,FALSE,FALSE,7,all categories used
-R25,18,30,39,34,15,2,0,138,6,7,1,6,FALSE,TRUE,6,end gap: fewer thresholds; RSM not estimable with unequal categories
+R25,54,78,60,55,28,6,1,282,7,,1,7,FALSE,FALSE,7,all categories used
 R26,26,51,42,31,13,5,0,168,6,7,1,6,FALSE,TRUE,6,end gap: fewer thresholds; RSM not estimable with unequal categories
 R27,21,12,6,7,0,1,0,47,5,5;7,1,6,TRUE,TRUE,5,internal gap: thresholds above the gap shifted in mirt
 R30,18,8,7,6,5,1,2,47,7,,1,7,FALSE,FALSE,7,all categories used
@@ -31,5 +31,12 @@ R33,0,9,29,37,26,12,2,115,6,1,2,7,FALSE,TRUE,6,end gap: fewer thresholds; RSM no
 R34,46,27,9,5,8,1,0,96,6,7,1,6,FALSE,TRUE,6,end gap: fewer thresholds; RSM not estimable with unequal categories
 R35,45,19,10,4,10,3,0,91,6,7,1,6,FALSE,TRUE,6,end gap: fewer thresholds; RSM not estimable with unequal categories
 R36,17,20,8,3,4,9,5,66,7,,1,7,FALSE,FALSE,7,all categories used
-R37,10,5,4,2,0,0,0,21,4,5;6;7,1,4,FALSE,TRUE,4,end gap: fewer thresholds; RSM not estimable with unequal categories
-R38,0,3,5,5,3,1,0,17,5,1;7,2,6,FALSE,TRUE,5,end gap: fewer thresholds; RSM not estimable with unequal categories
+R37,16,12,10,7,1,2,1,49,7,,1,7,FALSE,FALSE,7,all categories used
+R38,0,4,14,26,22,5,0,71,5,1;7,2,6,FALSE,TRUE,5,end gap: fewer thresholds; RSM not estimable with unequal categories
+R39,2,31,25,27,22,13,3,123,7,,1,7,FALSE,FALSE,7,all categories used
+R40,3,37,37,37,56,23,3,196,7,,1,7,FALSE,FALSE,7,all categories used
+R41,17,31,20,31,40,18,3,160,7,,1,7,FALSE,FALSE,7,all categories used
+R42,37,35,17,18,13,10,3,133,7,,1,7,FALSE,FALSE,7,all categories used
+R43,8,24,17,13,22,12,3,99,7,,1,7,FALSE,FALSE,7,all categories used
+R44,12,11,10,8,2,1,0,44,6,7,1,6,FALSE,TRUE,6,end gap: fewer thresholds; RSM not estimable with unequal categories
+R46,4,12,29,23,26,20,0,114,6,7,1,6,FALSE,TRUE,6,end gap: fewer thresholds; RSM not estimable with unequal categories

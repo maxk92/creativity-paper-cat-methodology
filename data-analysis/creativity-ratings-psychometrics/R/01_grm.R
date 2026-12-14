@@ -45,14 +45,17 @@ dup_report <- if (file.exists(DUPLICATES_CSV)) {
 # Rater exclusion: fewer than MIN_RATINGS_PER_RATER ratings. Products whose only
 # ratings came from excluded raters drop out. Notebook 01 reads excluded_raters.csv.
 n_before <- c(ratings = nrow(long), products = n_distinct(long$product_id))
+# Raters in MANUAL_EXCLUDED_RATERS (jrt_functions.R) are excluded on top of the cut-off.
 excluded <- long %>% count(rater_id, name = "n_ratings") %>%
-  filter(n_ratings < MIN_RATINGS_PER_RATER) %>%
-  mutate(reason = sprintf("fewer than %d ratings", MIN_RATINGS_PER_RATER)) %>%
+  filter(n_ratings < MIN_RATINGS_PER_RATER | rater_id %in% names(MANUAL_EXCLUDED_RATERS)) %>%
+  mutate(reason = ifelse(n_ratings < MIN_RATINGS_PER_RATER,
+                         sprintf("fewer than %d ratings", MIN_RATINGS_PER_RATER),
+                         unname(MANUAL_EXCLUDED_RATERS[rater_id]))) %>%
   arrange(factor(rater_id, levels = rater_order(rater_id)))
 long <- long %>% filter(!rater_id %in% excluded$rater_id)
 products_dropped <- n_before[["products"]] - n_distinct(long$product_id)
 save_csv(excluded, "excluded_raters", "data")
-message(sprintf("  excluded raters (< %d ratings): %s; %d ratings removed, %d products dropped",
+message(sprintf("  excluded raters (< %d ratings or manual): %s; %d ratings removed, %d products dropped",
                 MIN_RATINGS_PER_RATER, paste(excluded$rater_id, collapse = ", "),
                 n_before[["ratings"]] - nrow(long), products_dropped))
 
@@ -257,21 +260,24 @@ print(reliability_summary, n = Inf)
 # D. Raw rater mean vs GRM score
 # ==============================================================================
 # The unweighted mean of a product's ratings (common practice) against its GRM
-# score, separately for products with 1, 2 and 3+ ratings. The raw mean is tied
+# score, separately for products with 1, 2, 3, 4 and 5+ ratings. The raw mean is tied
 # for almost all products, so agreement is Kendall's tau-b and the share of
 # product pairs with different raw means that the GRM orders the other way round.
+# share_discordant_pairs counts strict reversals only (since 2026-12-08; a pair tied
+# in the GRM score used to count as reversed). No such pair exists in the data, so
+# the values did not change; n_pairs_untied_raw and n_grm_ties were appended.
+# The comparison with the same metric for M1-M3 is score_ordering_common.csv (02_comparison.R).
 raw_mean <- rowMeans(wide, na.rm = TRUE) + SCALE_MIN
-n_group <- function(n) ifelse(n >= 3, "3+", as.character(n))
 raw_vs_grm_stats <- function(x, ref) {
-  dx <- sign(outer(x, x, "-")); dr <- sign(outer(ref, ref, "-"))
-  untied <- upper.tri(dx) & dx != 0
+  so <- score_ordering(x, ref)  # jrt_functions.R
   ranges <- tapply(ref, x, function(t) if (length(t) >= 2) diff(range(t)) else NA_real_)
-  tibble(kendall_tau_b = cor(x, ref, method = "kendall"),
-         share_discordant_pairs = mean(dx[untied] != dr[untied]),
+  tibble(kendall_tau_b = so$kendall_tau_b,
+         share_discordant_pairs = so$share_strict_reversal,
          mean_theta_range_same_raw_mean = mean(ranges, na.rm = TRUE),
-         max_theta_range_same_raw_mean = max(ranges, na.rm = TRUE))
+         max_theta_range_same_raw_mean = max(ranges, na.rm = TRUE),
+         n_pairs_untied_raw = so$n_pairs_eligible, n_grm_ties = so$n_ref_tie)
 }
-raw_vs_grm <- bind_rows(lapply(c("1", "2", "3+"), function(g) {
+raw_vs_grm <- bind_rows(lapply(N_RATINGS_GROUPS, function(g) {
   i <- n_group(product_scores$n_ratings) == g
   raw_vs_grm_stats(raw_mean[i], theta_hat[i]) %>% mutate(n_ratings = g, n_products = sum(i), .before = 1)
 }))
@@ -285,7 +291,7 @@ p_raw <- tibble(raw = raw_mean, theta = theta_hat,
   mutate(n_ratings = sub("^1 ratings$", "1 rating", n_ratings)) %>%
   ggplot(aes(raw, theta)) +
   geom_jitter(width = 0.04, height = 0, size = 0.5, alpha = 0.35) +
-  facet_wrap(~ n_ratings) +
+  facet_wrap(~ n_ratings, nrow = 1) +
   scale_x_continuous(breaks = SCALE_MIN:SCALE_MAX) +
   labs(x = "Raw mean rating", y = expression("GRM score " * hat(theta)[EAP])) +
   theme_minimal(base_size = 10)
@@ -335,20 +341,20 @@ save_fig(p_panel, "grm_panel_information_reliability", "supplement", width = 9, 
 
 p_hist <- ggplot(product_scores, aes(rel_post)) +
   geom_histogram(bins = 50, fill = "grey40") +
-  labs(x = expression(rel[post] == 1 - PSD^2), y = "Products") +
+  labs(x = expression("Conditional precision index " * (1 - PSD^2)), y = "Products") +
   theme_minimal(base_size = 10)
 save_fig(p_hist, "grm_rel_post_histogram", "supplement", width = 7, height = 4)
 
 p_n <- ggplot(product_scores, aes(factor(n_ratings), rel_post)) +
   geom_boxplot(outlier.size = 0.4) +
-  labs(x = "Number of ratings", y = expression(rel[post])) +
+  labs(x = "Number of ratings", y = expression("Conditional precision index " * (1 - PSD^2))) +
   theme_minimal(base_size = 10)
 save_fig(p_n, "grm_rel_post_by_n_ratings", "supplement", width = 7, height = 4)
 
 p_theta <- ggplot(product_scores, aes(theta_eap, rel_post, colour = factor(pmin(n_ratings, 5)))) +
   geom_point(size = 0.6, alpha = 0.5) +
   scale_colour_viridis_d(labels = c("1", "2", "3", "4", "5+"), end = 0.9) +
-  labs(x = expression(hat(theta)[EAP]), y = expression(rel[post]), colour = "Ratings per product") +
+  labs(x = expression(hat(theta)[EAP]), y = expression("Conditional precision index " * (1 - PSD^2)), colour = "Ratings per product") +
   guides(colour = guide_legend(override.aes = list(size = 2.5, alpha = 1))) +
   theme_minimal(base_size = 10)
 save_fig(p_theta, "grm_rel_post_by_theta", "supplement", width = 7, height = 4)
@@ -367,10 +373,15 @@ save_fig(p_cons, "grm_rel_consistency", "supplement", width = 6, height = 5)
 # --- F1. 95% intervals from parameter draws ------------------------------------
 # Parameters are drawn from their asymptotic normal distribution (estimates and
 # Oakes covariance). Draws with a <= 0 or non-decreasing GRM intercepts are
-# rejected (count reported). For each accepted draw the GRM is evaluated with all
-# parameters fixed, EAP scores and PSDs recomputed, and the products resampled
-# with replacement for the empirical reliability. Parameters treated as known
-# otherwise. (mirt::draw_parameters() fails on this model in mirt 1.46.1.)
+# rejected. For each accepted draw the GRM is evaluated with all parameters fixed,
+# EAP scores and PSDs recomputed, and the products resampled with replacement for
+# the empirical reliability. Parameters treated as known otherwise.
+# (mirt::draw_parameters() fails on this model in mirt 1.46.1.)
+# The intervals are CONDITIONAL on a draw being a valid GRM: the accepted draws
+# come from a truncated normal distribution, not from the asymptotic distribution
+# itself. Why draws are rejected (which rater, which reason) is counted and saved
+# (parameter_draw_diagnostics.csv, parameter_draw_rejections_by_rater.csv); the
+# counting uses no random numbers, so the accepted draws are the same as before.
 message("01 GRM: parameter draws for 95% intervals")
 N_DRAWS <- if (QUICK) 10L else 200L
 V <- vcov(mod)
@@ -378,19 +389,23 @@ sv <- mod2values(mod)
 par_idx <- match(as.integer(sub(".*\\.", "", colnames(V))), sv$parnum)
 stopifnot(!anyNA(par_idx), all(sv$est[par_idx]), length(par_idx) == sum(sv$est))
 item_rows <- split(seq_len(nrow(sv)), sv$item)[raters]
-valid_draw <- function(values) all(vapply(item_rows, function(r) {
+draw_reasons <- function(values) t(vapply(item_rows, function(r) {  # raters x reasons, TRUE = invalid
   a <- values[r][sv$name[r] == "a1"]
   dd <- values[r][grepl("^d\\d+$", sv$name[r])]
-  a > 0 && all(diff(dd) < 0)
-}, logical(1)))
+  c(slope_not_positive = a <= 0, intercepts_not_ordered = !all(diff(dd) < 0))
+}, logical(2)))
+valid_draw <- function(values) !any(draw_reasons(values))
 
 set.seed(SEED)
 draw_stats <- list()
+reason_log <- list()  # one raters x reasons matrix per attempted draw
 n_rejected <- 0L
 while (length(draw_stats) < N_DRAWS && n_rejected < 50L * N_DRAWS) {
   values <- sv$value
   values[par_idx] <- MASS::mvrnorm(1, sv$value[par_idx], V)
-  if (!valid_draw(values)) { n_rejected <- n_rejected + 1L; next }
+  reasons <- draw_reasons(values)
+  reason_log[[length(reason_log) + 1]] <- reasons
+  if (any(reasons)) { n_rejected <- n_rejected + 1L; next }
   sv_d <- sv; sv_d$value <- values; sv_d$est <- FALSE
   mod_d <- suppressWarnings(mirt(wide, 1, itemtype = "graded", pars = sv_d, TOL = NaN,
                                  quadpts = MIRT_QUADPTS, verbose = FALSE))
@@ -412,8 +427,43 @@ reliability_ci <- tibble(
   ci_low = c(emp_ci[1], mb_ci[1]), ci_high = c(emp_ci[2], mb_ci[2]),
   n_draws = n_draws, n_draws_rejected = n_rejected, seed = SEED,
   method = c("percentile interval over parameter draws (asymptotic normal, Oakes covariance) with products resampled",
-             "percentile interval over parameter draws (asymptotic normal, Oakes covariance); grid version of marginal_rxx"))
+             "percentile interval over parameter draws (asymptotic normal, Oakes covariance); grid version of marginal_rxx"),
+  n_draws_attempted = n_draws + n_rejected, share_draws_rejected = n_rejected / (n_draws + n_rejected),
+  interval_type = "conditional on a valid GRM draw (accepted draws only)",
+  estimate_marginal_rxx_mirt = c(NA_real_, marginal_mirt))
 save_csv(reliability_ci, "reliability_ci", "supplement")
+
+# Why draws were rejected.
+reason_arr <- simplify2array(reason_log)  # raters x reasons x attempts
+att_slope <- apply(reason_arr[, "slope_not_positive", , drop = FALSE], 3, any)
+att_inter <- apply(reason_arr[, "intercepts_not_ordered", , drop = FALSE], 3, any)
+n_bad_raters <- colSums(reason_arr[, "slope_not_positive", ] | reason_arr[, "intercepts_not_ordered", ])
+ev_V <- eigen(V, symmetric = TRUE, only.values = TRUE)$values
+draw_diag <- tibble(
+  quantity = c("draws_attempted", "draws_accepted", "draws_rejected", "share_rejected",
+               "rejected_intercepts_not_ordered_only", "rejected_slope_not_positive_only", "rejected_both_reasons",
+               "rejected_one_rater_invalid", "rejected_two_or_more_raters_invalid",
+               "raters_never_invalid", "n_free_parameters", "covariance_min_eigenvalue",
+               "covariance_condition_number", "seed"),
+  value = c(length(reason_log), n_draws, n_rejected, n_rejected / length(reason_log),
+            sum(att_inter & !att_slope), sum(att_slope & !att_inter), sum(att_slope & att_inter),
+            sum(n_bad_raters == 1), sum(n_bad_raters >= 2),
+            sum(rowSums(reason_arr[, "slope_not_positive", ] | reason_arr[, "intercepts_not_ordered", ]) == 0),
+            length(par_idx), min(ev_V), max(ev_V) / min(ev_V), SEED))
+save_csv(draw_diag, "parameter_draw_diagnostics", "supplement")
+draw_by_rater <- tibble(
+  rater_id = raters, n_ratings = colSums(rated), n_categories_used = unname(extract.mirt(mod, "K")),
+  n_attempts = length(reason_log),
+  n_slope_not_positive = rowSums(reason_arr[, "slope_not_positive", ]),
+  n_intercepts_not_ordered = rowSums(reason_arr[, "intercepts_not_ordered", ]),
+  n_attempts_invalid = rowSums(reason_arr[, "slope_not_positive", ] | reason_arr[, "intercepts_not_ordered", ]),
+  share_attempts_invalid = n_attempts_invalid / n_attempts,
+  n_rejections_sole_cause = vapply(seq_along(raters), function(j)
+    sum((reason_arr[j, 1, ] | reason_arr[j, 2, ]) & n_bad_raters == 1), numeric(1))) %>%
+  arrange(desc(n_attempts_invalid))
+save_csv(draw_by_rater, "parameter_draw_rejections_by_rater", "supplement")
+message(sprintf("  parameter draws: %d accepted, %d rejected of %d (%.1f%%)", n_draws, n_rejected,
+                length(reason_log), 100 * n_rejected / length(reason_log)))
 
 area_draws <- do.call(rbind, lapply(draw_stats, `[[`, "area"))
 share_draws <- do.call(rbind, lapply(draw_stats, `[[`, "share"))
@@ -431,7 +481,10 @@ save_csv(info_ci, "rater_information_ci", "main")
 # Infit/outfit on the observed ratings. S-X2 needs complete data: the missing
 # ratings are imputed N_IMPUTATIONS times from the fitted model (plausible values),
 # S-X2 is computed with all parameters fixed and pooled by averaging S-X2 and df.
-# With ~90% of the cells imputed it is strongly conservative; not primary evidence.
+# More than 90% of the cells are imputed FROM THE FITTED MODEL, which pulls the
+# statistic towards its expectation under the model; the mean statistic with the
+# mean df is not a validated pooling rule. The p-values are exploratory and are
+# not calibrated evidence of adequate fit.
 message("01 GRM: rater fit (infit/outfit, S-X2 by multiple imputation)")
 N_IMPUTATIONS <- if (QUICK) 2L else 20L
 theta_eap <- fs[, "F1", drop = FALSE]
@@ -500,4 +553,5 @@ save_csv(global_fit, "global_fit", "supplement")
 
 writeLines(c(paste("Run:", format(Sys.time()), " seed:", SEED, " quick:", QUICK), "", capture.output(sessionInfo())),
            file.path(DIRS$logs, "session_info.txt"))
+write_manifest("01_grm")
 message("01 GRM: done")

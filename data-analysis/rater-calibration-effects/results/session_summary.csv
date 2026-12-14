@@ -1,0 +1,13 @@
+quantity,value
+Session gap (minutes),60
+Batch ratings removed (tied timestamps),603
+Ratings left,10283
+Raters with at least 15 ratings left,34
+Ratings of these raters,10253
+Sessions of these raters,114
+"Sessions per rater: minimum, median, maximum","1, 2.5, 10"
+"Ratings per session: minimum, median, maximum","1, 76, 589"
+Raters with more than one session,21
+Ratings in a rater's first session,3416
+Ratings in later sessions,6837
+Share of offline ratings,0.600

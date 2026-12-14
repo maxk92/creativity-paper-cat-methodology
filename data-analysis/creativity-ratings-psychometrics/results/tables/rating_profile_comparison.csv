@@ -1,0 +1,41 @@
+level,quantity,before,after,change
+cleaned data (all raters),total ratings,11009.0,11868.0,859.0
+cleaned data (all raters),products (actions) rated,3844.0,3844.0,0.0
+cleaned data (all raters),raters,39.0,45.0,6.0
+cleaned data (all raters),mean ratings per product,2.86,3.09,0.23
+cleaned data (all raters),median ratings per product,2.0,3.0,1.0
+cleaned data (all raters),max ratings per product,16.0,16.0,0.0
+cleaned data (all raters),products with 1 rating,796.0,758.0,-38.0
+cleaned data (all raters),products with 2 ratings,1554.0,1092.0,-462.0
+cleaned data (all raters),products with 3 ratings,696.0,875.0,179.0
+cleaned data (all raters),products with 4 ratings,186.0,507.0,321.0
+cleaned data (all raters),products with 5 ratings,106.0,106.0,0.0
+cleaned data (all raters),products with 6 ratings,174.0,174.0,0.0
+cleaned data (all raters),products with 7 ratings,144.0,144.0,0.0
+cleaned data (all raters),products with 8 ratings,92.0,92.0,0.0
+cleaned data (all raters),products with 9 ratings,47.0,47.0,0.0
+cleaned data (all raters),products with 10 ratings,26.0,26.0,0.0
+cleaned data (all raters),products with > 10 ratings,23.0,23.0,0.0
+cleaned data (all raters),products with ≥ 2 ratings,3048.0,3086.0,38.0
+cleaned data (all raters),products with ≥ 3 ratings,1494.0,1994.0,500.0
+cleaned data (all raters),products with ≥ 5 ratings,612.0,612.0,0.0
+analysis sample (after rater exclusion),total ratings,10958.0,11837.0,879.0
+analysis sample (after rater exclusion),products (actions) rated,3843.0,3843.0,0.0
+analysis sample (after rater exclusion),raters,34.0,40.0,6.0
+analysis sample (after rater exclusion),mean ratings per product,2.85,3.08,0.23
+analysis sample (after rater exclusion),median ratings per product,2.0,3.0,1.0
+analysis sample (after rater exclusion),max ratings per product,14.0,14.0,0.0
+analysis sample (after rater exclusion),products with 1 rating,795.0,757.0,-38.0
+analysis sample (after rater exclusion),products with 2 ratings,1554.0,1092.0,-462.0
+analysis sample (after rater exclusion),products with 3 ratings,696.0,876.0,180.0
+analysis sample (after rater exclusion),products with 4 ratings,187.0,507.0,320.0
+analysis sample (after rater exclusion),products with 5 ratings,111.0,107.0,-4.0
+analysis sample (after rater exclusion),products with 6 ratings,179.0,176.0,-3.0
+analysis sample (after rater exclusion),products with 7 ratings,144.0,145.0,1.0
+analysis sample (after rater exclusion),products with 8 ratings,88.0,93.0,5.0
+analysis sample (after rater exclusion),products with 9 ratings,45.0,44.0,-1.0
+analysis sample (after rater exclusion),products with 10 ratings,24.0,26.0,2.0
+analysis sample (after rater exclusion),products with > 10 ratings,20.0,20.0,0.0
+analysis sample (after rater exclusion),products with ≥ 2 ratings,3048.0,3086.0,38.0
+analysis sample (after rater exclusion),products with ≥ 3 ratings,1494.0,1994.0,500.0
+analysis sample (after rater exclusion),products with ≥ 5 ratings,611.0,611.0,0.0

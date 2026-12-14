@@ -1,0 +1,43 @@
+file,status,note
+data/excluded_raters.csv,identical,
+data/ratings_wide.csv,identical,
+main/design_summary.csv,identical,
+main/design_summary_raters.csv,identical,
+main/model_fit.csv,numbers identical,text/NA cells differ: note (1 cells)
+main/rater_information_ci.csv,identical,
+main/rater_information_grid.csv,identical,
+main/rater_parameters.csv,identical,
+main/raw_mean_vs_grm.csv,identical,"columns added: n_pairs_untied_raw, n_grm_ties"
+main/reliability_by_n_ratings.csv,identical,
+main/reliability_projection.csv,identical,"columns added: true_r, true_r_q025, true_r_q975"
+main/score_agreement.csv,identical,
+main/score_ordering_common.csv,NEW FILE,
+supplement/category_usage.csv,identical,
+supplement/convergence.csv,identical,
+supplement/cronbach_alpha.csv,identical,
+supplement/design_summary_ratings_per_product.csv,identical,
+supplement/discrimination_m3.csv,identical,
+supplement/discrimination_summary.csv,identical,
+supplement/global_fit.csv,identical,
+supplement/krippendorff_alpha.csv,numeric max rel diff 1.00e+03,"text/NA cells differ: ci_low (1 cells), ci_high (1 cells), ci_type (1 cells), package (1 cells)"
+supplement/lr_tests.csv,numbers identical,text/NA cells differ: note (2 cells)
+supplement/marginal_reliability.csv,identical,
+supplement/panel_information_grid.csv,identical,
+supplement/parameter_draw_diagnostics.csv,NEW FILE,
+supplement/parameter_draw_rejections_by_rater.csv,NEW FILE,
+supplement/product_scores.csv,identical,
+supplement/product_scores_by_model.csv,NEW FILE,
+supplement/q3.csv,identical,
+supplement/rater_fit.csv,identical,
+supplement/rater_fit_m1.csv,identical,
+supplement/rater_information_summary.csv,identical,
+supplement/rater_parameters_by_model.csv,identical,
+supplement/reliability_ci.csv,identical,"columns added: n_draws_attempted, share_draws_rejected, interval_type, estimate_marginal_rxx_mirt"
+supplement/reliability_min_ratings.csv,identical,"columns added: true_r, true_r_q025, true_r_q975"
+supplement/reliability_min_ratings_replicates.csv,NEW FILE,
+supplement/reliability_overview.csv,numbers identical,text/NA cells differ: ci_or_note (1 cells)
+supplement/reliability_projection_replicates.csv,NEW FILE,
+supplement/reliability_summary.csv,identical,
+supplement/sensitivity_rater_exclusion.csv,numbers identical,"text/NA cells differ: final_data (1 cells), all_raters (1 cells)"
+supplement/theta_correlations.csv,identical,
+supplement/threshold_order.csv,identical,

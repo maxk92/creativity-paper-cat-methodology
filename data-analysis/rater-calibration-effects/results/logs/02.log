@@ -1,0 +1,117 @@
+02 burn-in: full data 10856 ratings, 34 raters; k = 5,10,15,20,30,40,50,75,100; 100 control replicates; 13 cores
+  k = 0: empirical reliability 0.705600, 964 EM cycles, 15 s
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: Could not invert information matrix; model may not be (empirically) identified.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: Could not invert information matrix; model may not be (empirically) identified.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: Could not invert information matrix; model may not be (empirically) identified.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: Could not invert information matrix; model may not be (empirically) identified.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: Could not invert information matrix; model may not be (empirically) identified.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: Could not invert information matrix; model may not be (empirically) identified.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: Could not invert information matrix; model may not be (empirically) identified.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: Could not invert information matrix; model may not be (empirically) identified.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: Could not invert information matrix; model may not be (empirically) identified.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: Could not invert information matrix; model may not be (empirically) identified.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: Could not invert information matrix; model may not be (empirically) identified.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+Warning: EM cycles terminated after 5000 iterations.
+  wrote results/burnin_fits.csv
+  wrote results/burnin_raters.csv
+  wrote results/burnin_summary.csv
+  wrote results/burnin_fits_with_rater_summaries.csv
+  wrote results/burnin_common_raters.csv
+02 burn-in: 910 fits, 0 failed, all converged: FALSE; median fit time 31 s

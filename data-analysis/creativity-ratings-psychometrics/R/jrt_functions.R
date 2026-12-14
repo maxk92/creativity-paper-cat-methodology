@@ -31,7 +31,9 @@ ROOT <- if (length(this_file)) {
 INPUT_CSV <- Sys.getenv("JRT_INPUT", file.path(ROOT, "data", "processed", "ratings_long_clean.csv"))
 # JRT_DUPLICATES=<path> overrides the duplicate log written by notebook 00 (only counted in the design summary).
 DUPLICATES_CSV <- Sys.getenv("JRT_DUPLICATES", file.path(ROOT, "results", "tables", "flagged_duplicate_rater_action_pairs.csv"))
-RES <- file.path(ROOT, "results")
+# JRT_RESULTS=<path> writes (and reads) all results in another folder, e.g. for a
+# validation run that must not overwrite results/. Default: results/.
+RES <- Sys.getenv("JRT_RESULTS", file.path(ROOT, "results"))
 DIRS <- list(main = file.path(RES, "main"), supplement = file.path(RES, "supplement"),
              data = file.path(RES, "data"), models = file.path(RES, "models"),
              logs = file.path(RES, "logs"))
@@ -42,6 +44,11 @@ for (d in c("main", "supplement")) dir.create(file.path(DIRS[[d]], "figures"), s
 # Raters with fewer ratings than this are excluded (decision 2026-10-22): with up
 # to 7 parameters per rater, their parameters are not identified.
 MIN_RATINGS_PER_RATER <- 15L
+# Raters excluded individually on top of the cut-off (pseudonym = reason, the reason
+# starting with "manual"). None at present: R37 was excluded so in the 2026-12-02 run
+# (21 ratings in 4 categories, discrimination not estimable with usable precision) and
+# is back in since 2026-12-08, when it had 49 ratings.
+MANUAL_EXCLUDED_RATERS <- setNames(character(0), character(0))
 SCALE_MIN <- 1L  # the 1-7 rating scale is coded 0-6 internally (rating - 1)
 SCALE_MAX <- 7L
 K_CATEGORIES <- SCALE_MAX - SCALE_MIN + 1L
@@ -141,7 +148,76 @@ rank_change <- function(x, ref) {
          share_products_changing_quintile_by_2_or_more = mean(abs(quintile(x) - quintile(ref)) >= 2))
 }
 
+# Ordering of the products under an alternative score against a reference score
+# (analysis specification of 2026-12-08). Pairs of products that are tied in the
+# alternative score are not eligible. Among the eligible pairs: the share the
+# reference orders the other way round (strict reversal). Pairs tied in the
+# reference are counted separately and are NOT reversals. Kendall's tau-b is
+# cor(method = "kendall"), which corrects for ties in both scores.
+score_ordering <- function(alt, ref) {
+  stopifnot(length(alt) == length(ref), all(is.finite(alt)), all(is.finite(ref)))
+  dx <- sign(outer(alt, alt, "-")); dr <- sign(outer(ref, ref, "-"))
+  up <- upper.tri(dx); eligible <- up & dx != 0
+  n_el <- sum(eligible); n_rev <- sum(eligible & dx * dr < 0); n_rt <- sum(eligible & dr == 0)
+  tibble(n_products = length(alt), kendall_tau_b = cor(alt, ref, method = "kendall"),
+         share_strict_reversal = if (n_el) n_rev / n_el else NA_real_,
+         n_pairs_eligible = n_el, n_strict_reversal = n_rev,
+         n_ref_tie = n_rt, share_ref_tie = if (n_el) n_rt / n_el else NA_real_,
+         n_pairs_total = sum(up), n_alt_tie = sum(up & dx == 0))
+}
+# Krippendorff's alpha with the ordinal metric, from a units x categories matrix of
+# counts (how often each category was given to each unit; categories in order).
+# Same definition as irr::kripp.alpha(method = "ordinal"): coincidences o_ck with each
+# unit's pairs weighted by 1 / (m_u - 1), n_c their margins, distance
+# delta2(c, k) = (sum_{g = c..k} n_g - (n_c + n_k) / 2)^2, and
+# alpha = 1 - (n - 1) * sum(o * delta2) / sum(n_c n_k * delta2).
+# irr loops over all rater pairs of every unit in R (about an hour for 1,000
+# bootstrap replications with 40 raters); this version takes about a second and
+# is checked against irr in 02_comparison.R.
+kripp_alpha_ordinal <- function(cnt) {
+  m <- rowSums(cnt); keep <- m >= 2            # units with one rating have no pairs
+  cnt <- cnt[keep, , drop = FALSE]; m <- m[keep]
+  o <- crossprod(cnt, cnt / (m - 1)); diag(o) <- colSums(cnt * (cnt - 1) / (m - 1))
+  nc <- rowSums(o); n <- sum(nc); cs <- cumsum(nc); idx <- seq_along(nc)
+  d2 <- outer(idx, idx, function(c, k) {
+    lo <- pmin(c, k); hi <- pmax(c, k)
+    (cs[hi] - cs[lo] + nc[lo] - (nc[lo] + nc[hi]) / 2)^2
+  })
+  1 - (n - 1) * sum(o * d2) / sum(outer(nc, nc) * d2)
+}
+
+# Groups of products by their number of ratings: "1", "2", "3", "4", "5+"
+# (until 2026-12-08: "1", "2", "3+").
+N_RATINGS_GROUPS <- c("1", "2", "3", "4", "5+")
+n_group <- function(n) ifelse(n >= 5, "5+", as.character(n))
+
 rater_order <- function(ids) ids[order(as.integer(gsub("\\D", "", ids)), ids)]  # R01, R02, ...
+
+# --- run manifest -----------------------------------------------------------------
+# One row per pipeline script in results/logs/run_manifest.csv: when it ran, on which
+# input (SHA-256), with which code version, flags and package versions. The display
+# notebooks check that all scripts ran on the same input (jrt_display.check_run).
+write_manifest <- function(script) {
+  sha <- function(f) if (file.exists(f)) unname(tools::sha256sum(f)) else NA_character_
+  git <- tryCatch(system2("git", c("-C", shQuote(ROOT), "rev-parse", "HEAD"), stdout = TRUE, stderr = FALSE)[1],
+                  error = function(e) NA_character_, warning = function(w) NA_character_)
+  dirty <- tryCatch(length(system2("git", c("-C", shQuote(ROOT), "status", "--porcelain", "--", "R"), stdout = TRUE, stderr = FALSE)) > 0,
+                    error = function(e) NA, warning = function(w) NA)
+  pk <- c("mirt", "sirt", "psych", "irr", "MASS")
+  row <- data.frame(
+    script = script, finished = format(Sys.time(), "%Y-%m-%d %H:%M:%S"),
+    input_file = sub(paste0(ROOT, "/"), "", INPUT_CSV, fixed = TRUE), input_sha256 = sha(INPUT_CSV),
+    duplicates_sha256 = sha(DUPLICATES_CSV), ratings_wide_sha256 = sha(file.path(DIRS$data, "ratings_wide.csv")),
+    git_commit = git, r_code_modified_since_commit = dirty, seed = SEED, quick = QUICK,
+    skip_kripp_boot = Sys.getenv("JRT_SKIP_KRIPP_BOOT"), r_version = paste(R.version$major, R.version$minor, sep = "."),
+    packages = paste(vapply(pk, function(p) paste(p, tryCatch(as.character(packageVersion(p)), error = function(e) "not installed")), ""), collapse = "; "),
+    stringsAsFactors = FALSE)
+  f <- file.path(DIRS$logs, "run_manifest.csv")
+  old <- if (file.exists(f)) read.csv(f, stringsAsFactors = FALSE, colClasses = "character") else NULL
+  if (!is.null(old) && identical(names(old), names(row))) row <- rbind(old[old$script != script, ], lapply(row, as.character))
+  write.csv(row, f, row.names = FALSE)
+  message("  wrote ", sub(paste0(ROOT, "/"), "", f, fixed = TRUE))
+}
 
 # --- pseudonym key (interactive use only) --------------------------------------------
 # data/raw/rater_pseudonym_key.csv (written by notebook 00, gitignored) maps the

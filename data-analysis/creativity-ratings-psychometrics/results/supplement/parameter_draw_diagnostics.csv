@@ -1,0 +1,15 @@
+quantity,value
+draws_attempted,376
+draws_accepted,200
+draws_rejected,176
+share_rejected,0.46808510638297873
+rejected_intercepts_not_ordered_only,172
+rejected_slope_not_positive_only,2
+rejected_both_reasons,2
+rejected_one_rater_invalid,119
+rejected_two_or_more_raters_invalid,57
+raters_never_invalid,24
+n_free_parameters,271
+covariance_min_eigenvalue,0.002755971644847361
+covariance_condition_number,3028.59911173926
+seed,20260713

@@ -1,0 +1,933 @@
+
+>> diagnostics/04_common_support_sensitivity.R  (16:07:32)
+common-support subset: 28 raters, 3493 products, 8684 ratings
+...........................................................
+Iteration 1     2026-12-08 16:07:32.651585 
+  M steps b.rater parameter  |---  3 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=31392.3986
+    Maximum b.rater parameter change=0.106618
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=1.640306
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.921 
+...........................................................
+Iteration 2     2026-12-08 16:07:33.969999 
+  M steps b.rater parameter  |---  3 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=28342.4237 | Deviance change=3049.974854
+    Maximum b.rater parameter change=0.113429
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.333998
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.911 
+...........................................................
+Iteration 3     2026-12-08 16:07:34.618121 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=28260.4113 | Deviance change=82.01246
+    Maximum b.rater parameter change=0.051964
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.092793
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.914 
+...........................................................
+Iteration 4     2026-12-08 16:07:35.546621 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=28253.3222 | Deviance change=7.089118
+    Maximum b.rater parameter change=0.019117
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.05441
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.92 
+...........................................................
+Iteration 5     2026-12-08 16:07:36.157811 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=28250.8947 | Deviance change=2.427463
+    Maximum b.rater parameter change=0.008245
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.044104
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.925 
+...........................................................
+Iteration 6     2026-12-08 16:07:37.03733 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=28249.3354 | Deviance change=1.559278
+    Maximum b.rater parameter change=0.004878
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.037911
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.93 
+...........................................................
+Iteration 7     2026-12-08 16:07:37.602716 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=28248.1889 | Deviance change=1.146491
+    Maximum b.rater parameter change=0.003726
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.032886
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.935 
+...........................................................
+Iteration 8     2026-12-08 16:07:38.433956 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=28247.3187 | Deviance change=0.870197
+    Maximum b.rater parameter change=0.003201
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.028603
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.939 
+...........................................................
+Iteration 9     2026-12-08 16:07:38.963706 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=28246.6506 | Deviance change=0.668162
+    Maximum b.rater parameter change=0.002857
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.024929
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.942 
+...........................................................
+Iteration 10     2026-12-08 16:07:39.515197 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=28246.1341 | Deviance change=0.516457
+    Maximum b.rater parameter change=0.002574
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.021768
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.946 
+...........................................................
+Iteration 11     2026-12-08 16:07:40.31579 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=28245.7329 | Deviance change=0.401204
+    Maximum b.rater parameter change=0.002323
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.019039
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.949 
+...........................................................
+Iteration 12     2026-12-08 16:07:40.851791 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=28245.4199 | Deviance change=0.312984
+    Maximum b.rater parameter change=0.002095
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.016676
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.951 
+...........................................................
+Iteration 13     2026-12-08 16:07:41.392592 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=28245.1748 | Deviance change=0.245075
+    Maximum b.rater parameter change=0.001888
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.014628
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.954 
+...........................................................
+Iteration 14     2026-12-08 16:07:41.935681 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |----  4 Step(s) 
+   Deviance=28244.9823 | Deviance change=0.192543
+    Maximum b.rater parameter change=0.001701
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.012847
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.956 
+...........................................................
+Iteration 15     2026-12-08 16:07:42.499166 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |---  3 Step(s) 
+   Deviance=28244.8306 | Deviance change=0.151722
+    Maximum b.rater parameter change=0.001532
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.010713
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.958 
+...........................................................
+Iteration 16     2026-12-08 16:07:43.014324 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |---  3 Step(s) 
+   Deviance=28244.7133 | Deviance change=0.117309
+    Maximum b.rater parameter change=0.001396
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.009514
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.96 
+...........................................................
+Iteration 17     2026-12-08 16:07:43.523342 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |---  3 Step(s) 
+   Deviance=28244.6194 | Deviance change=0.093834
+    Maximum b.rater parameter change=0.001255
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.008458
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.961 
+...........................................................
+Iteration 18     2026-12-08 16:07:44.315321 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |---  3 Step(s) 
+   Deviance=28244.5444 | Deviance change=0.075051
+    Maximum b.rater parameter change=0.001126
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.007523
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.963 
+...........................................................
+Iteration 19     2026-12-08 16:07:44.80581 
+  M steps b.rater parameter  |--  2 Step(s) 
+  M steps tau.item parameter |---  3 Step(s) 
+   Deviance=28244.4843 | Deviance change=0.060069
+    Maximum b.rater parameter change=0.001012
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.006695
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.964 
+...........................................................
+Iteration 20     2026-12-08 16:07:45.604954 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |---  3 Step(s) 
+   Deviance=28244.4362 | Deviance change=0.048117
+    Maximum b.rater parameter change=0.00091
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.00596
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.965 
+...........................................................
+Iteration 21     2026-12-08 16:07:46.102874 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=28244.3976 | Deviance change=0.038572
+    Maximum b.rater parameter change=0.000818
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.004895
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.966 
+...........................................................
+Iteration 22     2026-12-08 16:07:46.561069 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=28244.3676 | Deviance change=0.030061
+    Maximum b.rater parameter change=0.000731
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.004443
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.967 
+...........................................................
+Iteration 23     2026-12-08 16:07:47.027034 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=28244.3432 | Deviance change=0.024322
+    Maximum b.rater parameter change=0.000659
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.004003
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.968 
+...........................................................
+Iteration 24     2026-12-08 16:07:47.746606 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=28244.3235 | Deviance change=0.019695
+    Maximum b.rater parameter change=0.000595
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.0036
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.969 
+...........................................................
+Iteration 25     2026-12-08 16:07:48.203031 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=28244.3076 | Deviance change=0.015948
+    Maximum b.rater parameter change=0.000536
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.003237
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.969 
+...........................................................
+Iteration 26     2026-12-08 16:07:48.67015 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=28244.2947 | Deviance change=0.012916
+    Maximum b.rater parameter change=0.000482
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.002911
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.97 
+...........................................................
+Iteration 27     2026-12-08 16:07:49.140099 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=28244.2842 | Deviance change=0.010461
+    Maximum b.rater parameter change=0.000435
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.002617
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.971 
+...........................................................
+Iteration 28     2026-12-08 16:07:49.862372 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=28244.2758 | Deviance change=0.008473
+    Maximum b.rater parameter change=0.000392
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.002353
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.971 
+...........................................................
+Iteration 29     2026-12-08 16:07:50.320764 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=28244.2689 | Deviance change=0.006864
+    Maximum b.rater parameter change=0.000353
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.002116
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.972 
+...........................................................
+Iteration 30     2026-12-08 16:07:50.845187 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=28244.2633 | Deviance change=0.005561
+    Maximum b.rater parameter change=0.000318
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.001902
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.972 
+...........................................................
+Iteration 31     2026-12-08 16:07:51.333594 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=28244.2588 | Deviance change=0.004505
+    Maximum b.rater parameter change=0.000286
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.00171
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.972 
+...........................................................
+Iteration 32     2026-12-08 16:07:51.813473 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=28244.2552 | Deviance change=0.00365
+    Maximum b.rater parameter change=0.000258
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.001537
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.973 
+...........................................................
+Iteration 33     2026-12-08 16:07:52.629676 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=28244.2522 | Deviance change=0.002957
+    Maximum b.rater parameter change=0.000233
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.001382
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.973 
+...........................................................
+Iteration 34     2026-12-08 16:07:53.09908 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |--  2 Step(s) 
+   Deviance=28244.2498 | Deviance change=0.002396
+    Maximum b.rater parameter change=0.00021
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.001243
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.973 
+...........................................................
+Iteration 35     2026-12-08 16:07:53.614793 
+  M steps b.rater parameter  |-  1 Step(s) 
+  M steps tau.item parameter |-  1 Step(s) 
+   Deviance=28244.2479 | Deviance change=0.001942
+    Maximum b.rater parameter change=0.000189
+    Maximum a.rater parameter change=0
+    Maximum tau.item parameter change=0.000913
+    Maximum a.item parameter change=0
+ Trait M  =0 
+ Trait SD =0.974 
+*********************************
+Item Parameters
+        item    N     M tau.Cat1 tau.Cat2 tau.Cat3 tau.Cat4 tau.Cat5 tau.Cat6 a
+1 creativity 8684 2.105   -1.062   -1.164   -0.874    0.002    1.765    4.463 1
+  delta delta_cent
+1 0.744          0
+*********************************
+Rater Parameters
+   rater   N     M      b a thresh b.cent a.cent
+1    R02 873 2.032  0.141 1  0.141  0.141      1
+2    R04 620 1.821  0.349 1  0.349  0.349      1
+3    R05 633 1.716  0.299 1  0.299  0.299      1
+4    R07 547 1.404  0.690 1  0.690  0.690      1
+5    R08 522 2.000  0.138 1  0.138  0.138      1
+6    R09 400 2.643 -0.365 1 -0.365 -0.365      1
+7    R10 383 1.997 -0.039 1 -0.039 -0.039      1
+8    R11 369 1.333  0.743 1  0.743  0.743      1
+9    R12 264 2.360 -0.117 1 -0.117 -0.117      1
+10   R13 254 2.681 -0.539 1 -0.539 -0.539      1
+11   R14 327 1.223  0.976 1  0.976  0.976      1
+12   R15  73 2.466 -0.235 1 -0.235 -0.235      1
+13   R16 357 2.084  0.005 1  0.005  0.005      1
+14   R19 250 3.012 -0.697 1 -0.697 -0.697      1
+15   R22 194 2.268 -0.097 1 -0.097 -0.097      1
+16   R23 589 2.469 -0.350 1 -0.350 -0.350      1
+17   R24 481 2.715 -0.517 1 -0.517 -0.517      1
+18   R25 282 1.812  0.270 1  0.270  0.270      1
+19   R30  47 1.638  0.461 1  0.461  0.461      1
+20   R31 193 3.508 -1.068 1 -1.068 -1.068      1
+21   R32 200 1.285  0.779 1  0.779  0.779      1
+22   R36  66 2.061  0.228 1  0.228  0.228      1
+23   R37  49 1.490  0.491 1  0.491  0.491      1
+24   R39 123 2.707 -0.436 1 -0.436 -0.436      1
+25   R40 196 2.954 -0.581 1 -0.581 -0.581      1
+26   R41 160 2.700 -0.557 1 -0.557 -0.557      1
+27   R42 133 1.827  0.373 1  0.373  0.373      1
+28   R43  99 2.657 -0.344 1 -0.344 -0.344      1
+*********************************
+EAP Reliability= 0.656 
+M1 sirt: logLik -14122.1239 (ic$np 33, true 34, iter 35)
+M1 mirt rsm: logLik -14122.1199 nest 34 converged TRUE | diff to sirt 0.0041
+  model      logLik npar        AIC        BIC
+1    M1 -14122.1239   34 28312.2479 28521.6374
+2    M2 -13727.7478  169 27793.4956 28834.2849
+3    M3 -13646.4752  196 27684.9503 28892.0195
+4   GRM -13626.5822  196 27645.1645 28852.2337
+M1 vs M2: X2 788.75 df 135 p 6.09e-93
+M2 vs M3: X2 162.55 df 27 p 2.61e-21
+  wrote results/supplement/common_support_model_fit.csv
+  wrote results/supplement/common_support_lr_tests.csv
+  wrote results/supplement/common_support_m1_software.csv
+  wrote results/logs/diagnostic_manifest.csv
+
+>> diagnostics/05_transformed_draw_sensitivity.R  (16:08:18)
+vcov: 265 x 265, symmetric TRUE, min eigen 2.725e-03, max 8.555e+00, cond 3139.5
+replay: accepted 200, rejected 272 of 472 attempts (57.6%)
+attempts with any a<=0: 4; any unordered intercepts: 271; both: 3; a only: 1; d only: 268
+number of offending raters per rejected attempt:
+  1   2   3   4 
+204  56  11   1 
+
+per-rater share of ALL attempts that are invalid for that rater (top 12):
+ rater_id n_ratings K share_a_nonpos share_d_unordered sole_cause
+      R37        49 7        0.00424            0.2352         71
+      R30        47 7        0.00000            0.1758         48
+      R44        44 6        0.00212            0.0805         21
+      R36        66 7        0.00000            0.0593         16
+      R32       200 7        0.00000            0.0445          9
+      R17        52 5        0.00000            0.0318         10
+      R35        91 6        0.00000            0.0254          7
+      R34        96 6        0.00000            0.0212          5
+      R18        55 6        0.00212            0.0127          4
+      R27        47 5        0.00000            0.0148          2
+      R25       282 7        0.00000            0.0127          4
+      R14       327 7        0.00000            0.0106          2
+raters never invalid: 22 of 40
+
+adjacent intercept pairs most likely to cross (analytic normal approx):
+ rater_id  pair  diff    se p_cross
+      R37 d4>d5 0.572 0.561  0.1538
+      R30 d5>d6 1.184 1.107  0.1425
+      R37 d5>d6 1.923 1.350  0.0772
+      R44 d4>d5 1.800 1.212  0.0688
+      R36 d3>d4 0.447 0.258  0.0414
+      R32 d5>d6 0.978 0.545  0.0363
+      R35 d3>d4 0.541 0.270  0.0223
+      R36 d4>d5 0.682 0.338  0.0219
+      R17 d3>d4 1.020 0.491  0.0189
+      R30 d4>d5 2.484 1.101  0.0120
+product over all pairs of (1 - p_cross), i.e. acceptance if independent: 0.479; x P(all a>0)
+
+mean of accepted draws vs MLE in SE units: max |z| 0.19; params with |z| > 0.25: 0 of 265
+ item par    est    se z_shift sd_ratio
+  R27  d1  0.677 0.478   0.192    1.019
+  R44  d1  2.036 0.572   0.191    0.959
+  R02  d3 -1.026 0.133  -0.186    1.020
+  R03  d5 -4.772 0.305  -0.181    1.062
+  R38  d4 -3.353 0.600   0.170    1.042
+  R08  d3 -0.860 0.140  -0.163    0.952
+  R44  d5 -5.646 1.559  -0.159    0.990
+  R37  d6 -7.362 2.128  -0.157    0.825
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+transformed draws that are not a valid GRM: 0 of 200 
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+"R27" re-mapped to ensure all categories have a distance of 1
+
+== intervals: accepted (truncated) draws vs transformed-parameter draws, 200 draws each
+empirical          accepted [0.7056, 0.7320] (median 0.7198) | transformed [0.7086, 0.7383] (median 0.7202)
+empirical_noboot   accepted [0.7077, 0.7297] (median 0.7197) | transformed [0.7104, 0.7324] (median 0.7211)
+model_based        accepted [0.9772, 0.9811] (median 0.9794) | transformed [0.9778, 0.9814] (median 0.9796)
+rater information interval width, transformed/accepted: median 1.079  range 0.856 1.616 
+ rater_id   est acc_lo acc_hi tr_lo tr_hi width_ratio
+      R18 0.131 0.0141  0.394 0.026 0.639       1.616
+      R36 1.318 0.3917  2.619 0.500 3.578       1.382
+      R35 1.298 0.3334  2.527 0.548 3.380       1.291
+      R37 2.336 0.7462  4.621 0.782 5.777       1.289
+      R09 0.246 0.1240  0.387 0.131 0.466       1.279
+      R02 1.718 1.2338  2.213 1.217 2.379       1.187
+      R17 0.747 0.1981  1.551 0.309 1.913       1.185
+      R25 1.309 0.7576  1.885 0.868 1.833       0.856
+  wrote results/supplement/transformed_draw_reliability_sensitivity.csv
+  wrote results/supplement/transformed_draw_information_sensitivity.csv
+  wrote results/supplement/transformed_draw_replicates.csv
+  wrote results/logs/diagnostic_manifest.csv
+
+>> diagnostics/06_fit_model_reference.R  (16:12:36)
+Warning in sqrt(colSums((pf$C/pf$W^2)/N^2, na.rm = TRUE) - 1/N) :
+  NaNs produced
+infit/outfit reproduce saved CSV: max abs diff 1.110223e-16 
+manual vs itemfit: max abs diff infit 4.37216e-05  outfit 6.782445e-06 
+observed infit range 0.428 0.983  outfit range 0.424 0.972  flagged outside [.7,1.3]: 18 
+Q3 reproduce saved CSV (consistent 0-based coding): max abs diff 1.110223e-16  computable 563  mean -0.1939  flagged 38  pairs n>=30: 170 
+S-X2 reproduce saved CSV with same seed: max abs diff 5.684342e-14  | saved p<.05: 0 of 40; min p 0.366 
+
+UNDER THE FITTED MODEL (100 simulated data sets, actual design):
+  infit: mean over raters and reps 0.752 (rater means range 0.457-0.974); outfit mean 0.710 (0.406-0.973)
+  raters flagged outside [.7,1.3] per data set: mean 20.0, 95% range 17-23 (observed: 18)
+  mean Q3: mean -0.206, 95% range -0.232 to -0.183 (observed -0.194)
+  Q3 pairs flagged: mean 36.3, 95% range 28.475-46.525 (observed 38)
+  raters whose observed infit lies outside the model 95% reference range: 0 (below 0, above 0); outfit: 0 (below 0, above 0)
+ [1] rater_id        n               infit           infit_ref_mean 
+ [5] infit_ref_lo    infit_ref_hi    outfit          outfit_ref_mean
+ [9] outfit_ref_lo   outfit_ref_hi   infit_outside   outfit_outside 
+<0 rows> (or 0-length row.names)
+  wrote results/supplement/fit_model_reference_summary.csv
+  wrote results/supplement/fit_model_reference_by_rater.csv
+  wrote results/supplement/fit_model_reference_replicates.csv
+  wrote results/logs/diagnostic_manifest.csv

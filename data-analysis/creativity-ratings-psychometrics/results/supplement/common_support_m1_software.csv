@@ -1,0 +1,3 @@
+model,software,logLik,npar,iterations,converged,logLik_minus_sirt
+M1,sirt::rm.facets,-13947.908514918703,34,34,NA,0
+M1,mirt (rsm),-13947.903826633783,34,44,TRUE,0.0046882849201210774
